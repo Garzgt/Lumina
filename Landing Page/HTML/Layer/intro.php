@@ -13,7 +13,7 @@
 
             <!-- Center text block -->
             <div class="col-lg-6 col-md-12 text-center text-lg-start">
-                <h1 class="text-uppercase fw-bold">Gary Nochsfsgie</h1>
+                <h1 class="text-uppercase fw-bold">Lumina</h1>
                 <h4 class="fw-semibold">Shining A Light On Academic Excellence</h4>
                 <p>Academic Achiever Recognition and Ranking System for Pampanga State University</p>
 
