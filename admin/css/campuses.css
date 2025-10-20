@@ -1,0 +1,173 @@
+/* ==========================================================
+   LUMINA – Campuses Page Styling
+   Responsive for desktop → tablet → mobile
+   ========================================================== */
+
+/* ----- main header section ----- */
+#campuses-section {
+  padding-bottom: 1rem;
+}
+
+#campuses-section h3 {
+  color: #A50000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.7rem;
+}
+
+/* Add Campus Button */
+#addCampusBtn {
+  background-color: #A50000;
+  color: #fff;
+  border: none;
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 0.25s ease;
+}
+
+#addCampusBtn:hover {
+  background-color: #7c0000;
+}
+
+/* ----- table + card wrapper ----- */
+#campuses-section .card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+
+#campusTable {
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+#campusTable thead {
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #A50000;
+}
+
+#campusTable th {
+  color: #A50000;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+#campusTable td,
+#campusTable th {
+  vertical-align: middle;
+  padding: 0.75rem 1rem;
+}
+
+#campusTable tbody tr:hover {
+  background-color: #fff5f5;
+  transition: background 0.2s ease;
+}
+
+/* ----- action buttons ----- */
+#campusTable .btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+#campusTable .btn-outline-primary {
+  color: #0046ad;
+  border-color: #0046ad;
+}
+#campusTable .btn-outline-primary:hover {
+  background-color: #0046ad;
+  color: #fff;
+}
+
+#campusTable .btn-outline-danger {
+  color: #C52323;
+  border-color: #C52323;
+}
+#campusTable .btn-outline-danger:hover {
+  background-color: #C52323;
+  color: #fff;
+}
+
+/* ----- empty state row ----- */
+#campusTable td.text-muted {
+  font-style: italic;
+}
+
+/* ==========================================================
+   RESPONSIVE BEHAVIOR
+   ========================================================== */
+
+/* ---- Medium screens (tablets ≥768px) ---- */
+@media (max-width: 992px) {
+  #campuses-section h3 {
+    font-size: 1.7rem;
+  }
+
+  #addCampusBtn {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  #campusTable th,
+  #campusTable td {
+    padding: 0.6rem 0.7rem;
+  }
+}
+
+/* ---- Small screens (phones ≤767px) ---- */
+@media (max-width: 767px) {
+  #campuses-section {
+    padding-top: 0.5rem;
+  }
+
+  /* Stack header controls vertically */
+  #campuses-section .d-flex {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.5rem;
+  }
+
+  #addCampusBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Make table scrollable horizontally */
+  .card-body {
+    overflow-x: auto;
+  }
+
+  #campusTable {
+    min-width: 520px; /* keep columns readable */
+    font-size: 0.9rem;
+  }
+
+  /* Compress buttons slightly */
+  #campusTable .btn {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+}
+
+/* ---- Extra-small screens (phones ≤450px) ---- */
+@media (max-width: 450px) {
+  #campusTable {
+    font-size: 0.85rem;
+    min-width: 480px;
+  }
+  #campuses-section h3 {
+    font-size: 1.3rem;
+  }
+}

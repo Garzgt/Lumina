@@ -1,0 +1,112 @@
+/* ================================
+   MODERN PROFESSIONAL LOGIN STYLE
+   ================================ */
+
+/* Container */
+.glassy-login-modal {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+/* Logo inside modal */
+.login-logo {
+  width: 60px;
+  height: auto;
+}
+
+/* Subtext */
+.login-subtitle {
+  font-size: 14px;
+  color: #000000;
+  margin: 0;
+}
+
+/* Inputs */
+.glowing-input {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  color: #333;
+  padding: 10px 15px;
+  font-weight: 400;
+  font-size: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.glowing-input:focus {
+  border-color: #8b0000;
+  background-color: #fff;
+  outline: none;
+}
+
+/* Button */
+.glowing-button {
+  border-radius: 8px;
+  background-color: #8b0000;
+  color: white;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glowing-button:hover {
+  background-color: #a60000;
+  box-shadow: 0 4px 10px rgba(139, 0, 0, 0.2);
+}
+
+/* Login Links */
+.login-link {
+  font-size: 13px;
+  color: #000000;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.login-link:hover {
+  color: #cc0000;
+  text-decoration: underline;
+}
+
+/* Show Password Checkbox */
+.form-check-label {
+  font-size: 13px;
+  color: #555;
+}
+
+.form-check-input {
+  border: 1px solid #aaa;
+}
+
+.form-check-input:checked {
+  background-color: #8b0000;
+  border-color: #8b0000;
+}
+
+
+
+.form-check-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* for responsiveness */
+}
+
+/* Custom close button style (optional tweak) */
+/* Style for the Back button in forgot password modal */
+.back-btn {
+  opacity: 0.7;
+  transition: opacity 0.2s, box-shadow 0.2s;
+  font-weight: 500;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.back-btn:hover, .back-btn:focus {
+  opacity: 6;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}

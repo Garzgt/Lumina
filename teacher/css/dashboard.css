@@ -1,0 +1,103 @@
+.teacher-dashboard {
+  padding-bottom: 2rem;
+  padding-top: 1rem;
+}
+.welcome-box {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(165,0,0,0.07);
+  padding: 2rem 2rem 1.5rem 2rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+.welcome-box h2 {
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+.welcome-box .lead {
+  font-size: 1.1rem;
+  color: #555;
+}
+.btn-maroon {
+  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  letter-spacing: .5px;
+  box-shadow: 0 2px 8px rgba(165,0,0,0.07);
+}
+.btn-maroon:hover, .btn-maroon:focus {
+  background: #7a0000 !important;
+  color: #fff;
+}
+.dashcard {
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  min-height: 100px;
+  transition: box-shadow .2s;
+  margin-bottom: 0;
+}
+.dashcard .icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  box-shadow: 0 2px 8px rgba(165,0,0,0.08);
+}
+.dashcard-label {
+  font-size: 1.02rem;
+  color: #888;
+  margin-bottom: 0.2rem;
+  font-weight: 500;
+}
+.dashcard-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #A50000;
+  margin: 0;
+}
+.bg-maroon {
+  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
+}
+.text-maroon {
+  color: #A50000 !important;
+}
+.card-header {
+  background: #fff;
+  border-bottom: none;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #222;
+  padding-bottom: 0.5rem;
+}
+.table th, .table td {
+  vertical-align: middle;
+}
+.table th {
+  font-weight: 600;
+}
+.table-borderless > :not(caption) > * > * {
+  border-bottom-width: 0;
+}
+.list-unstyled li {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.list-unstyled small {
+  font-size: 0.85em;
+}
+@media (max-width: 991px) {
+  .dashcard { min-height: 90px; }
+  .teacher-dashboard .row.g-4 > [class^="col-"] { margin-bottom: 1.5rem; }
+  .welcome-box { padding: 1.2rem 1rem 1rem 1rem; }
+}
+@media (max-width: 575px) {
+  .dashcard .icon-circle { width: 36px; height: 36px; font-size: 1.1rem; }
+  .dashcard-value { font-size: 1.1rem !important; }
+  .teacher-dashboard { padding: 0 0.5rem; }
+  .welcome-box h2 { font-size: 1.2rem; }
+}

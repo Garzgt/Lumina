@@ -1,0 +1,101 @@
+body {
+  background: #f7f8f9;
+}
+.profile-header {
+  margin-left: 2.5rem;
+}
+.profile-card {
+  display: flex;
+  gap: 2.5rem;
+  background: #fff;
+  border-radius: 2.5rem;
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  max-width: 950px;
+  margin: 0 auto 2rem auto;
+  box-shadow: 0 2px 24px 0 rgba(165,0,0,0.07);
+  align-items: flex-start;
+}
+.profile-avatar {
+  flex-shrink: 0;
+  text-align: center;
+  min-width: 180px;
+}
+.profile-avatar img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid #A50000;
+  background: #f7f8f9;
+  box-shadow: 0 2px 12px 0 rgba(165,0,0,0.07);
+}
+#changePhotoBtn {
+  margin-top: 1.2rem;
+  font-size: 1.08rem;
+  padding: 0.45rem 1.3rem;
+  border-radius: 12px;
+}
+.profile-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.profile-info .form-label {
+  font-weight: 600;
+  color: #A50000;
+  font-size: 1.08rem;
+}
+.profile-info .form-control {
+  border-radius: 0.9rem;
+  font-size: 1.13rem;
+  background: #fafbfc;
+  border: 1.5px solid #eee;
+  padding: 0.7rem 1.1rem;
+}
+.btn-maroon {
+  background: #A50000;
+  color: #fff;
+  border-radius: 0.9rem;
+  padding: 0.6rem 2.1rem;
+  font-size: 1.13rem;
+  border: none;
+  transition: background 0.2s;
+  font-weight: 600;
+  box-shadow: 0 2px 8px 0 rgba(165,0,0,0.07);
+}
+.btn-maroon:hover, .btn-maroon:focus {
+  background: #7a0000;
+  color: #fff;
+}
+.btn-outline-maroon {
+  border: 1.5px solid #A50000;
+  color: #A50000;
+  background: #fff;
+  border-radius: 12px;
+  transition: background 0.2s, color 0.2s;
+  font-weight: 600;
+}
+.btn-outline-maroon:hover, .btn-outline-maroon:focus {
+  background: #A50000;
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .profile-card {
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem 1.5rem 1rem;
+    border-radius: 1.2rem;
+    gap: 1.5rem;
+  }
+  .profile-avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .profile-header { margin-left: 0.5rem; }
+  .profile-card { padding: 1rem 0.3rem; }
+  .profile-avatar img { width: 90px; height: 90px; }
+  .profile-info .form-control { font-size: 1rem; padding: 0.5rem 0.7rem; }
+  .btn-maroon { font-size: 1rem; padding: 0.5rem 1.2rem; }
+}

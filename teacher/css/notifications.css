@@ -1,0 +1,69 @@
+.teacher-notifications h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.notification-list {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.notification-item {
+  background: #fff;
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 1.2rem 1.5rem;
+  transition: background 0.2s;
+}
+.notification-item.unread {
+  background: #fff7f7;
+  border-left: 4px solid #A50000;
+}
+.notification-item.read {
+  opacity: 0.7;
+}
+.notif-icon {
+  font-size: 1.6rem;
+  width: 2.5rem;
+  text-align: center;
+}
+.notif-message {
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 0.2rem;
+}
+.notif-meta {
+  font-size: 0.95rem;
+}
+.bg-maroon {
+  background: #A50000 !important;
+  color: #fff !important;
+}
+.btn-outline-maroon {
+  border: 1.5px solid #A50000;
+  color: #A50000;
+  background: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+}
+.btn-outline-maroon:hover, .btn-outline-maroon:focus {
+  background: #A50000;
+  color: #fff;
+}
+.delete-notif-btn {
+  border: 1.5px solid #dc3545;
+  color: #dc3545;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+}
+.delete-notif-btn:hover, .delete-notif-btn:focus {
+  background: #dc3545;
+  color: #fff;
+}
+@media (max-width: 575px) {
+  .notification-item { padding: 1rem 0.7rem; }
+  .notif-icon { font-size: 1.2rem; width: 2rem; }
+}

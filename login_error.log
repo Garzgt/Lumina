@@ -1,0 +1,1 @@
+2025-10-09 12:37:52 SQLSTATE[42S02]: Base table or view not found: 1146 Table 'lumina_db.remember_tokens' doesn't exist

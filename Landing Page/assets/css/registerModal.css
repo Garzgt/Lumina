@@ -1,0 +1,222 @@
+/* ============================
+   LUMINA Register Modal Styles
+   ============================ */
+
+/* ----- Modal shell ----- */
+.register-modal {
+  border-radius: 12px;
+  max-width: 700px;
+  margin: auto;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding: 0 1rem 1rem;
+  background-color: #fff;
+}
+
+/* Ensure the dialog widens correctly on larger screens */
+.modal-dialog.modal-lg {
+  max-width: 750px;
+  margin: auto;
+}
+
+/* ----- Header and branding ----- */
+.modal-logo {
+  width: 70px;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.3rem auto;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: #a50000;
+  margin-bottom: 0.2rem;
+}
+
+.text-maroon,
+.link-maroon {
+  color: #a50000;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+/* Close button cleanup */
+.modal-header .btn-close {
+  padding: 0.75rem;
+}
+
+/* ----- Form elements ----- */
+.form-label {
+  font-weight: 500;
+}
+
+.form-control,
+.form-select {
+  border-radius: 6px;
+  font-size: 0.95rem;
+  padding: 9px 10px;
+}
+
+.input-group {
+  flex-wrap: nowrap;
+}
+
+.input-group-text {
+  border-left: 0;
+  background-color: #f9f9f9;
+  color: #555;
+  font-size: 0.85rem;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+small.text-muted {
+  font-size: 0.8rem;
+}
+
+/* ----- Buttons ----- */
+.btn-maroon {
+  background-color: #a50000;
+  color: #fff;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-maroon:hover {
+  background-color: #850000;
+}
+
+/* ----- Footer link ----- */
+.modal-footer p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ============================
+   Responsive Adjustments
+   ============================ */
+
+/* Medium screens (tablets, small laptops) */
+@media (max-width: 991px) {
+  .modal-dialog.modal-lg {
+    max-width: 90%;
+  }
+  .modal-logo {
+    width: 60px;
+  }
+  .modal-title {
+    font-size: 1.35rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+  .register-modal {
+    border-radius: 10px;
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  .modal-dialog.modal-lg {
+    max-width: 95%;
+  }
+
+  .modal-logo {
+    width: 50px;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .tagline {
+    font-size: 0.85rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .form-control,
+  .form-select {
+    font-size: 0.9rem;
+    padding: 8px 9px;
+  }
+
+  .input-group-text {
+    font-size: 0.75rem;
+    padding: 0 6px;
+  }
+
+  .btn-maroon {
+    font-size: 0.95rem;
+    padding: 9px;
+  }
+}
+
+/* Very small devices */
+@media (max-width: 400px) {
+  .modal-logo {
+    width: 45px;
+  }
+  .modal-title {
+    font-size: 1.1rem;
+  }
+  .input-group-text {
+    font-size: 0.7rem;
+  }
+}
+
+/* ===== Dropdown Menu Fix (Responsive & Scrollable) ===== */
+select {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Allow long names to wrap and prevent overspill */
+select option {
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+/* Limit visible height – enable smooth scrolling */
+select[multiple],
+select[size] {
+  overflow-y: auto;
+  max-height: 250px;
+}
+
+/* ----- Responsive dropdown tweaks ----- */
+@media (max-width: 768px) {
+  select {
+    font-size: 14px;
+    padding: 8px;
+  }
+  select[multiple],
+  select[size] {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  select {
+    font-size: 13px;
+    padding: 7px 8px;
+  }
+  select[multiple],
+  select[size] {
+    max-height: 180px;
+  }
+}

@@ -1,0 +1,25 @@
+.btn-maroon {
+  background: #A50000;
+  color: #fff;
+  border: none;
+  transition: background 0.2s;
+}
+.btn-maroon:hover, .btn-maroon:focus {
+  background: #7a0000;
+  color: #fff;
+}
+.card .fw-bold.text-maroon {
+  color: #A50000 !important;
+}
+@media (max-width: 767.98px) {
+  .card .row.g-3 {
+    flex-direction: column;
+  }
+  .card .col-md-6 {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  .btn-maroon {
+    width: 100%;
+  }
+}

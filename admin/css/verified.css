@@ -1,0 +1,21 @@
+/* LUMINA – Verified Achievers Table Styles */
+#verifiedTable .badge.bg-success {
+  background-color: #198754 !important;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+#verifiedTable .view-btn {
+  border-color: #A50000;
+  color: #A50000;
+  transition: background 0.2s, color 0.2s;
+}
+#verifiedTable .view-btn:hover {
+  background: #A50000;
+  color: #fff;
+}
+
+.card .fw-bold.text-maroon {
+  color: #A50000 !important;
+}

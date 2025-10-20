@@ -1,0 +1,126 @@
+/* ============================================================
+   FOOTER SECTION – LUMINA  (Exact horizontal layout)
+============================================================ */
+
+.lumina-footer {
+  height: 20vh;
+  background: #f1ecec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #ccc;
+  padding: 2rem 3rem;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- LEFT SIDE : LUMINA BRAND BLOCK ---------- */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.lumina-footer-logo {
+  width: 90px;           /* size of main Lumina logo */
+  height: auto;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.footer-brand h1 {
+  color: #571a1a;
+  font-weight: 800;
+  font-size: 2.4rem;
+  margin: 0;
+}
+
+.footer-brand .tagline {
+  color: #571a1a;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.footer-brand .desc {
+  color: #333;
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 460px;
+  line-height: 1.4;
+}
+
+/* ---------- RIGHT SIDE : PARTNER LOGOS ---------- */
+.footer-partners {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2rem;
+}
+
+.partner-logo {
+  width: 80px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.partner-logo:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================================
+   RESPONSIVE BEHAVIOR (VERTICAL STACK ON SMALL SCREENS)
+============================================================ */
+@media (max-width: 992px) {
+  .lumina-footer {
+    height: auto;
+    padding: 2rem 1rem;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-partners {
+    justify-content: center;
+  }
+  .partner-logo {
+    width: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  .lumina-footer-logo {
+    width: 70px;
+  }
+  .footer-brand h1 {
+    font-size: 2rem;
+  }
+  .footer-brand .tagline {
+    font-size: 0.95rem;
+  }
+  .footer-brand .desc {
+    font-size: 0.85rem;
+  }
+  .partner-logo {
+    width: 60px;
+  }
+}

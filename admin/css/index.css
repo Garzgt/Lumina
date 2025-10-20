@@ -1,0 +1,434 @@
+/* ===== GLOBAL COLORS ===== */
+.bg-maroon { background-color:#760f0f !important; }
+.text-maroon { color:#A50000 !important; }
+
+/* ===== SIDEBAR (dark blue‑gray) ===== */
+.sidebar {
+  width:250px;
+  height:100vh;
+  position:fixed;
+  top:60px;
+  left:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background-color:#323b4a;
+  color:#d8dee9;
+  transition:transform 0.3s ease, width 0.3s ease;
+  z-index:1040;
+  transform:translateX(0);
+  scroll-behavior: smooth;
+}
+.sidebar.hide { transform:translateX(-100%); }
+
+/* collapsed (desktop) */
+.sidebar.collapsed { width:70px; }
+.sidebar.collapsed .nav-link span,
+.sidebar.collapsed .collapse,
+.sidebar.collapsed .dropdown-toggle::after { display:none !important; }
+.sidebar.collapsed .nav-link { justify-content:center; padding:12px 0; }
+.sidebar.collapsed hr { margin:0.25rem 0; }
+
+/* links */
+.sidebar .nav-link {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 15px;
+  color:#d8dee9;
+  border-radius:6px;
+  transition:background 0.3s;
+}
+.sidebar .nav-link i { font-size:1.2rem; opacity:0.9; }
+.sidebar .nav-link:hover {
+  background-color:#3b4554;
+  color:#ffffff;
+  text-decoration:none;
+}
+
+/* built‑in toggle */
+.sidebar-toggle-box {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.btn-toggle-inside {
+  width:40px;
+  height:40px;
+  border:none;
+  background:#4a5565;
+  color:#d8dee9;
+  font-size:1.4rem;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:6px;
+  transition:background .3s, transform .3s;
+}
+.btn-toggle-inside:hover {
+  background:#3b4554;
+  transform:scale(1.05);
+}
+.btn-toggle-inside.active {
+  background:#3b4554;
+  color:#fff;
+}
+
+/* overlay (mobile) */
+.sidebar-overlay {
+  position:fixed;
+  top:60px; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0.4);
+  opacity:0; visibility:hidden;
+  transition:opacity .3s ease;
+  z-index:1030;
+}
+.sidebar-overlay.show { opacity:1; visibility:visible; }
+
+/* main content */
+.main-content {
+  margin-top:60px;
+  margin-left:250px;
+  transition:margin-left 0.3s ease;
+}
+@media(max-width:991px){
+  .main-content{ margin-left:0; }
+  .sidebar.collapsed{ width:250px; }
+}
+
+/* small header text */
+@media (max-width:575px){
+  .navbar .navbar-brand{ font-size:0.85rem; max-width:180px; white-space:normal; }
+}
+
+/* Hide sidebar's built-in toggle on mobile */
+@media (max-width: 991px) {
+  .sidebar-toggle-box {
+    display: none !important;
+  }
+}
+
+/* Custom scrollbar */
+.sidebar::-webkit-scrollbar{ 
+  width:8px; 
+}
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.3);
+  border-radius:4px;
+  transition: background 0.3s;
+}
+.sidebar::-webkit-scrollbar-thumb:hover{
+  background:rgba(255,255,255,0.5);
+}
+
+/* Firefox scrollbar */
+.sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.3) rgba(0,0,0,0.1);
+}
+
+/* Scroll shadow indicators */
+.sidebar::before,
+.sidebar::after {
+  content: '';
+  position: sticky;
+  left: 0;
+  right: 0;
+  height: 20px;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+
+/* Top shadow (when scrolled down) */
+.sidebar::before {
+  top: 0;
+  background: linear-gradient(to bottom, 
+    rgba(50,59,74,1) 0%, 
+    rgba(50,59,74,0) 100%);
+  opacity: 0;
+}
+
+/* Bottom shadow (when more content below) */
+.sidebar::after {
+  bottom: 0;
+  background: linear-gradient(to top, 
+    rgba(50,59,74,1) 0%, 
+    rgba(50,59,74,0) 100%);
+  opacity: 0;
+}
+
+.sidebar.has-scroll-top::before {
+  opacity: 1;
+}
+
+.sidebar.has-scroll-bottom::after {
+  opacity: 1;
+}
+
+/* Add enough padding at bottom to allow full scroll */
+.sidebar #accordionSidebar {
+  padding-bottom: 250px;
+}
+
+/* Remove padding when collapsed */
+.sidebar.collapsed #accordionSidebar {
+  padding-bottom: 50px;
+}
+
+/* Hide dropdowns when sidebar is hidden or collapsed */
+.sidebar.hide .collapse,
+.sidebar.collapsed .collapse {
+  display: none !important;
+}
+
+.sidebar.collapsed .dropdown-toggle::after {
+  display: none;
+}
+
+/* Visual hint that clicking will open sidebar */
+.sidebar.hide .dropdown-toggle,
+.sidebar.collapsed .dropdown-toggle {
+  cursor: pointer;
+}
+
+.sidebar.hide .dropdown-toggle:hover,
+.sidebar.collapsed .dropdown-toggle:hover {
+  background-color:#3b4554;
+}
+
+/* Smooth transition for collapse */
+.collapse {
+  transition: height 0.35s ease;
+}
+
+/* Highlight active dropdown item */
+.sidebar .collapse.show {
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Style the mobile header hamburger to match the maroon navbar */
+#headerSidebarToggle {
+  background: #A50000 !important;   /* Maroon */
+  color: #fff !important;           /* White icon */
+  border: none;
+  box-shadow: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+#headerSidebarToggle:active,
+#headerSidebarToggle:focus,
+#headerSidebarToggle.active {
+  background: #7a0000 !important;   /* Slightly darker maroon on press */
+  color: #fff !important;
+}
+#headerSidebarToggle .bi-list {
+  font-size: 1.6rem;
+}
+
+/* Fix header height and vertical alignment on desktop */
+@media (min-width: 992px) {
+  .navbar {
+    min-height: 60px;
+    height: 60px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .navbar .container-fluid {
+    align-items: center !important;
+    height: 60px;
+  }
+  .navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    font-size: 1.25rem;
+    max-width: 230px;
+    white-space: normal;
+  }
+  .navbar .d-flex.align-items-center {
+    height: 60px;
+    align-items: center !important;
+  }
+}
+
+.sidebar-toggle-box {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* When sidebar is hidden or collapsed, center the toggle */
+.sidebar.hide .sidebar-toggle-box,
+.sidebar.collapsed .sidebar-toggle-box {
+  justify-content: center;
+}
+
+
+
+/* ===== LOGO STYLES ===== */
+.navbar-logo {
+  height: 36px;             /* keeps it visually balanced with 60px navbar */
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 575px) {
+  .navbar-logo {
+    height: 28px;           /* slightly smaller on mobile */
+  }
+  .brand-text {
+    font-size: 0.9rem;
+    max-width: 150px;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    font-size: 1.25rem;
+    white-space: nowrap;
+  }
+}
+
+.bg-maroon {
+  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
+}
+.navbar {
+  box-shadow:0 2px 6px rgba(0,0,0,0.25);
+}
+.navbar .icon-link:hover {
+  color:#ffdfdf!important;
+  transform:scale(1.1);
+  transition:.2s;
+}
+#headerClock { font-size:0.9rem; letter-spacing:.3px; }
+
+
+
+
+/* ============================================================
+   FINAL CENTERED HEADER FIX – desktop/laptop
+   ============================================================ */
+@media (min-width: 992px){
+  .navbar .d-flex.align-items-center.h-100.flex-shrink-1 {
+    display: flex;
+    align-items: center;
+    height: 60px;
+  }
+  .navbar .brand-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    line-height: 1;
+  }
+  .navbar .brand-text {
+    display: flex;
+    align-items: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+  }
+  .navbar .brand-tagline {
+    display: inline-flex !important;
+    align-items: center;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #fff;
+    opacity: 0.9;
+    margin-left: 6px;
+    position: relative;
+    top: 1px;
+  }
+  .navbar-logo {
+    margin-right: 10px;
+    height: 36px;
+    width: auto;
+  }
+}
+
+/* ============================================================
+   FINAL FIX – align center brand-box inside the header
+   ============================================================ */
+@media (min-width: 992px){
+  .navbar .brand-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    height: 60px;
+    line-height: 1;
+    gap: 8px;
+  }
+  .navbar .brand-text {
+    display: flex;
+    align-items: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+  }
+  .navbar .brand-tagline {
+    display: flex;
+    align-items: center;
+    margin-left: 6px;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #fff;
+    opacity: 0.9;
+    position: relative;
+    top: 0;
+  }
+  .navbar-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    margin-right: 10px;
+  }
+}
+
+/* ============================================================
+   TRUE CENTERING FIX (added)
+   ============================================================ */
+@media (min-width:992px){
+  .navbar .container-fluid {
+    justify-content: center !important;
+    position: relative;
+  }
+  .navbar .d-flex.align-items-center.h-100.flex-shrink-1 {
+    position: absolute;
+    left: 20px;
+  }
+  .navbar .d-flex.align-items-center.text-white.gap-3 {
+    position: absolute;
+    right: 20px;
+  }
+  .navbar .navbar-brand {
+    margin-top: 45px;
+    padding-right:10px;
+  }
+}
+

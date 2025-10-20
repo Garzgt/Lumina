@@ -1,0 +1,295 @@
+/* =============================
+   intro.css | LUMINA Hero Section
+   ============================= */
+
+.intro {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('../img/intro_background.jpg') no-repeat center center / cover;
+  overflow: hidden;
+  color: #2a2a2a;
+  margin: 0;
+  padding: 0;
+}
+
+/* Keeps all text/content visible over background */
+.intro-content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 1rem;
+}
+
+/* ==========================================================
+   LOGOS
+   ========================================================== */
+.intro-logo {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+.intro-logo:hover {
+  transform: scale(1.05);
+}
+
+.school-logo {
+  width: 100%;
+  max-width: 190px;
+  transition: transform 0.3s ease;
+}
+.school-logo:hover {
+  transform: scale(1.08);
+}
+
+/* ==========================================================
+   TEXT STYLES
+   ========================================================== */
+.intro h1 {
+  color: #3e0d0d;
+  font-weight: 800;
+  font-size: clamp(3rem, 6vw, 5rem);
+  margin-bottom: 15px;
+}
+
+.intro h4 {
+  color: #3e0d0d;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  margin-bottom: 10px;
+}
+
+.intro p {
+  color: #333;
+  font-size: clamp(0.95rem, 1vw, 1.1rem);
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   BUTTON DESIGN – same size across all screens
+   ========================================================== */
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* align buttons to the left */
+  gap: 12px;
+  margin-top: 20px;
+}
+
+
+/* Remove Bootstrap background behaviour */
+.intro .btn {
+  all: unset;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.intro .btn-custom {
+  width: 190px;               /* equal width desktop/tablet */
+  height: 50px;               /* equal height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  color: #2f1a1a;
+  border: 2px solid #5c3030;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  line-height: 1;
+}
+
+.intro .btn-custom:hover {
+  background-color: #5c3030;
+  color: #fff;
+  border-color: #5c3030;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.intro .btn-custom:active {
+  transform: translateY(0);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN
+   ========================================================== */
+
+/* Tablets/laptops */
+@media (max-width: 991.98px) {
+  .intro {
+    height: auto;
+    padding: 4rem 1rem 3rem;
+    text-align: center;
+    justify-content: flex-start;
+  }
+
+  .intro-logo {
+    max-width: 190px;
+    margin-bottom: 1rem;
+  }
+
+  .school-logo {
+    max-width: 150px;
+  }
+
+  .intro h1 { font-size: 3rem; }
+  .intro h4 { font-size: 1.4rem; }
+  .intro p { max-width: 90%; }
+}
+
+/* Tablets / small screens */
+@media (max-width: 768px) {
+  .intro {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .intro-content {
+    padding: 2rem 0 3rem;
+  }
+
+  .intro-logo {
+    max-width: 160px;
+    margin-bottom: 1rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .intro .btn-custom {
+    width: 90%;
+    max-width: 340px;
+    height: 48px;
+    margin: 6px 0;
+  }
+
+  .school-logo {
+    max-width: 130px;
+    margin-top: 1rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 575.98px) {
+  .intro {
+    background-position: center top;
+    height: auto;
+    padding: 3rem 1rem;
+  }
+
+  .intro-logo {
+    max-width: 140px;
+  }
+
+  .intro h1 { font-size: 2.4rem; }
+  .intro h4 { font-size: 1.1rem; }
+  .intro p { font-size: 0.95rem; max-width: 95%; }
+
+  .button-group {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .intro .btn-custom {
+    width: 95%;
+    max-width: 320px;
+    height: 46px;              /* slimmer, consistent */
+    font-size: 0.95rem;
+  }
+
+  .school-logo { max-width: 110px; }
+}
+
+/* Extra small (≤400px) */
+@media (max-width: 400px) {
+  .intro h1 { font-size: 2rem; }
+  .intro h4 { font-size: 1rem; }
+
+  .intro .btn-custom {
+    width: 95%;
+    max-width: 280px;
+    height: 44px;
+    font-size: 0.9rem;
+  }
+   .partner-logos .school-logo {
+    max-width: 150px;    /* keep them big even on tiny screens */
+  }
+}
+
+/* Partner logos container */
+.partner-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;               /* horizontal space between logos */
+}
+
+/* keep them side‑by‑side on large screens, stack only on very narrow viewports */
+@media (max-width: 575.98px) {
+  .partner-logos {
+    flex-direction: column;
+    
+  }
+  .partner-logos .school-logo {
+    max-width: 150px;    /* keep them big even on tiny screens */
+  }
+}
+
+
+@media (max-width: 991.98px) {
+  .button-group {
+    justify-content: center; /* Center align on tablet & mobile */
+  }
+}
+
+/* ============================================================
+   SCROLL ANIMATION EFFECT
+============================================================ */
+
+.intro,
+.intro .intro-logo,
+.intro h1,
+.intro h4,
+.intro p,
+.intro .button-group,
+.intro .partner-logos {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+.intro.show,
+.intro.show .intro-logo,
+.intro.show h1,
+.intro.show h4,
+.intro.show p,
+.intro.show .button-group,
+.intro.show .partner-logos {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* optional stagger for a natural reveal */
+.intro .intro-logo { transition-delay: 0.1s; }
+.intro h1             { transition-delay: 0.2s; }
+.intro h4             { transition-delay: 0.3s; }
+.intro p              { transition-delay: 0.4s; }
+.intro .button-group  { transition-delay: 0.5s; }
+.intro .partner-logos { transition-delay: 0.6s; }

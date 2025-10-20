@@ -1,0 +1,233 @@
+-- =======================================
+-- Database: lumina_db
+-- Author: Your Team
+-- Description: Public achiever system with 1 Admin
+-- Date: 2025 (Updated with submission timeframe & publish flag)
+-- =======================================
+
+CREATE DATABASE IF NOT EXISTS lumina_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+USE lumina_db;
+
+-- =======================================
+-- 1. CAMPUSES
+-- =======================================
+CREATE TABLE IF NOT EXISTS campuses (
+    campus_id INT AUTO_INCREMENT PRIMARY KEY,
+    campus_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+-- =======================================
+-- 2. DEPARTMENTS / COLLEGES
+-- =======================================
+CREATE TABLE IF NOT EXISTS departments (
+    department_id INT AUTO_INCREMENT PRIMARY KEY,
+    department_name VARCHAR(100) NOT NULL,
+    campus_id INT,
+    FOREIGN KEY (campus_id) REFERENCES campuses(campus_id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- =======================================
+-- 2.1 COURSES
+-- Each course belongs to a department
+-- =======================================
+CREATE TABLE IF NOT EXISTS courses (
+    course_id INT AUTO_INCREMENT PRIMARY KEY,
+    course_code VARCHAR(20) NOT NULL,
+    course_name VARCHAR(100) NOT NULL,
+    department_id INT,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- =======================================
+-- 3. USERS
+-- Roles: ONLY ONE 'admin' | multiple 'student' and 'teacher'
+-- =======================================
+CREATE TABLE IF NOT EXISTS users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('student', 'admin', 'teacher') NOT NULL,
+    campus_id INT,
+    department_id INT,
+    course_id INT,
+    profile_picture VARCHAR(255),         -- (filename or null)
+    profile_picture_blob LONGBLOB,        -- (actual image data)
+    profile_picture_mime VARCHAR(50),     -- (MIME type, e.g. image/png)
+    is_verified TINYINT(1) DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (campus_id) REFERENCES campuses(campus_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses(course_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    INDEX (role)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- =======================================
+-- 4. SEMESTERS
+-- with submission window + publish flag
+-- =======================================
+CREATE TABLE IF NOT EXISTS semesters (
+    semester_id INT AUTO_INCREMENT PRIMARY KEY,
+    semester_name VARCHAR(50) NOT NULL,
+    start_date DATE,
+    end_date DATE,
+    submission_start DATE,
+    submission_end DATE,
+    is_published BOOLEAN DEFAULT FALSE
+);
+
+-- =======================================
+-- 5. STUDENT SUBMISSIONS
+-- =======================================
+CREATE TABLE IF NOT EXISTS submissions (
+    submission_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    semester_id INT,
+    gwa DECIMAL(4,2),
+    grade_screenshot VARCHAR(255),
+    certificate_of_registration VARCHAR(255),
+    student_id_card VARCHAR(255),
+    formal_picture VARCHAR(255),
+    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    remarks TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES users(user_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (semester_id) REFERENCES semesters(semester_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    INDEX (status)
+);
+
+-- =======================================
+-- 6. OFFICIAL GRADES (PDFs from Teachers)
+-- =======================================
+CREATE TABLE IF NOT EXISTS official_grades (
+    grade_id INT AUTO_INCREMENT PRIMARY KEY,
+    teacher_id INT,
+    semester_id INT,
+    subject_name VARCHAR(100),
+    section VARCHAR(50) DEFAULT NULL,         -- NEW: Section column
+    department_id INT,
+    campus_id INT,
+    grade_file VARCHAR(255),                  -- (optional: for legacy or fallback)
+    grade_file_blob LONGBLOB,                 -- (for BLOB storage)
+    grade_file_mime VARCHAR(50),              -- (MIME type for BLOB)
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (teacher_id) REFERENCES users(user_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (semester_id) REFERENCES semesters(semester_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (campus_id) REFERENCES campuses(campus_id)
+        ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- =======================================
+-- 7. VERIFIED ACHIEVERS
+-- =======================================
+CREATE TABLE IF NOT EXISTS achievers (
+    achiever_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    semester_id INT,
+    gwa DECIMAL(4,2),
+    rank_department INT,
+    rank_overall INT,
+    campus_id INT,
+    department_id INT,
+    course_id INT,
+    is_top25 BOOLEAN DEFAULT FALSE,
+    published_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES users(user_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (semester_id) REFERENCES semesters(semester_id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (campus_id) REFERENCES campuses(campus_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses(course_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    UNIQUE KEY unique_student_semester (student_id, semester_id),
+    INDEX (is_top25)
+);
+
+-- =======================================
+-- 8. NOTIFICATIONS
+-- =======================================
+CREATE TABLE IF NOT EXISTS notifications (
+    notification_id INT AUTO_INCREMENT PRIMARY KEY,
+    recipient_id INT,
+    message TEXT,
+    type ENUM('submission_status', 'reminder', 'announcement'),
+    is_read BOOLEAN DEFAULT FALSE,
+    sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (recipient_id) REFERENCES users(user_id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- =======================================
+-- 9. ACTIVITY LOGS
+-- =======================================
+CREATE TABLE IF NOT EXISTS activity_logs (
+    log_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    action_description VARCHAR(255),
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    INDEX (user_id)
+);
+
+-- =======================================
+-- 9.1 REMEMBER TOKENS
+-- =======================================
+CREATE TABLE IF NOT EXISTS remember_tokens (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    token VARCHAR(255) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX (user_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- =======================================
+-- 9.2 EMAIL VERIFICATIONS
+-- =======================================
+CREATE TABLE IF NOT EXISTS email_verifications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(150) NOT NULL,
+    code VARCHAR(10) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    INDEX (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- =======================================
+-- 10. DB TRIGGER: Prevent more than one admin
+-- =======================================
+DELIMITER $$
+
+CREATE TRIGGER allow_only_one_admin
+BEFORE INSERT ON users
+FOR EACH ROW
+BEGIN
+    IF NEW.role = 'admin' AND (SELECT COUNT(*) FROM users WHERE role = 'admin') >= 1 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Only one admin is allowed.';
+    END IF;
+END$$
+
+DELIMITER ;
+
+-- =======================================
+-- End of lumina_db schema (2025 + submission window)
+-- =======================================

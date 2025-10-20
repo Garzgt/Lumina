@@ -1,0 +1,128 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  background-color: #f7f7f7;
+}
+
+/* ===== Header ===== */
+.dashboard-header h2 {
+  color: #A50000;
+  font-weight: 700;
+}
+.dashboard-header p {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+/* ===== Summary Cards ===== */
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 30px;
+}
+.card-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.card-item .icon {
+  font-size: 32px;
+  color: #A50000;
+  margin-right: 15px;
+}
+.card-item h5 {
+  font-size: 14px;
+  margin: 0;
+  color: #555;
+}
+.card-item h2 {
+  color: #A50000;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ===== Table Section ===== */
+.table-section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+.table-section h4 {
+  color: #A50000;
+  margin-bottom: 15px;
+}
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* Dot indicators */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+.yellow { background: #E3B505; }
+.green  { background: #009B77; }
+
+/* ===== Charts ===== */
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-bottom: 25px;
+}
+.chart-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+}
+.chart-card h5 {
+  color: #A50000;
+  margin-bottom: 10px;
+}
+.charts-section canvas {
+  width: 100% !important;
+  height: 200px !important;     /* Adjust chart size */
+  max-height: 220px !important;
+}
+
+/* ===== Announcements ===== */
+.announcement-section {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+}
+.announcement-section h5 {
+  color: #A50000;
+  margin-bottom: 10px;
+}
+.announcement-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.announcement-section li {
+  padding: 5px 0;
+  color: #555;
+}
+
+/* ===== Responsiveness ===== */
+@media (max-width: 768px) {
+  .stats-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .stats-cards { grid-template-columns: 1fr; }
+  .charts-section canvas {
+    height: 180px !important;
+  }
+}

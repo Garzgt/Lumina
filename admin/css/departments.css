@@ -1,0 +1,161 @@
+/* ==========================================================
+   LUMINA – Departments Page Styling
+   ========================================================== */
+
+/* ----- Section Header ----- */
+#departments-section h3 {
+  color: #A50000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ----- Table Styling ----- */
+#departmentTable thead {
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #A50000;
+}
+#departmentTable th {
+  color: #A50000;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+#departmentTable tbody tr:hover {
+  background-color: #fff5f5;
+  transition: background 0.2s ease;
+}
+
+/* Action buttons inside table */
+#departmentTable .btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  border-radius: 4px;
+}
+#departmentTable .btn-outline-primary {
+  color: #0046ad;
+  border-color: #0046ad;
+}
+#departmentTable .btn-outline-primary:hover {
+  background: #0046ad;
+  color: #fff;
+}
+#departmentTable .btn-outline-danger {
+  color: #C52323;
+  border-color: #C52323;
+}
+#departmentTable .btn-outline-danger:hover {
+  background: #C52323;
+  color: #fff;
+}
+
+/* ==========================================================
+   Filter + Add Department Controls
+   ========================================================== */
+#deptControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Shared dimensions on larger screens */
+#deptControls #campusFilter,
+#deptControls #addDepartmentBtn {
+  height: 40px;
+  width: 230px;
+  min-width: 230px;
+  font-size: 0.95rem;
+  border-radius: 4px;
+}
+
+/* Dropdown styling */
+#deptControls #campusFilter {
+  border: 1px solid #000000;
+  color: #000000;
+  font-weight: 500;
+  padding: 0 0.75rem;
+  background-color: #fff;
+}
+#deptControls #campusFilter:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 0.2rem rgba(165, 0, 0, 0.2);
+}
+
+/* Add Department button styling */
+#deptControls #addDepartmentBtn {
+  background-color: #A50000;
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.25s ease;
+}
+#deptControls #addDepartmentBtn:hover {
+  background-color: #7c0000;
+}
+
+/* ==========================================================
+   Responsive Adjustments
+   ========================================================== */
+
+/* Medium screens (≤992px) */
+@media (max-width: 992px) {
+  #deptControls #campusFilter,
+  #deptControls #addDepartmentBtn {
+    width: 200px;
+    min-width: 200px;
+  }
+
+  #departmentTable th,
+  #departmentTable td {
+    padding: 0.6rem 0.8rem;
+  }
+}
+
+/* Tablets and small devices (≤767px) */
+@media (max-width: 767px) {
+  #departments-section .d-flex {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem;
+  }
+
+  #deptControls {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  #deptControls #campusFilter,
+  #deptControls #addDepartmentBtn {
+    width: 100%;
+  }
+
+  #departmentTable {
+    min-width: 520px;
+    font-size: 0.9rem;
+  }
+
+  .card-body {
+    overflow-x: auto;
+  }
+}
+
+/* Extra small screens (≤450px) */
+@media (max-width: 450px) {
+  #departmentTable {
+    font-size: 0.85rem;
+    min-width: 480px;
+  }
+  #departments-section h3 {
+    font-size: 1.3rem;
+  }
+}

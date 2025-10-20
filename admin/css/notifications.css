@@ -1,0 +1,15 @@
+.text-maroon { color:#A50000!important; }
+.btn-maroon  { background:#A50000; color:#fff; }
+.btn-maroon:hover { background:#7d0000; color:#fff; }
+
+#notifications-section table thead {
+  background:#fafafa;
+  font-weight:600;
+}
+
+#notifications-section textarea { resize:none; }
+
+@media(max-width:768px){
+  #notifications-section h3 { font-size:1.1rem; }
+  #notifications-section table { font-size:.85rem; }
+}

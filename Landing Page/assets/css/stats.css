@@ -1,0 +1,119 @@
+/* ============================================================
+   STATS SECTION – LUMINA (Full Height)
+============================================================ */
+
+.stats {
+  position: relative;
+  background: url("../img/stats-bg.png") no-repeat center / cover;
+  background-color: #f4f4f4;
+  min-height: 100vh;                       /* full viewport height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 1rem;
+  overflow: hidden;
+}
+
+/* ---------- TITLE & SUBTEXT ---------- */
+.stats h1 {
+  color: #a83246;
+  font-size: 3.4rem;                       /* larger heading */
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.stats .subtext {
+  color: #333;
+  font-size: 1.2rem;                       /* larger tagline */
+  margin-bottom: 4rem;
+}
+
+/* ---------- CARDS ---------- */
+.stat-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 22px;                     /* slightly wider corners */
+  padding: 2.5rem 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card h4 {
+  color: #a83246;
+  font-weight: 700;
+  margin: 1.2rem 0 0.6rem;
+  font-size: 1.2rem;                       /* clearer label */
+  line-height: 1.4;
+}
+
+.stat-icon {
+  width: 75px;                             /* larger icons */
+  height: auto;
+}
+
+.number {
+  font-size: 2.8rem;                       /* bold number */
+  font-weight: 800;
+  color: #a83246;
+  margin-top: 0.8rem;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+============================================================ */
+@media (max-width: 992px) {
+  .stats h1 { font-size: 2.8rem; }
+  .stat-icon { width: 65px; }
+  .number { font-size: 2.4rem; }
+}
+
+@media (max-width: 768px) {
+  .stats { padding: 5rem 1rem; }
+  .stats h1 { font-size: 2.4rem; }
+  .stats .subtext { font-size: 1rem; margin-bottom: 3rem; }
+  .stat-card {
+    padding: 2rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .stat-icon { width: 60px; }
+  .number { font-size: 2.2rem; }
+}
+
+@media (max-width: 576px) {
+  .stats { padding: 4rem 1rem; min-height: auto; }
+  .stats h1 { font-size: 2rem; }
+  .stats .subtext { font-size: 0.95rem; margin-bottom: 2.5rem; }
+  .stat-card { padding: 1.8rem 1.2rem; border-radius: 18px; }
+  .stat-icon { width: 55px; }
+  .number { font-size: 2rem; }
+}
+
+/* ============================================================
+   SCROLL ANIMATION EFFECT
+============================================================ */
+.stats,
+.stats h1,
+.stats .subtext,
+.stats .stat-card {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.9s ease-out;
+}
+
+.stats.show,
+.stats.show h1,
+.stats.show .subtext,
+.stats.show .stat-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stats .stat-card:nth-child(1) { transition-delay: 0.2s; }
+.stats .stat-card:nth-child(2) { transition-delay: 0.4s; }
+.stats .stat-card:nth-child(3) { transition-delay: 0.6s; }

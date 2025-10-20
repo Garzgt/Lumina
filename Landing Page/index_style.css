@@ -1,0 +1,231 @@
+/* ===============================
+   LUMINA Navbar Styles - Compact Version
+   =============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  padding-top: 0; /* Removed padding to let intro start from top */
+}
+
+/* ============================================================
+   Fixed Navigation Bar
+============================================================ */
+.lumina-nav {
+  position: fixed;
+  top: 16px;
+  left: 75px;
+  background: linear-gradient(135deg, #b22222, #d32f2f);
+  border-radius: 20px;
+  padding: 8px 20px;
+  z-index: 9999; /* stay above intro */
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 3px 15px rgba(178, 34, 34, 0.25);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Hidden state */
+.lumina-nav.nav-hidden {
+  transform: translateX(calc(-100% - 100px));
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Nav Links ------------------------------------------------ */
+.lumina-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.lumina-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.lumina-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 0;
+  height: 1.5px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.lumina-nav a:hover::after {
+  width: 70%;
+}
+
+/* Active link style */
+.lumina-nav a.active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================================
+   Responsive Design
+============================================================ */
+
+/* ---------- Medium / Small screens: Move icons on top ---------- */
+@media (max-width: 768px) {
+  .step-card .row {
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .step-card .col-3,
+  .step-card .col-md-2 {
+    width: 100%;
+    margin-bottom: 0.8rem;
+  }
+
+  .step-card .col-9,
+  .step-card .col-md-10 {
+    width: 100%;
+  }
+
+  .step-icon {
+    margin: 0 auto 0.5rem;
+    display: block;
+  }
+}
+
+/* ---------- Mobile navigation dropdown ---------- */
+@media (max-width: 480px) {
+  /* compact pill bar when hidden */
+  .lumina-nav {
+    position: fixed;
+    top: 10px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #b22222, #d32f2f);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transform-origin: top center;
+    transform: translateY(-120%) scaleY(0);   /* Start hidden */
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    z-index: 9999;
+  }
+
+  /* visible (menu opened) */
+  .lumina-nav:not(.nav-hidden) {
+  position: fixed;               /* stay relative to viewport */
+  top: 50%;                      /* push down halfway */
+  left: 50%;                     /* push right halfway */
+  transform: translate(-50%, -140%) scaleY(1); /* center perfectly */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 180px;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #b22222, #d32f2f);
+  opacity: 1;
+  visibility: visible;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+  /* link items */
+  .lumina-nav a {
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 6px 0;
+    transition: background 0.25s ease;
+  }
+
+  .lumina-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+/* ============================================================
+   Responsive - Hide partner logos on small screens
+============================================================ */
+@media (max-width: 576px) {
+  .partner-logos img {
+    display: none !important;
+  }
+}
+
+/* ==============================================================
+   NAV TOGGLE – circular Lumina logo with spin animation
+============================================================== */
+
+/* main logo toggle (all screen sizes) */
+.nav-toggle {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  background:
+    url("assets/img/lumina_logo.png")
+    no-repeat center / 70%;
+  cursor: pointer;
+  z-index: 10000;
+  box-shadow: 0 3px 10px rgba(178, 34, 34, 0.3);
+  transition: transform 0.4s ease;
+}
+
+/* Hover scale */
+.nav-toggle:hover {
+  transform: scale(1.08);
+}
+
+/* Slight press feedback */
+.nav-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Spin animation when active (nav open) */
+.nav-toggle.active {
+  animation: spinLogo 0.7s ease forwards;
+}
+
+/* Spin keyframes */
+@keyframes spinLogo {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hide old hamburger lines */
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  display: none !important;
+}
+
+

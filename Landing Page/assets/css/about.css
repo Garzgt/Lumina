@@ -1,0 +1,191 @@
+/* ============================================================
+   ABOUT SECTION – LUMINA
+============================================================ */
+
+.about-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---------- TEAM LAYER (TOP 50vh) ---------- */
+.about-team {
+  height: 50vh;
+  background: #ffffff url("../img/about-top.jpg") no-repeat center / cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.about-team h1 {
+  color: #a83246;
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+}
+
+/* ---------- TEAM CARDS (compact version) ---------- */
+.member-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  width: 200px;
+  height: 240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.member-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Background photos per member */
+.member-card.noche {
+  background-image: url("../img/team/noche.png");
+}
+.member-card.caro {
+  background-image: url("../img/team/caro.jpg");
+}
+.member-card.salonga {
+  background-image: url("../img/team/salonga.jpg");
+}
+
+/* Name strip at the bottom */
+.member-card h5 {
+  margin: 0;
+  padding: 0.6rem 0 0.8rem;
+  font-weight: 700;
+  color: #333;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+/* ---------- ABOUT LAYER (BOTTOM 50vh) ---------- */
+.about-info {
+  min-height: 50vh;
+  background: #f8f9fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 4rem 1.5rem;
+  border-top: 2px solid #ccc;
+  text-align: center;
+}
+
+.about-info h1 {
+  font-size: 2.6rem;
+  color: #a83246;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+}
+
+.about-info .subtext {
+  color: #333;
+  font-weight: 600;
+  text-align: center;
+  white-space: normal;         /* allow wrapping */
+  word-break: break-word;      /* break long words if needed */
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem); /* responsive size */
+  line-height: 1.4;
+  margin: 0 auto 1rem;
+  max-width: 90%;
+}
+
+.about-info p {
+  max-width: 850px;
+  margin: 0 auto;
+  color: #333;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: center;      /* improved readability */
+  word-break: break-word;   
+  overflow-wrap: break-word; /* prevent overflow */
+  padding: 0 1rem;          /* horizontal breathing space */
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+============================================================ */
+@media (max-width: 992px) {
+  .about-team h1,
+  .about-info h1 {
+    font-size: 2.2rem;
+  }
+  .member-card {
+    width: 180px;
+    height: 210px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-team {
+    height: auto;
+    padding: 3rem 1rem;
+  }
+  .about-team h1,
+  .about-info h1 {
+    font-size: 2rem;
+  }
+  .member-card {
+    width: 160px;
+    height: 190px;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-team h1,
+  .about-info h1 {
+    font-size: 1.8rem;
+  }
+  .member-card {
+    width: 140px;
+    height: 170px;
+  }
+  .member-card h5 {
+    font-size: 0.85rem;
+  }
+  .about-info {
+    min-height: auto;
+    padding: 3rem 1rem;
+  }
+   .about-info p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-width: 95%;         /* use nearly full width of screen */
+    text-align: center;       /* easier to read on small screens */
+  }
+}
+
+/* ============================================================
+   SCROLL ANIMATION EFFECT
+============================================================ */
+.about-section,
+.about-team,
+.about-info,
+.member-card {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.about-section.show,
+.about-section.show .about-team,
+.about-section.show .about-info,
+.about-section.show .member-card {
+  opacity: 1;
+  transform: translateY(0);
+}

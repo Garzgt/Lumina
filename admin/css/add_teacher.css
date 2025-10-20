@@ -1,0 +1,68 @@
+/* ==========================================================
+   LUMINA – Add Teacher Form Styling (final)
+   ========================================================== */
+#add-teacher-section h3 {
+  color: #A50000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+/* Card‑like form container */
+.teacher-form {
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.teacher-form label {
+  color: #A50000;
+  font-size: 0.95rem;
+}
+
+/* Inputs & selects */
+.teacher-form .form-control,
+.teacher-form .form-select {
+  border: 1.5px solid #000;
+  border-radius: 4px;
+  height: 38px;
+  transition: border-color .15s ease;
+}
+
+.teacher-form .form-control:focus,
+.teacher-form .form-select:focus {
+  border-color: #A50000;
+  box-shadow: 0 0 0 0.1rem rgba(165,0,0,.2);
+}
+
+/* Validation feedback */
+.is-invalid {
+  border-color: #dc3545 !important;
+}
+.invalid-feedback {
+  display: none;
+  font-size: 0.85rem;
+  color: #dc3545;
+}
+.is-invalid ~ .invalid-feedback {
+  display: block;
+}
+
+/* Buttons */
+.btn-maroon {
+  background-color: #A50000;
+  color: #fff;
+  border: none;
+}
+.btn-maroon:hover {
+  background-color: #850000;
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .teacher-form { padding: 15px; }
+  #add-teacher-section h3 { text-align: center; }
+}

@@ -1,0 +1,138 @@
+/* ======================================================
+   REPORTS DASHBOARD  •  LUMINA Themed Style
+   ====================================================== */
+
+/* ─── Base Theme ─────────────────────────────────────── */
+.text-maroon { color:#A50000!important; }
+.btn-maroon  {
+  background:#A50000;
+  color:#fff;
+  border:none;
+  transition:all .2s ease;
+}
+.btn-maroon:hover,
+.btn-maroon:focus {
+  background:#7d0000;
+  color:#fff;
+}
+.btn-outline-secondary:hover {
+  background:#f3f3f3;
+  color:#000;
+}
+#reports-section {
+  font-family:'Poppins',sans-serif;
+  color:#333;
+}
+
+/* ─── Card + Filters ─────────────────────────────────── */
+#reports-section .card {
+  border:1px solid #e7e7e7;
+  border-radius:6px;
+}
+#reports-section .card-body {
+  padding:1.2rem 1.3rem 1rem;
+}
+#reports-section label.form-label {
+  font-weight:600;
+  font-size:0.9rem;
+}
+#reports-section select.form-select {
+  font-size:0.9rem;
+  padding:.45rem .6rem;
+}
+#reports-section .row.g-3 > div {
+  transition:all .2s;
+}
+
+/* ─── Buttons ────────────────────────────────────────── */
+#generateReportBtn {
+  min-width:110px;
+  background:#A50000;
+  color:#fff;
+  border:none;
+}
+#generateReportBtn:hover { background:#7d0000; }
+#exportPdfBtn,#exportCsvBtn { min-width:90px; }
+
+/* ─── Table Styling ──────────────────────────────────── */
+#reports-section .table-responsive {
+  width:100%;
+  overflow-x:auto;
+}
+#reports-section table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:.9rem;
+}
+#reports-section table thead {
+  background:#fafafa;
+  font-weight:600;
+  border-bottom:2px solid #ddd;
+}
+#reports-section table th,
+#reports-section table td {
+  padding:.65rem .75rem;
+  vertical-align:middle;
+  text-align:left;
+  white-space:nowrap;
+}
+#reports-section table tbody tr:nth-child(even){
+  background:#fcfcfc;
+}
+#reports-section table tbody tr:hover{
+  background:#fff4f4;
+}
+
+/* ─── Responsive Design ──────────────────────────────── */
+@media (max-width: 992px) {
+  #reports-section .card-body .row > div {
+    flex:0 0 50%;
+    max-width:50%;
+  }
+  #reports-section select.form-select {
+    font-size:.875rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #reports-section h3 {
+    font-size:1.1rem;
+    margin-bottom:.6rem;
+  }
+
+  /* Stack filters vertically */
+  #reports-section .card-body .row > div {
+    flex:0 0 100%;
+    max-width:100%;
+  }
+
+  #reports-section select.form-select,
+  #reports-section label.form-label {
+    font-size:0.9rem;
+  }
+
+  #reports-section .btn {
+    width:100%;
+    margin-bottom:6px;
+  }
+
+  #reports-section table {
+    font-size:.84rem;
+  }
+
+  #reports-section table th,
+  #reports-section table td {
+    white-space:nowrap;
+    padding:.55rem .6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #reports-section table {
+    font-size:.8rem;
+  }
+  #reports-section table th,
+  #reports-section table td {
+    padding:.45rem .5rem;
+  }
+}

@@ -1,0 +1,285 @@
+/* ============================================================
+   LUMINA  –  Student Portal
+   Mirrors Admin look & behavior
+   ============================================================ */
+
+/* ===== GLOBAL COLORS ===== */
+.bg-maroon { background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important; }
+.text-maroon { color:#A50000!important; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width:250px;
+  height:100vh;
+  position:fixed;
+  top:60px;
+  left:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background-color:#323b4a;          /* same dark tone as admin */
+  color:#d8dee9;
+  transition:transform .3s ease,width .3s ease;
+  z-index:1040;
+  transform:translateX(0);
+  scroll-behavior:smooth;
+}
+
+.sidebar.hide { transform:translateX(-100%); }
+
+.sidebar.collapsed { width:70px; }
+.sidebar.collapsed .nav-link span,
+.sidebar.collapsed .collapse,
+.sidebar.collapsed .dropdown-toggle::after { display:none!important; }
+.sidebar.collapsed .nav-link { justify-content:center; padding:12px 0; }
+.sidebar.collapsed hr { margin:0.25rem 0; }
+
+/* nav links */
+.sidebar .nav-link {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 15px;
+  color:#d8dee9;
+  border-radius:6px;
+  transition:background .3s;
+}
+.sidebar .nav-link i { font-size:1.2rem; opacity:.9; }
+.sidebar .nav-link:hover {
+  background-color:#3b4554;
+  color:#fff;
+  text-decoration:none;
+}
+
+.sidebar hr { border-color:rgba(255,255,255,.15); margin-inline:15px; }
+
+/* Toggle button inside sidebar */
+.sidebar-toggle-box {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.btn-toggle-inside {
+  width:40px;height:40px;
+  border:none;
+  background:#4a5565;
+  color:#d8dee9;
+  font-size:1.4rem;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .3s,transform .3s;
+}
+.btn-toggle-inside:hover { background:#3b4554; transform:scale(1.05); }
+
+/* overlay for mobile */
+.sidebar-overlay {
+  position:fixed;
+  top:60px;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,.4);
+  opacity:0;visibility:hidden;
+  transition:opacity .3s;
+  z-index:1030;
+}
+.sidebar-overlay.show { opacity:1;visibility:visible; }
+
+/* main content */
+.main-content {
+  margin-top:60px;
+  margin-left:250px;
+  transition:margin-left .3s;
+  background-color:#f8f9fa;
+  min-height:calc(100vh - 60px);
+}
+.sidebar.collapsed ~ .main-content { margin-left:70px; }
+
+/* responsive fix */
+@media(max-width:991px){
+  .main-content{ margin-left:0; }
+  .sidebar.collapsed{ width:250px; }
+}
+
+/* ===== HEADER / NAVBAR ===== */
+.navbar {
+  background:linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
+  height:60px;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+  z-index:1060;
+}
+.navbar-logo {
+  height:36px;width:auto;object-fit:contain;
+}
+.navbar .brand-text {
+  font-size:1.1rem;font-weight:600;
+  color:#fff;white-space:nowrap;
+}
+.navbar .brand-tagline {
+  font-size:0.9rem;font-style:italic;
+  color:#fff;opacity:.9;margin-left:6px;
+}
+
+/* Right‑side icons */
+.navbar .bi { transition:color .2s,transform .2s; }
+.navbar a:hover .bi { color:#ffdfdf; transform:scale(1.1); }
+#headerClock { font-size:.9rem; letter-spacing:.3px; }
+
+/* mobile hamburger same as admin */
+#headerSidebarToggle {
+  background:#A50000!important;
+  color:#fff!important;
+  border:none;
+  box-shadow:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .2s,color .2s;
+}
+#headerSidebarToggle:active,
+#headerSidebarToggle:focus,
+#headerSidebarToggle.active {
+  background:#7a0000!important;
+  color:#fff!important;
+}
+#headerSidebarToggle .bi-list { font-size:1.6rem; }
+
+/* ===== SCROLLBAR ===== */
+.sidebar::-webkit-scrollbar{ width:8px; }
+.sidebar::-webkit-scrollbar-track{ background:rgba(0,0,0,.1);border-radius:4px; }
+.sidebar::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.3);border-radius:4px;transition:background .3s; }
+.sidebar::-webkit-scrollbar-thumb:hover{ background:rgba(255,255,255,.5); }
+.sidebar{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.3) rgba(0,0,0,.1); }
+
+/* ===== SCROLL SHADOWS ===== */
+.sidebar::before,
+.sidebar::after{
+  content:'';
+  position:sticky;
+  left:0;right:0;height:20px;
+  pointer-events:none;
+  z-index:10;
+  transition:opacity .3s;
+}
+.sidebar::before{
+  top:0;
+  background:linear-gradient(to bottom,rgba(50,59,74,1)0%,rgba(50,59,74,0)100%);
+  opacity:0;
+}
+.sidebar::after{
+  bottom:0;
+  background:linear-gradient(to top,rgba(50,59,74,1)0%,rgba(50,59,74,0)100%);
+  opacity:0;
+}
+.sidebar.has-scroll-top::before{opacity:1;}
+.sidebar.has-scroll-bottom::after{opacity:1;}
+.sidebar #accordionSidebar{padding-bottom:250px;}
+.sidebar.collapsed #accordionSidebar{padding-bottom:50px;}
+
+/* ===== MEDIA TWEAKS ===== */
+@media(max-width:575px){
+  .navbar-logo{height:28px;}
+  .brand-text{font-size:0.9rem;max-width:150px;}
+}
+@media(min-width:992px){
+  .navbar {min-height:60px;}
+  .navbar .container-fluid{align-items:center!important;height:60px;justify-content:center!important;position:relative;}
+  .navbar .d-flex.align-items-center.h-100.flex-shrink-1{position:absolute;left:20px;}
+  .navbar .d-flex.align-items-center.text-white.gap-3{position:absolute;right:20px;}
+  .navbar .brand-box{display:flex;flex-direction:row;align-items:center;gap:8px;height:60px;}
+}
+
+/* minor utility */
+.text-maroon{color:#A50000!important;}
+
+
+
+/* ============================================================
+   MOBILE HEADER FIX (≤ 768 px)
+   Keeps icons, clock, and brand aligned nicely
+   ============================================================ */
+/* ============================================================
+   MOBILE CLEANUP – hide extra icons and inside toggle
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* 1️⃣  Remove the internal hamburger above "Dashboard" */
+  .sidebar-toggle-box {
+    display: none !important;
+  }
+
+  /* 2️⃣  Hide header clock and icon links (profile + logout) */
+  #headerClock,
+  .navbar .d-flex.align-items-center.text-white.gap-3 > a {
+    display: none !important;
+  }
+
+  /* Optional: tighten spacing since icons are gone */
+  .navbar .container-fluid {
+    justify-content: start !important;
+  }
+
+  /* Adjust logo and brand so they sit nicely on the left */
+  .brand-box {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .brand-tagline {
+    display: none !important; /* keep tagline hidden on mobile */
+  }
+}
+
+/* ============================================================
+   HEADER ALIGNMENT FIX — Laptop/Desktop
+   Move brand/logo section back to the left
+   ============================================================ */
+@media (min-width: 992px) {
+  .navbar .container-fluid {
+    justify-content: flex-start !important;   /* align items to left */
+    position: static !important;
+  }
+
+  /* Ensure left section doesn’t get squished */
+  .navbar .d-flex.align-items-center.h-100.flex-shrink-1 {
+    position: static !important;
+  }
+
+  /* Keep right‑side icons (clock, profile, logout) anchored right */
+  .navbar .d-flex.align-items-center.text-white.gap-3 {
+    position: absolute !important;
+    right: 20px;
+    top: 0;
+    height: 60px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Maintain logo + text layout */
+  .brand-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    height: 60px;
+  }
+  .brand-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .brand-tagline {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #fff;
+    opacity: 0.9;
+    margin-left: 8px;
+  }
+}

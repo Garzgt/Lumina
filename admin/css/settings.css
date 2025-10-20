@@ -1,0 +1,16 @@
+.text-maroon { color:#A50000!important; }
+.btn-maroon  { background:#A50000; color:#fff; }
+.btn-outline-maroon{border:1px solid #A50000;color:#A50000;}
+.btn-outline-maroon:hover{background:#A50000;color:#fff;}
+
+.profile-img{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border:3px solid #A50000;
+}
+
+@media(max-width:768px){
+  #settings-section h3{font-size:1.1rem;}
+  .profile-img{width:90px;height:90px;}
+}

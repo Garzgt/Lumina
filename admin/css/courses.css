@@ -1,0 +1,191 @@
+/* ==========================================================
+   LUMINA – Courses Page Styling
+   ========================================================== */
+
+#courses-section h3 {
+  color: #A50000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#courseControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* Equal sizing between controls */
+#courseControls select,
+#courseControls button {
+  height: 40px;
+  width: 220px;
+  min-width: 220px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+/* Filters */
+#courseControls select {
+  border: 1px solid #000000;
+  color: #000000;
+  font-weight: 500;
+  padding: 0 0.6rem;
+}
+#courseControls select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(165,0,0,0.25);
+  border-color: #000000;
+}
+
+/* Add button */
+#addCourseBtn {
+  background-color: #A50000;
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color .25s ease;
+}
+#addCourseBtn:hover { background-color: #7c0000; }
+
+/* Table */
+#coursesTable thead {
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #A50000;
+}
+#coursesTable th {
+  color: #A50000;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+#coursesTable tbody tr:hover {
+  background-color: #fff5f5;
+}
+#coursesTable .btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  #courseControls select,
+  #courseControls button {
+    width: 200px;
+  }
+}
+@media (max-width: 767px) {
+  #courseControls {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  #courseControls select,
+  #courseControls button {
+    width: 100%;
+  }
+  #coursesTable {
+    min-width: 520px;
+    font-size: 0.9rem;
+  }
+  .card-body {
+    overflow-x: auto;
+  }
+}
+
+
+/* ==========================================================
+   SweetAlert2 Custom Styling for Course Modals
+   ========================================================== */
+
+.swal2-popup {
+  border-radius: 10px !important;
+  padding: 1.5rem 2rem !important;
+}
+
+.swal2-title {
+  color: #A50000 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  margin-bottom: 1rem !important;
+  letter-spacing: 0.5px;
+}
+
+/* Input + Select fields */
+.swal2-input,
+.swal2-select {
+  width: 100% !important;
+  max-width: 460px;
+  margin: 0.4rem auto !important;
+  font-size: 0.95rem !important;
+  padding: 0.5rem 0.75rem !important;
+  border: 1px solid #ccc !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transition: border-color 0.25s ease;
+}
+
+.swal2-input:focus,
+.swal2-select:focus {
+  border-color: #A50000 !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 0.15rem rgba(165,0,0,0.25) !important;
+}
+
+/* Ensures select line spacing + no horizontal scroll */
+.swal2-select {
+  height: 42px !important;
+  overflow: hidden !important;
+}
+
+/* Buttons */
+.swal2-actions {
+  margin-top: 1rem !important;
+  gap: 0.75rem !important;
+}
+
+.swal2-confirm {
+  background-color: #A50000 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1.5rem !important;
+  border-radius: 5px !important;
+  transition: background-color 0.25s ease;
+}
+.swal2-confirm:hover {
+  background-color: #7c0000 !important;
+}
+
+.swal2-cancel {
+  background-color: #6c757d !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1.5rem !important;
+  border-radius: 5px !important;
+}
+
+.swal2-cancel:hover {
+  background-color: #5c636a !important;
+}
+
+/* Responsive popup width */
+@media (max-width: 480px) {
+  .swal2-popup {
+    width: 90% !important;
+    padding: 1.25rem !important;
+  }
+  .swal2-input,
+  .swal2-select {
+    font-size: 0.9rem !important;
+  }
+}

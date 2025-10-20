@@ -1,0 +1,159 @@
+/* ==========================================================
+   Teachers Page Styling – Match Students Format
+   ========================================================== */
+#teachers-section h3 {
+  color: #A50000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+/* ---------- FILTER CONTROLS ---------- */
+#teachers-section .filter-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-start;
+  align-content: flex-start;
+}
+
+/* Equal height & border radius */
+#teachers-section .filter-controls select,
+#teachers-section .filter-controls input,
+#teachers-section .filter-controls button {
+  height: 36px;
+  border-radius: 4px;
+}
+
+/* Selects */
+#teachers-section .filter-controls select {
+  border: 1.5px solid #000;
+  color: #000;
+  font-weight: 500;
+  min-width: 170px;
+}
+
+/* Input */
+#teachers-section .filter-controls input {
+  border: 1.5px solid #000;
+  color: #000;
+}
+
+/* Focus */
+#teachers-section .filter-controls select:focus,
+#teachers-section .filter-controls input:focus {
+  box-shadow: 0 0 0 0.15rem rgba(165,0,0,.25);
+  border-color: #000;
+}
+
+/* unified inner styling */
+#teachers-section .filter-controls .form-select,
+#teachers-section .filter-controls .form-control {
+  border: 1.5px solid #000;
+  border-radius: 4px;
+  height: 38px;
+  padding: 0 0.75rem;
+  background-color: #fff;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+#teachers-section .filter-controls .form-select:focus,
+#teachers-section .filter-controls .form-control:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: #A50000 !important;
+}
+
+#teachers-section .filter-controls .form-select:hover,
+#teachers-section .filter-controls .form-control:hover {
+  border-color: #7c0000;
+}
+
+/* Custom arrow for select elements */
+#teachers-section .filter-controls .form-select {
+  appearance: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' \
+      viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23A50000' \
+      stroke-linecap='round' stroke-linejoin='round' stroke-width='2' \
+      d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .75rem center;
+  background-size: 12px 8px;
+}
+
+/* Refresh button */
+#teachers-section #refreshTeachers {
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  background-color: #A50000;
+  color: #f2f2f2;
+  border: none;
+}
+#teachers-section #refreshTeachers:hover {
+  background-color: #bc4c4c;
+  
+}
+
+/* ---------- TABLE STYLING ---------- */
+#teachersTable thead {
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #A50000;
+}
+#teachersTable th {
+  color: #A50000;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+#teachersTable tbody tr:hover {
+  background-color: #fff5f5;
+}
+#teachersTable .btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+/* ---------- RESPONSIVE BEHAVIOR ---------- */
+@media (max-width: 767px) {
+  #teachers-section .d-flex {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #teachers-section .filter-controls {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch !important;
+  }
+  #teachers-section .filter-controls select,
+  #teachers-section .filter-controls input,
+  #teachers-section .filter-controls button {
+    width: 100%;
+  }
+
+  .card-body { overflow-x: auto; }
+  #teachersTable { min-width: 750px; font-size: 0.9rem; }
+}
+
+/* ---------- Center refresh icon on mobile ---------- */
+@media (max-width: 767px) {
+  #teachers-section .filter-controls {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  /* Center only the refresh button itself */
+  #teachers-section #refreshTeachers {
+    align-self: center;        /* centers button horizontally */
+    margin-top: 6px;           /* small space before the icon */
+  }
+}

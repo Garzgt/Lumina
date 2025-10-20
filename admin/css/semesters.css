@@ -1,0 +1,22 @@
+.text-maroon { color:#A50000!important; }
+.bg-maroon   { background-color:#A50000!important; }
+.btn-maroon  { background:#A50000; color:#fff; }
+.btn-maroon:hover { background:#7d0000; color:#fff; }
+
+.stat-card {
+  border:1px solid #eee;
+  transition:transform .2s;
+}
+.stat-card:hover { transform:translateY(-3px); }
+
+.table thead {
+  background:#fafafa;
+  font-weight:600;
+}
+.badge { font-size:.8rem; }
+
+@media(max-width:768px){
+  #semesters-section h3 { font-size:1.1rem; }
+  .stat-card h6{ font-size:.8rem; }
+  .table-responsive { font-size:.85rem; }
+}
