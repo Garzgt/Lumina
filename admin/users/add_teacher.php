@@ -6,53 +6,99 @@ $campuses = $conn
   ->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<section id="add-teacher-section" class="py-3">
-  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-    <h3 class="fw-bold text-maroon mb-0">
-      <i class="bi bi-person-plus me-2"></i> Add Teacher
-    </h3>
+<div class="aat-container">
+  
+  <!-- Header -->
+  <div class="aat-header">
+    <div class="aat-title-section">
+      <div class="aat-icon">
+        <i class="bi bi-person-plus-fill"></i>
+      </div>
+      <div class="aat-title-text">
+        <h2 class="aat-main-title">Add Teacher</h2>
+        <p class="aat-subtitle">Create a new faculty account</p>
+      </div>
+    </div>
   </div>
 
-  <!-- ================= FORM ================= -->
-  <form id="addTeacherForm" class="teacher-form">
-    <div class="row g-3">
+  <!-- Form Card -->
+  <div class="aat-form-card">
+    <form id="addTeacherForm" class="aat-form">
+      
+      <div class="aat-form-grid">
+        
+        <!-- Full Name -->
+        <div class="aat-form-group">
+          <label class="aat-form-label">
+            <i class="bi bi-person"></i>
+            Full Name
+          </label>
+          <input type="text" 
+                 name="full_name" 
+                 class="aat-form-input" 
+                 placeholder="Enter teacher's full name" 
+                 required>
+        </div>
 
-      <div class="col-lg-6 col-md-12">
-        <label class="form-label fw-semibold">Full Name</label>
-        <input type="text" name="full_name" class="form-control" placeholder="Enter full name" required>
+        <!-- Email -->
+        <div class="aat-form-group">
+          <label class="aat-form-label">
+            <i class="bi bi-envelope"></i>
+            Email Address
+          </label>
+          <input type="email" 
+                 name="email" 
+                 id="teacherEmail" 
+                 class="aat-form-input" 
+                 placeholder="teacher@pampangastateu.edu.ph" 
+                 required>
+          <div class="aat-invalid-feedback">This email already exists in the database.</div>
+        </div>
+
+        <!-- Campus -->
+        <div class="aat-form-group">
+          <label class="aat-form-label">
+            <i class="bi bi-building"></i>
+            Campus
+          </label>
+          <select name="campus_id" id="campusSelect" class="aat-form-select" required>
+            <option value="">Select Campus</option>
+            <?php foreach ($campuses as $c): ?>
+              <option value="<?= $c['campus_id'] ?>">
+                <?= htmlspecialchars($c['campus_name']) ?>
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+
+        <!-- Department -->
+        <div class="aat-form-group">
+          <label class="aat-form-label">
+            <i class="bi bi-diagram-3"></i>
+            Department
+          </label>
+          <select name="department_id" id="departmentSelect" class="aat-form-select" required>
+            <option value="">Select Department</option>
+          </select>
+        </div>
+
       </div>
 
-      <div class="col-lg-6 col-md-12">
-        <label class="form-label fw-semibold">Email</label>
-        <input type="email" name="email" id="teacherEmail" class="form-control" placeholder="teacher@pampangastateu.edu.ph" required>
-        <div class="invalid-feedback">This email already exists in the database.</div>
+      <!-- Action Buttons -->
+      <div class="aat-form-actions">
+        <button type="submit" class="aat-btn-submit" id="saveTeacherBtn">
+          <i class="bi bi-check-circle-fill"></i>
+          Save Teacher
+        </button>
+        <button type="reset" class="aat-btn-reset">
+          <i class="bi bi-x-circle-fill"></i>
+          Reset Form
+        </button>
       </div>
 
-      <div class="col-lg-6 col-md-12">
-        <label class="form-label fw-semibold">Campus</label>
-        <select name="campus_id" id="campusSelect" class="form-select" required>
-          <option value="">Select Campus</option>
-          <?php foreach ($campuses as $c): ?>
-            <option value="<?= $c['campus_id'] ?>"><?= htmlspecialchars($c['campus_name']) ?></option>
-          <?php endforeach; ?>
-        </select>
-      </div>
+    </form>
+  </div>
 
-      <div class="col-lg-6 col-md-12">
-        <label class="form-label fw-semibold">Department</label>
-        <select name="department_id" id="departmentSelect" class="form-select" required>
-          <option value="">Select Department</option>
-        </select>
-      </div>
-    </div>
+</div>
 
-    <div class="mt-4 d-flex justify-content-end gap-2">
-      <button type="submit" class="btn btn-maroon" id="saveTeacherBtn">
-        <i class="bi bi-save me-1"></i> Save Teacher
-      </button>
-      <button type="reset" class="btn btn-secondary">
-        <i class="bi bi-x-circle me-1"></i> Cancel
-      </button>
-    </div>
-  </form>
-</section>
+<script src="../script/add_teacher.js"></script>

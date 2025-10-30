@@ -1,22 +1,660 @@
-.text-maroon { color:#A50000!important; }
-.bg-maroon   { background-color:#A50000!important; }
-.btn-maroon  { background:#A50000; color:#fff; }
-.btn-maroon:hover { background:#7d0000; color:#fff; }
+/* ═══════════════════════════════════════════════════════════
+   SEMESTERS MANAGEMENT PAGE
+   Prefix: .sem-
+   ═══════════════════════════════════════════════════════════ */
 
-.stat-card {
-  border:1px solid #eee;
-  transition:transform .2s;
+/* Container */
+.sem-container {
+  padding: 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
 }
-.stat-card:hover { transform:translateY(-3px); }
 
-.table thead {
-  background:#fafafa;
-  font-weight:600;
+/* Header */
+.sem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e2e8f0;
 }
-.badge { font-size:.8rem; }
 
-@media(max-width:768px){
-  #semesters-section h3 { font-size:1.1rem; }
-  .stat-card h6{ font-size:.8rem; }
-  .table-responsive { font-size:.85rem; }
+.sem-title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sem-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.75rem;
+  box-shadow: 0 8px 16px rgba(20, 184, 166, 0.25);
+}
+
+.sem-title-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sem-main-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.5px;
+}
+
+.sem-subtitle {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.95rem;
+  color: #718096;
+}
+
+.sem-header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.sem-btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(165, 0, 0, 0.25);
+}
+
+.sem-btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(165, 0, 0, 0.35);
+}
+
+.sem-btn-add i {
+  font-size: 1.1rem;
+}
+
+.sem-btn-refresh {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: #64748b;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.sem-btn-refresh:hover {
+  background: #f8f9fa;
+  border-color: #cbd5e1;
+  transform: rotate(180deg);
+}
+
+/* Stats Grid */
+.sem-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.sem-stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.sem-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.sem-stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.sem-card-total .sem-stat-icon {
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+}
+
+.sem-card-active .sem-stat-icon {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.sem-card-published .sem-stat-icon {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.sem-card-upcoming .sem-stat-icon {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.sem-stat-content {
+  flex: 1;
+}
+
+.sem-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 0.25rem 0;
+  line-height: 1;
+}
+
+.sem-stat-label {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Table Card */
+.sem-table-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+
+.sem-table-wrapper {
+  overflow-x: auto;
+}
+
+/* Table */
+.sem-data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sem-data-table thead {
+  background: linear-gradient(135deg, #A50000 0%, #8a0000 100%);
+}
+
+.sem-data-table thead th {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.sem-col-status,
+.sem-col-published {
+  width: 120px;
+}
+
+.sem-col-action {
+  width: 160px;
+  text-align: center !important;
+}
+
+/* Table Body */
+.sem-table-row {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sem-table-row:hover {
+  background: #f8f9fa;
+}
+
+.sem-data-table tbody td {
+  padding: 1.25rem 1rem;
+  color: #2d3748;
+  font-size: 0.95rem;
+}
+
+/* Name Cell */
+.sem-name-badge {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+  color: #115e59;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1px solid #5eead4;
+}
+
+/* Year Cell */
+.sem-year-cell {
+  color: #475569;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+/* Date Cell */
+.sem-date-cell {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* Status Badges */
+.sem-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.sem-status-active {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.sem-status-upcoming {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.sem-status-closed {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.sem-status-badge i {
+  font-size: 0.7rem;
+}
+
+/* Published Badges */
+.sem-published-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.sem-pub-yes {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.sem-pub-no {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.sem-published-badge i {
+  font-size: 0.9rem;
+}
+
+/* Action Buttons */
+.sem-action-cell {
+  text-align: center;
+}
+
+.sem-action-group {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.sem-action-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.sem-btn-edit {
+  border-color: #14b8a6;
+  color: #14b8a6;
+}
+
+.sem-btn-edit:hover {
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
+}
+
+.sem-btn-publish {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.sem-btn-publish:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.sem-btn-delete {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.sem-btn-delete:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+/* Legend */
+.sem-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.sem-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sem-legend-badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.sem-legend-active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.sem-legend-upcoming {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.sem-legend-closed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.sem-legend-text {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Modal */
+.sem-modal-content {
+  border-radius: 16px;
+  border: none;
+  overflow: hidden;
+}
+
+.sem-modal-header {
+  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
+  color: white;
+  padding: 1.5rem;
+  border: none;
+}
+
+.sem-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.sem-modal-close {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
+.sem-modal-close:hover {
+  transform: rotate(90deg);
+}
+
+.sem-modal-body {
+  padding: 2rem;
+}
+
+.sem-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.sem-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.sem-form-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 0.5rem;
+}
+
+.sem-form-label i {
+  color: #14b8a6;
+  font-size: 1rem;
+}
+
+.sem-form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  color: #2d3748;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.sem-form-input::placeholder {
+  color: #94a3b8;
+}
+
+.sem-form-input:hover {
+  border-color: #cbd5e1;
+}
+
+.sem-form-input:focus {
+  outline: none;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.sem-modal-footer {
+  padding: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.sem-btn-save,
+.sem-btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sem-btn-save {
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
+}
+
+.sem-btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(20, 184, 166, 0.35);
+}
+
+.sem-btn-cancel {
+  background: white;
+  color: #64748b;
+  border: 2px solid #e2e8f0;
+}
+
+.sem-btn-cancel:hover {
+  background: #f8f9fa;
+  border-color: #cbd5e1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sem-container {
+    padding: 1rem;
+  }
+  
+  .sem-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .sem-data-table {
+    min-width: 1200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sem-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .sem-title-section {
+    justify-content: center;
+  }
+  
+  .sem-header-actions {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .sem-main-title {
+    font-size: 1.5rem;
+  }
+  
+  .sem-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .sem-data-table thead th,
+  .sem-data-table tbody td {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  .sem-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .sem-modal-footer {
+    flex-direction: column;
+  }
+
+  .sem-btn-save,
+  .sem-btn-cancel {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .sem-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  .sem-main-title {
+    font-size: 1.25rem;
+  }
+  
+  .sem-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sem-data-table {
+    min-width: 900px;
+  }
+  
+  .sem-action-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+
+  .sem-legend {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 }

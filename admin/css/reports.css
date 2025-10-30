@@ -1,138 +1,516 @@
-/* ======================================================
-   REPORTS DASHBOARD  •  LUMINA Themed Style
-   ====================================================== */
+/* ═══════════════════════════════════════════════════════════
+   REPORTS PAGE
+   Prefix: .rep-
+   ═══════════════════════════════════════════════════════════ */
 
-/* ─── Base Theme ─────────────────────────────────────── */
-.text-maroon { color:#A50000!important; }
-.btn-maroon  {
-  background:#A50000;
-  color:#fff;
-  border:none;
-  transition:all .2s ease;
-}
-.btn-maroon:hover,
-.btn-maroon:focus {
-  background:#7d0000;
-  color:#fff;
-}
-.btn-outline-secondary:hover {
-  background:#f3f3f3;
-  color:#000;
-}
-#reports-section {
-  font-family:'Poppins',sans-serif;
-  color:#333;
+/* Container */
+.rep-container {
+  padding: 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
-/* ─── Card + Filters ─────────────────────────────────── */
-#reports-section .card {
-  border:1px solid #e7e7e7;
-  border-radius:6px;
-}
-#reports-section .card-body {
-  padding:1.2rem 1.3rem 1rem;
-}
-#reports-section label.form-label {
-  font-weight:600;
-  font-size:0.9rem;
-}
-#reports-section select.form-select {
-  font-size:0.9rem;
-  padding:.45rem .6rem;
-}
-#reports-section .row.g-3 > div {
-  transition:all .2s;
+/* Header */
+.rep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e2e8f0;
 }
 
-/* ─── Buttons ────────────────────────────────────────── */
-#generateReportBtn {
-  min-width:110px;
-  background:#A50000;
-  color:#fff;
-  border:none;
-}
-#generateReportBtn:hover { background:#7d0000; }
-#exportPdfBtn,#exportCsvBtn { min-width:90px; }
-
-/* ─── Table Styling ──────────────────────────────────── */
-#reports-section .table-responsive {
-  width:100%;
-  overflow-x:auto;
-}
-#reports-section table {
-  width:100%;
-  border-collapse:collapse;
-  font-size:.9rem;
-}
-#reports-section table thead {
-  background:#fafafa;
-  font-weight:600;
-  border-bottom:2px solid #ddd;
-}
-#reports-section table th,
-#reports-section table td {
-  padding:.65rem .75rem;
-  vertical-align:middle;
-  text-align:left;
-  white-space:nowrap;
-}
-#reports-section table tbody tr:nth-child(even){
-  background:#fcfcfc;
-}
-#reports-section table tbody tr:hover{
-  background:#fff4f4;
+.rep-title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
-/* ─── Responsive Design ──────────────────────────────── */
-@media (max-width: 992px) {
-  #reports-section .card-body .row > div {
-    flex:0 0 50%;
-    max-width:50%;
+.rep-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.75rem;
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.25);
+}
+
+.rep-title-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.rep-main-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.5px;
+}
+
+.rep-subtitle {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.95rem;
+  color: #718096;
+}
+
+.rep-header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.rep-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+.rep-quick-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+}
+
+/* Filters Card */
+.rep-filters-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+}
+
+.rep-filters-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.rep-filters-header i {
+  color: #6366f1;
+  font-size: 1.25rem;
+}
+
+.rep-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.rep-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rep-type-item {
+  grid-column: span 2;
+}
+
+.rep-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.rep-filter-label i {
+  color: #A50000;
+  font-size: 1rem;
+}
+
+.rep-filter-select {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  color: #2d3748;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rep-filter-select:hover {
+  border-color: #cbd5e1;
+}
+
+.rep-filter-select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.rep-type-select {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-color: #7dd3fc;
+  font-weight: 600;
+}
+
+/* Action Buttons Section */
+.rep-actions-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.rep-btn-generate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+.rep-btn-generate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.rep-btn-generate i {
+  font-size: 1.1rem;
+}
+
+.rep-export-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.rep-btn-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: white;
+  border: 2px solid;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rep-export-pdf {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.rep-export-pdf:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+.rep-export-csv {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.rep-export-csv:hover {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.rep-btn-export i {
+  font-size: 1rem;
+}
+
+/* Table Card */
+.rep-table-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+}
+
+.rep-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.rep-table-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+}
+
+.rep-table-info {
+  display: flex;
+  align-items: center;
+}
+
+.rep-info-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid #93c5fd;
+}
+
+.rep-info-badge i {
+  font-size: 0.9rem;
+}
+
+.rep-table-wrapper {
+  overflow-x: auto;
+}
+
+/* Table */
+.rep-data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rep-data-table thead {
+  background: linear-gradient(135deg, #A50000 0%, #8a0000 100%);
+}
+
+.rep-data-table thead th {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.rep-col-num {
+  width: 60px;
+  text-align: center !important;
+}
+
+.rep-col-gwa {
+  width: 120px;
+}
+
+.rep-col-remarks {
+  width: 150px;
+}
+
+/* Table Body */
+.rep-data-table tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.rep-data-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.rep-data-table tbody td {
+  padding: 1.25rem 1rem;
+  color: #2d3748;
+  font-size: 0.95rem;
+}
+
+/* Empty State */
+.rep-empty-state {
+  padding: 0 !important;
+  border: none !important;
+}
+
+.rep-empty-content {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.rep-empty-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rep-empty-icon i {
+  font-size: 2.5rem;
+  color: #9ca3af;
+  opacity: 0.5;
+}
+
+.rep-empty-content h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.rep-empty-content p {
+  margin: 0;
+  color: #718096;
+  font-size: 0.95rem;
+}
+
+/* Report Data Styles */
+.rep-gwa-badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-family: monospace;
+  border: 1px solid #fcd34d;
+}
+
+.rep-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+  color: #9f1239;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid #f9a8d4;
+}
+
+.rep-status-active {
+  color: #059669;
+  font-weight: 600;
+}
+
+.rep-status-inactive {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .rep-container {
+    padding: 1rem;
   }
-  #reports-section select.form-select {
-    font-size:.875rem;
+  
+  .rep-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .rep-data-table {
+    min-width: 900px;
+  }
+
+  .rep-type-item {
+    grid-column: span 1;
   }
 }
 
 @media (max-width: 768px) {
-  #reports-section h3 {
-    font-size:1.1rem;
-    margin-bottom:.6rem;
+  .rep-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .rep-title-section {
+    justify-content: center;
+  }
+  
+  .rep-main-title {
+    font-size: 1.5rem;
+  }
+  
+  .rep-filters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .rep-actions-section {
+    flex-direction: column;
   }
 
-  /* Stack filters vertically */
-  #reports-section .card-body .row > div {
-    flex:0 0 100%;
-    max-width:100%;
+  .rep-export-group {
+    width: 100%;
+    justify-content: stretch;
   }
 
-  #reports-section select.form-select,
-  #reports-section label.form-label {
-    font-size:0.9rem;
+  .rep-btn-generate,
+  .rep-btn-export {
+    width: 100%;
+    justify-content: center;
   }
 
-  #reports-section .btn {
-    width:100%;
-    margin-bottom:6px;
+  .rep-table-header {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
   }
-
-  #reports-section table {
-    font-size:.84rem;
-  }
-
-  #reports-section table th,
-  #reports-section table td {
-    white-space:nowrap;
-    padding:.55rem .6rem;
+  
+  .rep-data-table thead th,
+  .rep-data-table tbody td {
+    padding: 0.75rem;
+    font-size: 0.85rem;
   }
 }
 
 @media (max-width: 480px) {
-  #reports-section table {
-    font-size:.8rem;
+  .rep-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
   }
-  #reports-section table th,
-  #reports-section table td {
-    padding:.45rem .5rem;
+  
+  .rep-main-title {
+    font-size: 1.25rem;
+  }
+  
+  .rep-data-table {
+    min-width: 700px;
   }
 }

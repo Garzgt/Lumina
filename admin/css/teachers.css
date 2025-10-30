@@ -1,159 +1,491 @@
-/* ==========================================================
-   Teachers Page Styling – Match Students Format
-   ========================================================== */
-#teachers-section h3 {
-  color: #A50000;
+/* ═══════════════════════════════════════════════════════════
+   TEACHERS MANAGEMENT PAGE
+   Prefix: .tea-
+   ═══════════════════════════════════════════════════════════ */
+
+/* Container */
+.tea-container {
+  padding: 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Header */
+.tea-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.tea-title-section {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 700;
+  gap: 1rem;
 }
 
-/* ---------- FILTER CONTROLS ---------- */
-#teachers-section .filter-controls {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0.6rem;
-  align-items: center;
-  justify-content: flex-start;
-  align-content: flex-start;
-}
-
-/* Equal height & border radius */
-#teachers-section .filter-controls select,
-#teachers-section .filter-controls input,
-#teachers-section .filter-controls button {
-  height: 36px;
-  border-radius: 4px;
-}
-
-/* Selects */
-#teachers-section .filter-controls select {
-  border: 1.5px solid #000;
-  color: #000;
-  font-weight: 500;
-  min-width: 170px;
-}
-
-/* Input */
-#teachers-section .filter-controls input {
-  border: 1.5px solid #000;
-  color: #000;
-}
-
-/* Focus */
-#teachers-section .filter-controls select:focus,
-#teachers-section .filter-controls input:focus {
-  box-shadow: 0 0 0 0.15rem rgba(165,0,0,.25);
-  border-color: #000;
-}
-
-/* unified inner styling */
-#teachers-section .filter-controls .form-select,
-#teachers-section .filter-controls .form-control {
-  border: 1.5px solid #000;
-  border-radius: 4px;
-  height: 38px;
-  padding: 0 0.75rem;
-  background-color: #fff;
-  transition: background-color .15s ease, border-color .15s ease;
-}
-
-#teachers-section .filter-controls .form-select:focus,
-#teachers-section .filter-controls .form-control:focus {
-  outline: none !important;
-  box-shadow: none !important;
-  border-color: #A50000 !important;
-}
-
-#teachers-section .filter-controls .form-select:hover,
-#teachers-section .filter-controls .form-control:hover {
-  border-color: #7c0000;
-}
-
-/* Custom arrow for select elements */
-#teachers-section .filter-controls .form-select {
-  appearance: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' \
-      viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23A50000' \
-      stroke-linecap='round' stroke-linejoin='round' stroke-width='2' \
-      d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right .75rem center;
-  background-size: 12px 8px;
-}
-
-/* Refresh button */
-#teachers-section #refreshTeachers {
-  width: 36px;
+.tea-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: transparent;
-  background-color: #A50000;
-  color: #f2f2f2;
-  border: none;
-}
-#teachers-section #refreshTeachers:hover {
-  background-color: #bc4c4c;
-  
+  color: white;
+  font-size: 1.75rem;
+  box-shadow: 0 8px 16px rgba(139, 92, 246, 0.25);
 }
 
-/* ---------- TABLE STYLING ---------- */
-#teachersTable thead {
-  background-color: #f9f9f9;
-  border-bottom: 2px solid #A50000;
+.tea-title-text {
+  display: flex;
+  flex-direction: column;
 }
-#teachersTable th {
-  color: #A50000;
+
+.tea-main-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.5px;
+}
+
+.tea-subtitle {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.95rem;
+  color: #718096;
+}
+
+.tea-count-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  color: #5b21b6;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid #c4b5fd;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+}
+
+.tea-count-badge i {
+  font-size: 1.25rem;
+}
+
+.tea-count-badge span {
+  font-size: 1.5rem;
+}
+
+/* Filters Card */
+.tea-filters-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+}
+
+.tea-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.tea-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tea-search-item {
+  grid-column: span 1;
+}
+
+.tea-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
   font-weight: 600;
+  color: #475569;
   text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
-#teachersTable tbody tr:hover {
-  background-color: #fff5f5;
+
+.tea-filter-label i {
+  color: #A50000;
+  font-size: 1rem;
 }
-#teachersTable .btn {
-  width: 30px;
-  height: 30px;
-  padding: 0;
+
+.tea-filter-select {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  color: #2d3748;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tea-filter-select:hover {
+  border-color: #cbd5e1;
+}
+
+.tea-filter-select:focus {
+  outline: none;
+  border-color: #A50000;
+  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
+}
+
+/* Search Wrapper */
+.tea-search-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tea-search-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  color: #2d3748;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tea-search-input:hover {
+  border-color: #cbd5e1;
+}
+
+.tea-search-input:focus {
+  outline: none;
+  border-color: #A50000;
+  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
+}
+
+.tea-refresh-btn {
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+}
+
+.tea-refresh-btn:hover {
+  transform: rotate(180deg);
+  box-shadow: 0 4px 12px rgba(165, 0, 0, 0.25);
+}
+
+.tea-refresh-btn i {
+  font-size: 1.1rem;
+}
+
+/* Table Card */
+.tea-table-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+}
+
+.tea-table-wrapper {
+  overflow-x: auto;
+}
+
+/* Table */
+.tea-data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tea-data-table thead {
+  background: linear-gradient(135deg, #A50000 0%, #8a0000 100%);
+}
+
+.tea-data-table thead th {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.tea-col-num {
+  width: 60px;
+  text-align: center !important;
+}
+
+.tea-col-department {
+  width: 200px;
+}
+
+.tea-col-status {
+  width: 120px;
+}
+
+.tea-col-action {
+  width: 140px;
+  text-align: center !important;
+}
+
+/* Table Body */
+.tea-table-row {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tea-table-row:hover {
+  background: #f8f9fa;
+}
+
+.tea-data-table tbody td {
+  padding: 1.25rem 1rem;
+  color: #2d3748;
+  font-size: 0.95rem;
+}
+
+/* Row Number */
+.tea-number-cell {
+  text-align: center;
+}
+
+.tea-row-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #4b5563;
 }
 
-/* ---------- RESPONSIVE BEHAVIOR ---------- */
-@media (max-width: 767px) {
-  #teachers-section .d-flex {
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-  #teachers-section .filter-controls {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch !important;
-  }
-  #teachers-section .filter-controls select,
-  #teachers-section .filter-controls input,
-  #teachers-section .filter-controls button {
-    width: 100%;
-  }
-
-  .card-body { overflow-x: auto; }
-  #teachersTable { min-width: 750px; font-size: 0.9rem; }
+/* Teacher Info */
+.tea-teacher-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-/* ---------- Center refresh icon on mobile ---------- */
-@media (max-width: 767px) {
-  #teachers-section .filter-controls {
-    flex-direction: column;
-    align-items: stretch !important;
-  }
+.tea-teacher-avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(139, 92, 246, 0.25);
+}
 
-  /* Center only the refresh button itself */
-  #teachers-section #refreshTeachers {
-    align-self: center;        /* centers button horizontally */
-    margin-top: 6px;           /* small space before the icon */
+.tea-teacher-name {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* Email Cell */
+.tea-email-cell {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.tea-email-cell i {
+  margin-right: 0.25rem;
+  color: #8b5cf6;
+}
+
+/* Department Badge */
+.tea-department-badge {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid #fcd34d;
+}
+
+/* Campus Cell */
+.tea-campus-cell {
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Status Badges */
+.tea-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.tea-status-active {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.tea-status-inactive {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.tea-status-badge i {
+  font-size: 0.9rem;
+}
+
+/* Action Buttons */
+.tea-action-cell {
+  text-align: center;
+}
+
+.tea-action-group {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.tea-action-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.tea-btn-edit {
+  border-color: #8b5cf6;
+  color: #8b5cf6;
+}
+
+.tea-btn-edit:hover {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
+}
+
+.tea-btn-delete {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.tea-btn-delete:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .tea-container {
+    padding: 1rem;
+  }
+  
+  .tea-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .tea-data-table {
+    min-width: 1000px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tea-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .tea-title-section {
+    justify-content: center;
+  }
+  
+  .tea-count-badge {
+    justify-content: center;
+  }
+  
+  .tea-main-title {
+    font-size: 1.5rem;
+  }
+  
+  .tea-filters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tea-search-item {
+    grid-column: span 1;
+  }
+  
+  .tea-data-table thead th,
+  .tea-data-table tbody td {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tea-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  .tea-main-title {
+    font-size: 1.25rem;
+  }
+  
+  .tea-count-badge {
+    font-size: 0.9rem;
+  }
+  
+  .tea-data-table {
+    min-width: 800px;
+  }
+  
+  .tea-action-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
   }
 }

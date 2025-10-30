@@ -1,51 +1,120 @@
 <?php
-require_once "../config/db.php";
+require_once '../config/db.php';
 
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-$type = isset($_GET['type']) ? $_GET['type'] : '';
+// Get parameters
+$type = $_GET['type'] ?? '';
+$id = $_GET['id'] ?? '';
 
-$allowed = [
-    'grade_screenshot',
-    'certificate_of_registration',
-    'student_id_card',
-    'formal_picture',
-    'profile' // Add this for user profile images
-];
+// Enable error logging
+error_log("file_blob.php - Type: $type, User ID: $id");
 
-if (!$id || !in_array($type, $allowed)) {
-    http_response_code(400);
-    exit('Invalid request');
-}
-
-if ($type === 'profile') {
-    // Fetch from users table
-    $stmt = $conn->prepare("SELECT profile_picture_blob, profile_picture_mime FROM users WHERE user_id=?");
-    $stmt->execute([$id]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$row || !$row['profile_picture_blob']) {
-        http_response_code(404);
-        exit('Profile image not found');
-    }
-
-    header("Content-Type: " . ($row['profile_picture_mime'] ?: 'image/png'));
-    echo $row['profile_picture_blob'];
+// Validate inputs
+if (empty($type) || empty($id) || !is_numeric($id)) {
+    error_log("Invalid parameters");
+    serveDefaultImage();
     exit;
 }
 
-// For submission files
-$col_blob = $type . '_blob';
-$col_mime = $type . '_mime';
-
-$stmt = $conn->prepare("SELECT $col_blob, $col_mime FROM submissions WHERE submission_id=?");
-$stmt->execute([$id]);
-$row = $stmt->fetch(PDO::FETCH_ASSOC);
-
-if (!$row || !$row[$col_blob]) {
-    http_response_code(404);
-    exit('File not found');
+try {
+    if ($type === 'profile') {
+        
+        // ═══════════════════════════════════════════════════════
+        // STEP 1: Try users.profile_picture_blob (BLOB)
+        // ═══════════════════════════════════════════════════════
+        
+        $stmt = $conn->prepare("
+            SELECT 
+                profile_picture_blob,
+                profile_picture_mime
+            FROM users 
+            WHERE user_id = ?
+        ");
+        $stmt->execute([$id]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        if ($user && !empty($user['profile_picture_blob'])) {
+            $mimeType = $user['profile_picture_mime'] ?: 'image/jpeg';
+            error_log("✅ Serving users.profile_picture_blob for user $id (" . strlen($user['profile_picture_blob']) . " bytes)");
+            
+            header('Content-Type: ' . $mimeType);
+            header('Content-Length: ' . strlen($user['profile_picture_blob']));
+            header('Cache-Control: public, max-age=86400');
+            echo $user['profile_picture_blob'];
+            exit;
+        }
+        
+        // ═══════════════════════════════════════════════════════
+        // STEP 2: Try submissions.formal_picture_blob (BLOB) ⭐ NEW!
+        // ═══════════════════════════════════════════════════════
+        
+        $stmt2 = $conn->prepare("
+            SELECT 
+                formal_picture_blob,
+                formal_picture_mime
+            FROM submissions
+            WHERE student_id = ?
+            AND status = 'approved'
+            AND formal_picture_blob IS NOT NULL
+            ORDER BY created_at DESC
+            LIMIT 1
+        ");
+        $stmt2->execute([$id]);
+        $submission = $stmt2->fetch(PDO::FETCH_ASSOC);
+        
+        if ($submission && !empty($submission['formal_picture_blob'])) {
+            $mimeType = $submission['formal_picture_mime'] ?: 'image/jpeg';
+            error_log("✅ Serving submissions.formal_picture_blob for user $id (" . strlen($submission['formal_picture_blob']) . " bytes)");
+            
+            header('Content-Type: ' . $mimeType);
+            header('Content-Length: ' . strlen($submission['formal_picture_blob']));
+            header('Cache-Control: public, max-age=86400');
+            echo $submission['formal_picture_blob'];
+            exit;
+        }
+        
+        // ═══════════════════════════════════════════════════════
+        // STEP 3: No BLOB found - serve default
+        // ═══════════════════════════════════════════════════════
+        
+        error_log("❌ No BLOB image found for user $id - serving default");
+        serveDefaultImage();
+        exit;
+        
+    } else {
+        serveDefaultImage();
+        exit;
+    }
+    
+} catch (PDOException $e) {
+    error_log('❌ Database error in file_blob.php: ' . $e->getMessage());
+    serveDefaultImage();
+    exit;
 }
 
-header("Content-Type: " . ($row[$col_mime] ?: 'application/octet-stream'));
-echo $row[$col_blob];
-exit;
+/**
+ * Serve default placeholder image
+ */
+function serveDefaultImage() {
+    // Try multiple possible paths
+    $possiblePaths = [
+        __DIR__ . '/../img/default_user.png',
+        __DIR__ . '/../admin/img/default_user.png',
+        __DIR__ . '/../../img/default_user.png'
+    ];
+    
+    foreach ($possiblePaths as $path) {
+        if (file_exists($path)) {
+            error_log("✅ Serving default image: $path");
+            header('Content-Type: image/png');
+            header('Cache-Control: public, max-age=86400');
+            readfile($path);
+            exit;
+        }
+    }
+    
+    // Last resort: Generate 1x1 transparent PNG
+    error_log("⚠️ No default image found - generating placeholder");
+    header('Content-Type: image/png');
+    echo base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+}
+?>

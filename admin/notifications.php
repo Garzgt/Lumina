@@ -16,93 +16,242 @@ $users = $conn->query("
 ")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<section id="notifications-section" class="py-3">
-  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-    <h3 class="fw-bold text-maroon mb-0">
-      <i class="bi bi-megaphone-fill me-2"></i> Notifications
-    </h3>
-    <button class="btn btn-maroon" id="newNotifBtn">
-      <i class="bi bi-plus-circle me-1"></i>New Notification
-    </button>
-  </div>
-
-  <div class="table-responsive shadow-sm bg-white rounded">
-    <table class="table table-hover align-middle mb-0">
-      <thead class="table-light text-maroon">
-        <tr>
-          <th>#</th>
-          <th>Recipient</th>
-          <th>Type</th>
-          <th>Message</th>
-          <th>Sent At</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="notifBody">
-        <?php if ($notifications): $i=1; foreach ($notifications as $n): ?>
-          <tr data-id="<?= $n['notification_id'] ?>">
-            <td><?= $i++ ?></td>
-            <td><?= htmlspecialchars($n['recipient']) ?></td>
-            <td><?= ucfirst($n['type']) ?></td>
-            <td><?= htmlspecialchars(substr($n['message'],0,50)) ?>...</td>
-            <td><?= $n['sent_at'] ?></td>
-            <td>
-              <button class="btn btn-sm btn-outline-primary editNotifBtn">
-                <i class="bi bi-pencil-square"></i>
-              </button>
-              <button class="btn btn-sm btn-outline-danger deleteNotifBtn">
-                <i class="bi bi-trash"></i>
-              </button>
-            </td>
-          </tr>
-        <?php endforeach; else: ?>
-          <tr><td colspan="6" class="text-center text-muted py-3">No notifications yet.</td></tr>
-        <?php endif; ?>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- ===== Modal: Add/Edit ===== -->
-  <div class="modal fade" id="notifModal" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <form id="notifForm">
-          <input type="hidden" name="notification_id" id="notificationId" />
-          <div class="modal-header bg-maroon text-white">
-            <h5 class="modal-title">
-              <i class="bi bi-megaphone me-2"></i><span id="notifModalTitle">New</span> Notification
-            </h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-          </div>
-          <div class="modal-body">
-            <div class="mb-2">
-              <label class="form-label fw-semibold">Recipient</label>
-              <select class="form-select" name="recipient_id" id="recipient_id">
-                <option value="">All Recipients</option>
-                <?php foreach($users as $u): ?>
-                  <option value="<?= $u['user_id'] ?>"><?= htmlspecialchars($u['full_name']) ?></option>
-                <?php endforeach; ?>
-              </select>
-            </div>
-            <div class="mb-2">
-              <label class="form-label fw-semibold">Type</label>
-              <select class="form-select" name="type" id="type" required>
-                <option value="announcement">Announcement</option>
-                <option value="reminder">Reminder</option>
-                <option value="submission_status">Submission Status</option>
-              </select>
-            </div>
-            <div class="mb-2">
-              <label class="form-label fw-semibold">Message</label>
-              <textarea class="form-control" name="message" id="message" rows="3" required></textarea>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="submit" class="btn btn-maroon"><i class="bi bi-save me-1"></i>Save</button>
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          </div>
-        </form>
+<div class="not-container">
+  
+  <!-- Header -->
+  <div class="not-header">
+    <div class="not-title-section">
+      <div class="not-icon">
+        <i class="bi bi-megaphone-fill"></i>
+      </div>
+      <div class="not-title-text">
+        <h2 class="not-main-title">Notifications</h2>
+        <p class="not-subtitle">Send announcements and updates to users</p>
       </div>
     </div>
+    <div class="not-header-actions">
+      <button class="not-btn-new" id="newNotifBtn" type="button">
+        <i class="bi bi-plus-circle-fill"></i>
+        New Notification
+      </button>
+    </div>
   </div>
-</section>
+
+  <!-- Stats Cards -->
+  <div class="not-stats-grid">
+    
+    <div class="not-stat-card not-card-total">
+      <div class="not-stat-icon">
+        <i class="bi bi-bell-fill"></i>
+      </div>
+      <div class="not-stat-content">
+        <h3 class="not-stat-value"><?= count($notifications) ?></h3>
+        <p class="not-stat-label">Total Notifications</p>
+      </div>
+    </div>
+
+    <div class="not-stat-card not-card-announcement">
+      <div class="not-stat-icon">
+        <i class="bi bi-megaphone-fill"></i>
+      </div>
+      <div class="not-stat-content">
+        <h3 class="not-stat-value">
+          <?= count(array_filter($notifications, function($n) { return $n['type'] == 'announcement'; })) ?>
+        </h3>
+        <p class="not-stat-label">Announcements</p>
+      </div>
+    </div>
+
+    <div class="not-stat-card not-card-reminder">
+      <div class="not-stat-icon">
+        <i class="bi bi-alarm-fill"></i>
+      </div>
+      <div class="not-stat-content">
+        <h3 class="not-stat-value">
+          <?= count(array_filter($notifications, function($n) { return $n['type'] == 'reminder'; })) ?>
+        </h3>
+        <p class="not-stat-label">Reminders</p>
+      </div>
+    </div>
+
+    <div class="not-stat-card not-card-status">
+      <div class="not-stat-icon">
+        <i class="bi bi-info-circle-fill"></i>
+      </div>
+      <div class="not-stat-content">
+        <h3 class="not-stat-value">
+          <?= count(array_filter($notifications, function($n) { return $n['type'] == 'submission_status'; })) ?>
+        </h3>
+        <p class="not-stat-label">Status Updates</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Table Card -->
+  <div class="not-table-card">
+    <div class="not-table-wrapper">
+      <table class="not-data-table">
+        <thead>
+          <tr>
+            <th class="not-col-num">#</th>
+            <th class="not-col-recipient">Recipient</th>
+            <th class="not-col-type">Type</th>
+            <th class="not-col-message">Message</th>
+            <th class="not-col-date">Sent At</th>
+            <th class="not-col-action">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="notifBody">
+          <?php if ($notifications): ?>
+            <?php $i=1; foreach ($notifications as $n): ?>
+              <tr class="not-table-row" data-id="<?= $n['notification_id'] ?>">
+                <td class="not-number-cell">
+                  <span class="not-row-number"><?= $i++ ?></span>
+                </td>
+                <td class="not-recipient-cell">
+                  <div class="not-recipient-info">
+                    <div class="not-recipient-avatar">
+                      <i class="bi bi-person-fill"></i>
+                    </div>
+                    <span class="not-recipient-name"><?= htmlspecialchars($n['recipient']) ?></span>
+                  </div>
+                </td>
+                <td class="not-type-cell">
+                  <?php 
+                    $typeClass = '';
+                    $typeIcon = '';
+                    switch($n['type']) {
+                      case 'announcement':
+                        $typeClass = 'not-type-announcement';
+                        $typeIcon = 'bi-megaphone-fill';
+                        break;
+                      case 'reminder':
+                        $typeClass = 'not-type-reminder';
+                        $typeIcon = 'bi-alarm-fill';
+                        break;
+                      case 'submission_status':
+                        $typeClass = 'not-type-status';
+                        $typeIcon = 'bi-info-circle-fill';
+                        break;
+                    }
+                  ?>
+                  <span class="not-type-badge <?= $typeClass ?>">
+                    <i class="bi <?= $typeIcon ?>"></i>
+                    <?= ucfirst(str_replace('_', ' ', $n['type'])) ?>
+                  </span>
+                </td>
+                <td class="not-message-cell">
+                  <div class="not-message-preview">
+                    <?= htmlspecialchars(substr($n['message'], 0, 50)) ?><?= strlen($n['message']) > 50 ? '...' : '' ?>
+                  </div>
+                </td>
+                <td class="not-date-cell">
+                  <i class="bi bi-calendar-event"></i>
+                  <?= date('M d, Y H:i', strtotime($n['sent_at'])) ?>
+                </td>
+                <td class="not-action-cell">
+                  <div class="not-action-group">
+                    <button class="not-action-btn not-btn-edit editNotifBtn" title="Edit">
+                      <i class="bi bi-pencil-square"></i>
+                    </button>
+                    <button class="not-action-btn not-btn-delete deleteNotifBtn" title="Delete">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <tr>
+              <td colspan="6" class="not-empty-state">
+                <div class="not-empty-content">
+                  <div class="not-empty-icon">
+                    <i class="bi bi-bell-slash"></i>
+                  </div>
+                  <h4>No Notifications</h4>
+                  <p>Start sending notifications to users</p>
+                </div>
+              </td>
+            </tr>
+          <?php endif; ?>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="notifModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content not-modal-content">
+      <form id="notifForm">
+        <input type="hidden" name="notification_id" id="notificationId">
+        <div class="modal-header not-modal-header">
+          <h5 class="modal-title not-modal-title">
+            <i class="bi bi-megaphone-fill"></i>
+            <span id="notifModalTitle">New</span> Notification
+          </h5>
+          <button type="button" class="btn-close not-modal-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body not-modal-body">
+          
+          <div class="not-form-group">
+            <label class="not-form-label">
+              <i class="bi bi-people"></i>
+              Recipient
+            </label>
+            <select class="not-form-select" name="recipient_id" id="recipient_id">
+              <option value="">📢 All Recipients</option>
+              <?php foreach($users as $u): ?>
+                <option value="<?= $u['user_id'] ?>">👤 <?= htmlspecialchars($u['full_name']) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="not-form-group">
+            <label class="not-form-label">
+              <i class="bi bi-tag"></i>
+              Type
+            </label>
+            <select class="not-form-select" name="type" id="type" required>
+              <option value="announcement">📢 Announcement</option>
+              <option value="reminder">⏰ Reminder</option>
+              <option value="submission_status">📊 Submission Status</option>
+            </select>
+          </div>
+
+          <div class="not-form-group">
+            <label class="not-form-label">
+              <i class="bi bi-chat-text"></i>
+              Message
+            </label>
+            <textarea class="not-form-textarea" 
+                      name="message" 
+                      id="message" 
+                      rows="4" 
+                      placeholder="Enter your message here..."
+                      required></textarea>
+            <div class="not-char-count">
+              <span id="charCount">0</span> / 500 characters
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer not-modal-footer">
+          <button type="submit" class="not-btn-save">
+            <i class="bi bi-send-fill"></i>
+            Send Notification
+          </button>
+          <button type="button" class="not-btn-cancel" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle-fill"></i>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="script/notifications.js"></script>

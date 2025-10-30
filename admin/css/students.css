@@ -1,180 +1,539 @@
-/* ==========================================================
-   Students Page Styling – LUMINA
-   ========================================================== */
-#students-section h3 {
-  color: #A50000;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
+/* ═══════════════════════════════════════════════════════════
+   STUDENTS MANAGEMENT PAGE
+   Prefix: .stu-
+   ═══════════════════════════════════════════════════════════ */
+
+/* Container */
+.stu-container {
+  padding: 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
+/* Header */
+.stu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e2e8f0;
+}
 
+.stu-title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 
-
-
-#refreshStudents {
-  width: 36px;
+.stu-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: transparent;
-  background-color: #A50000;
-  color: #f2f2f2;
-  border: none;
-}
-#refreshStudents:hover {
-  background-color: #bc4c4c;
+  color: white;
+  font-size: 1.75rem;
+  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.25);
 }
 
-
-
-
-
-
-
-/* ==========================================================
-   FILTER CONTROLS
-   ========================================================== */
-
-/* General layout */
-.filter-controls {
+.stu-title-text {
   display: flex;
-  flex-wrap: nowrap;        /* stay horizontal on large screens */
-  gap: 0.6rem;
+  flex-direction: column;
+}
+
+.stu-main-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.5px;
+}
+
+.stu-subtitle {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.95rem;
+  color: #718096;
+}
+
+.stu-count-badge {
+  display: flex;
   align-items: center;
-  justify-content: flex-start;
-  align-content: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid #93c5fd;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
 
-/* Inputs, selects, buttons consistent height & radius */
-.filter-controls select,
-.filter-controls input,
-.filter-controls button {
-  height: 36px;
-  border-radius: 4px;
+.stu-count-badge i {
+  font-size: 1.25rem;
 }
 
-/* Select */
-.filter-controls select {
-  border: 1px solid #000000;
-  color: #000000;
-  font-weight: 500;
-  min-width: 170px;
+.stu-count-badge span {
+  font-size: 1.5rem;
 }
 
-/* Input */
-.filter-controls input {
-  border: 1px solid #000000;
-  color: #000000;
+/* Filters Card */
+.stu-filters-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
 }
 
-/* Focus styling */
-.filter-controls select:focus,
-.filter-controls input:focus {
-  box-shadow: 0 0 0 0.15rem rgba(165,0,0,.25);
-  border-color: #000000;
+.stu-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
 }
 
-/* Stable borders (prevent focus jump) */
-.filter-controls .form-select,
-.filter-controls .form-control {
-  border: 1.5px solid #000000;
-  border-radius: 4px;
-  box-sizing: border-box;
-  height: 38px;
-  padding: 0 0.75rem;
-  background-color: #fff;
-  transition: background-color .15s ease, border-color .15s ease;
+.stu-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-/* Focus and active states */
-.filter-controls .form-select:focus,
-.filter-controls .form-control:focus,
-.filter-controls .form-select:active,
-.filter-controls .form-control:active {
-  outline: none !important;
-  box-shadow: none !important;        /* remove blue glow */
-  border-width: 1.5px !important;
-  border-color: #A50000 !important;
-  background-color: #fff;
+.stu-search-item {
+  grid-column: span 1;
 }
 
-.filter-controls .form-select:hover,
-.filter-controls .form-control:hover {
-  border-color: #7c0000;
-}
-
-/* Custom arrow for select */
-.filter-controls .form-select {
-  appearance: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23A50000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right .75rem center;
-  background-size: 12px 8px;
-}
-
-/* ==========================================================
-   TABLE STYLING
-   ========================================================== */
-#studentsTable thead {
-  background-color: #f9f9f9;
-  border-bottom: 2px solid #A50000;
-}
-#studentsTable th {
-  color: #A50000;
+.stu-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
   font-weight: 600;
+  color: #475569;
   text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
-#studentsTable tbody tr:hover {
-  background-color: #fff5f5;
+
+.stu-filter-label i {
+  color: #A50000;
+  font-size: 1rem;
 }
-#studentsTable .btn {
-  width: 30px;
-  height: 30px;
-  padding: 0;
+
+.stu-filter-select {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  color: #2d3748;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.stu-filter-select:hover {
+  border-color: #cbd5e1;
+}
+
+.stu-filter-select:focus {
+  outline: none;
+  border-color: #A50000;
+  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
+}
+
+/* Search Wrapper */
+.stu-search-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.stu-search-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  color: #2d3748;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.stu-search-input:hover {
+  border-color: #cbd5e1;
+}
+
+.stu-search-input:focus {
+  outline: none;
+  border-color: #A50000;
+  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
+}
+
+.stu-refresh-btn {
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+}
+
+.stu-refresh-btn:hover {
+  transform: rotate(180deg);
+  box-shadow: 0 4px 12px rgba(165, 0, 0, 0.25);
+}
+
+.stu-refresh-btn i {
+  font-size: 1.1rem;
+}
+
+/* Table Card */
+.stu-table-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+}
+
+.stu-table-wrapper {
+  overflow-x: auto;
+}
+
+/* Table */
+.stu-data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stu-data-table thead {
+  background: linear-gradient(135deg, #A50000 0%, #8a0000 100%);
+}
+
+.stu-data-table thead th {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.stu-col-num {
+  width: 60px;
+  text-align: center !important;
+}
+
+.stu-col-course {
+  width: 180px;
+}
+
+.stu-col-status {
+  width: 120px;
+}
+
+.stu-col-action {
+  width: 160px;
+  text-align: center !important;
+}
+
+/* Table Body */
+.stu-table-row {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.stu-table-row:hover {
+  background: #f8f9fa;
+}
+
+.stu-data-table tbody td {
+  padding: 1.25rem 1rem;
+  color: #2d3748;
+  font-size: 0.95rem;
+}
+
+/* Row Number */
+.stu-number-cell {
+  text-align: center;
+}
+
+.stu-row-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #4b5563;
 }
 
-/* ==========================================================
-   RESPONSIVE BEHAVIOR
-   ========================================================== */
-@media (max-width: 767px) {
-  #students-section .d-flex {
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-  #refreshStudents {
-    align-self: center;
-    margin-top: 8px;
-  }
-
-
-  .filter-controls {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch !important;
-  }
-
-  .filter-controls select,
-  .filter-controls input,
-  .filter-controls button {
-    width: 100%;
-  }
-
-  .card-body { overflow-x: auto; }
-  #studentsTable { min-width: 750px; font-size: 0.9rem; }
+/* Student Info */
+.stu-student-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-/* ==========================================================
-   OPTIONAL: Center filters if preferred
-   ========================================================== */
-/*
-.filter-controls {
+.stu-student-avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
   justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.25);
 }
-*/
+
+.stu-student-name {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* Email Cell */
+.stu-email-cell {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.stu-email-cell i {
+  margin-right: 0.25rem;
+  color: #3b82f6;
+}
+
+/* Course Badge */
+.stu-course-badge {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid #fcd34d;
+}
+
+/* Department & Campus Cells */
+.stu-department-cell,
+.stu-campus-cell {
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Status Badges */
+.stu-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.stu-status-active {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.stu-status-inactive {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.stu-status-badge i {
+  font-size: 0.9rem;
+}
+
+/* Action Buttons */
+.stu-action-cell {
+  text-align: center;
+}
+
+.stu-action-group {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.stu-action-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.stu-btn-toggle {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.stu-btn-toggle:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.stu-btn-ban {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.stu-btn-ban:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+.stu-btn-delete {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.stu-btn-delete:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+/* Footer */
+.stu-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.stu-ban-emails-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+
+.stu-ban-emails-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+}
+
+.stu-ban-emails-btn i {
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .stu-container {
+    padding: 1rem;
+  }
+  
+  .stu-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .stu-data-table {
+    min-width: 1100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stu-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .stu-title-section {
+    justify-content: center;
+  }
+  
+  .stu-count-badge {
+    justify-content: center;
+  }
+  
+  .stu-main-title {
+    font-size: 1.5rem;
+  }
+  
+  .stu-filters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stu-search-item {
+    grid-column: span 1;
+  }
+  
+  .stu-data-table thead th,
+  .stu-data-table tbody td {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  .stu-action-group {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .stu-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  
+  .stu-main-title {
+    font-size: 1.25rem;
+  }
+  
+  .stu-count-badge {
+    font-size: 0.9rem;
+  }
+  
+  .stu-data-table {
+    min-width: 900px;
+  }
+  
+  .stu-action-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+}
