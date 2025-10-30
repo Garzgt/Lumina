@@ -1,161 +1,283 @@
-/* ==========================================================
-   LUMINA – Departments Page Styling
-   ========================================================== */
+/* ═══════════════════════════════════════════════════════════
+   DEPARTMENTS PAGE ONLY - Unique Classes
+   ═══════════════════════════════════════════════════════════ */
 
-/* ----- Section Header ----- */
-#departments-section h3 {
-  color: #A50000;
+/* Department Container */
+.dept-container {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Department Header */
+.dept-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.dept-main-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.75rem;
 }
 
-/* ----- Table Styling ----- */
-#departmentTable thead {
-  background-color: #f9f9f9;
-  border-bottom: 2px solid #A50000;
-}
-#departmentTable th {
+.dept-main-title i {
   color: #A50000;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-#departmentTable tbody tr:hover {
-  background-color: #fff5f5;
-  transition: background 0.2s ease;
+  font-size: 2rem;
 }
 
-/* Action buttons inside table */
-#departmentTable .btn {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  display: inline-flex;
+/* Department Controls */
+.dept-controls {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  border-radius: 4px;
-}
-#departmentTable .btn-outline-primary {
-  color: #0046ad;
-  border-color: #0046ad;
-}
-#departmentTable .btn-outline-primary:hover {
-  background: #0046ad;
-  color: #fff;
-}
-#departmentTable .btn-outline-danger {
-  color: #C52323;
-  border-color: #C52323;
-}
-#departmentTable .btn-outline-danger:hover {
-  background: #C52323;
-  color: #fff;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-/* ==========================================================
-   Filter + Add Department Controls
-   ========================================================== */
-#deptControls {
+.dept-filter-select {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  color: #2d3748;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.dept-filter-select:hover {
+  border-color: #A50000;
+}
+
+.dept-filter-select:focus {
+  outline: none;
+  border-color: #A50000;
+  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
+}
+
+.dept-add-btn {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-/* Shared dimensions on larger screens */
-#deptControls #campusFilter,
-#deptControls #addDepartmentBtn {
-  height: 40px;
-  width: 230px;
-  min-width: 230px;
-  font-size: 0.95rem;
-  border-radius: 4px;
-}
-
-/* Dropdown styling */
-#deptControls #campusFilter {
-  border: 1px solid #000000;
-  color: #000000;
-  font-weight: 500;
-  padding: 0 0.75rem;
-  background-color: #fff;
-}
-#deptControls #campusFilter:focus {
-  border-color: #000000;
-  box-shadow: 0 0 0 0.2rem rgba(165, 0, 0, 0.2);
-}
-
-/* Add Department button styling */
-#deptControls #addDepartmentBtn {
-  background-color: #A50000;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
+  color: white;
   border: none;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: background-color 0.25s ease;
-}
-#deptControls #addDepartmentBtn:hover {
-  background-color: #7c0000;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(165, 0, 0, 0.25);
 }
 
-/* ==========================================================
-   Responsive Adjustments
-   ========================================================== */
-
-/* Medium screens (≤992px) */
-@media (max-width: 992px) {
-  #deptControls #campusFilter,
-  #deptControls #addDepartmentBtn {
-    width: 200px;
-    min-width: 200px;
-  }
-
-  #departmentTable th,
-  #departmentTable td {
-    padding: 0.6rem 0.8rem;
-  }
+.dept-add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(165, 0, 0, 0.35);
 }
 
-/* Tablets and small devices (≤767px) */
-@media (max-width: 767px) {
-  #departments-section .d-flex {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 0.5rem;
-  }
+/* Department Table Card */
+.dept-table-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+}
 
-  #deptControls {
+/* Department Table */
+.dept-data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dept-data-table thead {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.dept-data-table thead th {
+  padding: 1.25rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #2d3748;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.dept-col-num {
+  width: 80px;
+  text-align: center !important;
+}
+
+.dept-col-campus {
+  width: 200px;
+}
+
+.dept-col-action {
+  width: 120px;
+  text-align: center !important;
+}
+
+/* Table Body */
+.dept-data-table tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dept-data-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.dept-data-table tbody td {
+  padding: 1.25rem;
+  color: #2d3748;
+  font-size: 0.95rem;
+}
+
+.dept-number-cell {
+  text-align: center;
+  font-weight: 700;
+  color: #718096;
+}
+
+.dept-name-cell {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* Campus Badge */
+.dept-campus-badge {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid #fcd34d;
+}
+
+/* Action Buttons */
+.dept-action-cell {
+  text-align: center;
+}
+
+.dept-edit-btn,
+.dept-delete-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 4px;
+}
+
+.dept-edit-btn {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.dept-edit-btn:hover {
+  background: #3b82f6;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.dept-delete-btn {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.dept-delete-btn:hover {
+  background: #ef4444;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Empty Message */
+.dept-empty-msg {
+  text-align: center;
+  padding: 3rem !important;
+  color: #718096;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dept-container {
+    padding: 1rem;
+  }
+  
+  .dept-header {
     flex-direction: column;
     align-items: stretch;
+  }
+  
+  .dept-main-title {
+    font-size: 1.5rem;
+    justify-content: center;
+  }
+  
+  .dept-controls {
+    flex-direction: column;
     width: 100%;
   }
-
-  #deptControls #campusFilter,
-  #deptControls #addDepartmentBtn {
+  
+  .dept-filter-select {
     width: 100%;
   }
-
-  #departmentTable {
-    min-width: 520px;
-    font-size: 0.9rem;
+  
+  .dept-add-btn {
+    width: 100%;
+    justify-content: center;
   }
-
-  .card-body {
+  
+  .dept-table-card {
     overflow-x: auto;
+  }
+  
+  .dept-data-table {
+    min-width: 600px;
+  }
+  
+  .dept-data-table thead th,
+  .dept-data-table tbody td {
+    padding: 0.75rem;
+    font-size: 0.85rem;
   }
 }
 
-/* Extra small screens (≤450px) */
-@media (max-width: 450px) {
-  #departmentTable {
-    font-size: 0.85rem;
-    min-width: 480px;
+@media (max-width: 480px) {
+  .dept-main-title {
+    font-size: 1.25rem;
   }
-  #departments-section h3 {
-    font-size: 1.3rem;
+  
+  .dept-main-title i {
+    font-size: 1.5rem;
+  }
+  
+  .dept-data-table {
+    min-width: 500px;
+  }
+  
+  .dept-campus-badge {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
   }
 }

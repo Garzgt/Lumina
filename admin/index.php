@@ -52,6 +52,7 @@ if ($_SESSION['role'] !== 'admin') {
   <link rel="stylesheet" href="../admin/css/generate.css" />
   <link rel="stylesheet" href="../admin/css/verified.css" />
   <link rel="stylesheet" href="../admin/css/top25.css" />
+  <link rel="stylesheet" href="../admin/css/sweetalert-custom.css" />
 
 
 
