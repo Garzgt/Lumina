@@ -18,11 +18,27 @@
         </div>
 
         <form id="registerForm" action="verifyAccount/register_process.php" method="POST" novalidate>
-          <!-- Full Name -->
-          <div class="mb-3">
-            <label for="name" class="form-label">Full Name</label>
-            <input type="text" name="full_name" class="form-control" id="name"
-              placeholder="e.g., Maria Dela Cruz" required>
+          
+          <!-- First Name, Middle Name, Last Name -->
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="first_name" class="form-label">First Name</label>
+              <input type="text" name="first_name" class="form-control" id="first_name"
+                placeholder="e.g., Maria" required>
+              <div class="invalid-feedback">First name is required.</div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="middle_name" class="form-label">Middle Name</label>
+              <input type="text" name="middle_name" class="form-control" id="middle_name"
+                placeholder="e.g., Santos">
+              <small class="text-muted">Optional</small>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="last_name" class="form-label">Last Name</label>
+              <input type="text" name="last_name" class="form-control" id="last_name"
+                placeholder="e.g., Dela Cruz" required>
+              <div class="invalid-feedback">Last name is required.</div>
+            </div>
           </div>
 
           <!-- University Email -->
@@ -89,111 +105,279 @@
         <div id="verificationBox" class="d-none"></div>
 
         <script>
-          const form = document.getElementById('registerForm');
+  const form = document.getElementById('registerForm');
 
-          form.addEventListener('submit', function (e) {
-            e.preventDefault();
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
 
-            const password = document.getElementById('password');
-            const confirm  = document.getElementById('confirm_password');
-            const campus   = document.getElementById('campus');
-            const dept     = document.getElementById('department');
-            const course   = document.getElementById('course');
-            const minLen   = 6;
+    const firstName = document.getElementById('first_name');
+    const lastName  = document.getElementById('last_name');
+    const password  = document.getElementById('password');
+    const confirm   = document.getElementById('confirm_password');
+    const campus    = document.getElementById('campus');
+    const dept      = document.getElementById('department');
+    const course    = document.getElementById('course');
+    const agree     = document.getElementById('agree'); // ✅ Added checkbox
+    const minLen    = 6;
 
-            let valid = true;
+    let valid = true;
 
-            // --- Password length check ---
-            if (password.value.trim().length < minLen) {
-              password.classList.add('is-invalid');
-              valid = false;
-            } else {
-              password.classList.remove('is-invalid');
-            }
+    // --- First Name check ---
+    if (!firstName.value.trim()) {
+      firstName.classList.add('is-invalid');
+      valid = false;
+    } else {
+      firstName.classList.remove('is-invalid');
+    }
 
-            // --- Password match check ---
-            if (password.value.trim() !== confirm.value.trim()) {
-              confirm.classList.add('is-invalid');
-              valid = false;
-            } else {
-              confirm.classList.remove('is-invalid');
-            }
+    // --- Last Name check ---
+    if (!lastName.value.trim()) {
+      lastName.classList.add('is-invalid');
+      valid = false;
+    } else {
+      lastName.classList.remove('is-invalid');
+    }
 
-            // --- Campus selection check ---
-            if (!campus.value) {
-              campus.classList.add('is-invalid');
-              valid = false;
-            } else {
-              campus.classList.remove('is-invalid');
-            }
+    // --- Password length check ---
+    if (password.value.trim().length < minLen) {
+      password.classList.add('is-invalid');
+      valid = false;
+    } else {
+      password.classList.remove('is-invalid');
+    }
 
-            // --- Department selection check ---
-            if (!dept.value) {
-              dept.classList.add('is-invalid');
-              valid = false;
-            } else {
-              dept.classList.remove('is-invalid');
-            }
+    // --- Password match check ---
+    if (password.value.trim() !== confirm.value.trim()) {
+      confirm.classList.add('is-invalid');
+      valid = false;
+    } else {
+      confirm.classList.remove('is-invalid');
+    }
 
-            // --- Course selection check ---
-            if (!course.value) {
-              course.classList.add('is-invalid');
-              valid = false;
-            } else {
-              course.classList.remove('is-invalid');
-            }
+    // --- Campus selection check ---
+    if (!campus.value) {
+      campus.classList.add('is-invalid');
+      valid = false;
+    } else {
+      campus.classList.remove('is-invalid');
+    }
 
-            if (!valid) return; // stop submission if validation fails
+    // --- Department selection check ---
+    if (!dept.value) {
+      dept.classList.add('is-invalid');
+      valid = false;
+    } else {
+      dept.classList.remove('is-invalid');
+    }
 
-            // --- Submit form via fetch ---
-            const formData = new FormData(form);
+    // --- Course selection check ---
+    if (!course.value) {
+      course.classList.add('is-invalid');
+      valid = false;
+    } else {
+      course.classList.remove('is-invalid');
+    }
 
-            fetch('verifyAccount/register_process.php', {
-              method: 'POST',
-              body: formData
-            })
-              .then(res => res.json())
-              .then(data => {
-                if (data.success) {
-                  form.classList.add('d-none');
-                  showVerificationBox(data.email);
-                } else {
-                  alert(data.message || 'Registration failed');
-                }
-              })
-              .catch(() => alert('An error occurred'));
+    // ✅ --- Agreement checkbox validation ---
+    if (!agree.checked) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Agreement Required',
+        html: 'You must confirm that you are an enrolled student of Pampanga State University<br>and that the information provided is correct.',
+        confirmButtonColor: '#A50000'
+      });
+      agree.focus();
+      valid = false;
+      return; // Stop here if checkbox not checked
+    }
+
+    if (!valid) return; // stop submission if validation fails
+
+    // --- Submit form via fetch ---
+    const formData = new FormData(form);
+
+    // Show loading state
+    Swal.fire({
+      title: 'Processing...',
+      html: 'Please wait while we create your account',
+      allowOutsideClick: false,
+      didOpen: () => {
+        Swal.showLoading();
+      }
+    });
+
+    fetch('verifyAccount/register_process.php', {
+      method: 'POST',
+      body: formData
+    })
+      .then(res => res.json())
+      .then(data => {
+        Swal.close(); // Close loading
+        
+        if (data.success) {
+          Swal.fire({
+            icon: 'success',
+            title: 'Registration Successful!',
+            html: `A verification code has been sent to<br><strong>${data.email}</strong>`,
+            confirmButtonText: 'Enter Code',
+            confirmButtonColor: '#A50000'
+          }).then(() => {
+            form.classList.add('d-none');
+            showVerificationBox(data.email);
           });
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'Registration Failed',
+            text: data.message || 'Something went wrong. Please try again.',
+            confirmButtonColor: '#A50000'
+          });
+        }
+      })
+      .catch(err => {
+        Swal.close();
+        Swal.fire({
+          icon: 'error',
+          title: 'Connection Error',
+          text: 'Unable to connect to the server. Please check your internet connection and try again.',
+          confirmButtonColor: '#A50000'
+        });
+      });
+  });
 
-          function showVerificationBox(email) {
-            const box = document.getElementById('verificationBox');
-            box.innerHTML = `
-              <div class="text-center">
-                <h5 class="text-maroon fw-bold">Email Verification</h5>
-                <p class="small mb-3">A 6‑digit code was sent to <strong>${email}</strong></p>
-                <input type="text" id="codeInput" class="form-control mb-3 text-center" placeholder="Enter confirmation code">
-                <button class="btn btn-maroon w-100" onclick="verifyCode('${email}')">Verify Code</button>
-              </div>`;
-            box.classList.remove('d-none');
+  function showVerificationBox(email) {
+    const box = document.getElementById('verificationBox');
+    box.innerHTML = `
+      <div class="text-center">
+        <h5 class="text-maroon fw-bold">📧 Email Verification</h5>
+        <p class="small mb-3">A 6‑digit code was sent to<br><strong>${email}</strong></p>
+        <input type="text" id="codeInput" class="form-control mb-3 text-center" 
+               placeholder="Enter 6-digit code" maxlength="6" 
+               style="font-size: 1.5rem; letter-spacing: 5px;">
+        <button class="btn btn-maroon w-100 mb-2" onclick="verifyCode('${email}')">
+          <i class="bi bi-check-circle"></i> Verify Code
+        </button>
+        <button class="btn btn-outline-secondary w-100" onclick="resendCode('${email}')">
+          <i class="bi bi-arrow-clockwise"></i> Resend Code
+        </button>
+      </div>`;
+    box.classList.remove('d-none');
+  }
+
+  function verifyCode(email) {
+    const code = document.getElementById('codeInput').value.trim();
+    
+    if (!code || code.length !== 6) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Invalid Code',
+        text: 'Please enter the 6-digit verification code.',
+        confirmButtonColor: '#A50000'
+      });
+      return;
+    }
+
+    // Show loading
+    Swal.fire({
+      title: 'Verifying...',
+      html: 'Please wait',
+      allowOutsideClick: false,
+      didOpen: () => {
+        Swal.showLoading();
+      }
+    });
+
+    fetch('verifyAccount/verify_code.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, code })
+    })
+      .then(res => res.json())
+      .then(data => {
+        Swal.close();
+        
+        if (data.success) {
+          Swal.fire({
+            icon: 'success',
+            title: '✅ Account Verified!',
+            html: 'Your account has been successfully created.<br>You can now log in to LUMINA.',
+            confirmButtonText: 'Login Now',
+            confirmButtonColor: '#A50000',
+            allowOutsideClick: false
+          }).then(() => {
+            location.reload();
+          });
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'Verification Failed',
+            text: data.message || 'Invalid or expired code. Please try again.',
+            confirmButtonColor: '#A50000'
+          });
+        }
+      })
+      .catch(err => {
+        Swal.close();
+        Swal.fire({
+          icon: 'error',
+          title: 'Connection Error',
+          text: 'Unable to verify code. Please try again.',
+          confirmButtonColor: '#A50000'
+        });
+      });
+  }
+
+  function resendCode(email) {
+    Swal.fire({
+      title: 'Resend Verification Code?',
+      text: 'A new code will be sent to your email.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#A50000',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: 'Yes, send it',
+      cancelButtonText: 'Cancel'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Show loading
+        Swal.fire({
+          title: 'Sending...',
+          html: 'Please wait',
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
           }
+        });
 
-          function verifyCode(email) {
-            const code = document.getElementById('codeInput').value;
-            fetch('verifyAccount/verify_code.php', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email, code })
-            })
-              .then(res => res.json())
-              .then(data => {
-                if (data.success) {
-                  alert('Account verified! You may now log in.');
-                  location.reload();
-                } else {
-                  alert(data.message || 'Invalid code');
-                }
+        // Call resend API
+        fetch('verifyAccount/resend_code.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        })
+          .then(res => res.json())
+          .then(data => {
+            Swal.close();
+            if (data.success) {
+              Swal.fire({
+                icon: 'success',
+                title: 'Code Sent!',
+                text: 'A new verification code has been sent to your email.',
+                confirmButtonColor: '#A50000'
               });
-          }
-        </script>
+            } else {
+              Swal.fire({
+                icon: 'error',
+                title: 'Failed',
+                text: data.message || 'Unable to resend code.',
+                confirmButtonColor: '#A50000'
+              });
+            }
+          });
+      }
+    });
+  }
+</script>
       </div>
 
       <div class="modal-footer border-0 justify-content-center">

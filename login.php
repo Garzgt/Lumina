@@ -2,7 +2,6 @@
 session_start();
 
 /* ========= TEMPORARY DEBUGGING (optional) ========= */
-// To see PHP errors while testing
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 /* ================================================== */
@@ -34,19 +33,43 @@ try {
             exit;
         }
 
-        // --- 2️⃣ Find the user ---
+        // --- 2️⃣ Check if email is banned ---
+        $banCheck = $conn->prepare("SELECT reason FROM ban_emails WHERE email = ?");
+        $banCheck->execute([$email]);
+        $banned = $banCheck->fetch(PDO::FETCH_ASSOC);
+        
+        if ($banned) {
+            $response["message"] = "This email has been permanently banned from accessing LUMINA.";
+            $response["banned"] = true;
+            echo json_encode($response);
+            exit;
+        }
+
+        // --- 3️⃣ Find the user ---
         $stmt = $conn->prepare("SELECT * FROM users WHERE email = :email LIMIT 1");
         $stmt->bindParam(':email', $email);
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        // --- 3️⃣ Verify password ---
+        // --- 4️⃣ Verify password ---
         if ($user && password_verify($password, $user["password"])) {
+
+            // --- 5️⃣ Check if account is verified (SKIP FOR ADMIN & TEACHER) ---
+            if ($user['role'] === 'student') {
+                if (isset($user['is_verified']) && $user['is_verified'] == 0) {
+                    $response["message"] = "Your account is not yet verified. Please check your email for the verification code.";
+                    $response["not_verified"] = true;
+                    $response["email"] = $email;
+                    echo json_encode($response);
+                    exit;
+                }
+            }
 
             // Session variables
             $_SESSION["user_id"]   = $user["user_id"];
             $_SESSION["full_name"] = $user["full_name"];
             $_SESSION["role"]      = $user["role"];
+            $_SESSION["email"]     = $user["email"];
 
             // Redirect by role
             switch ($user["role"]) {
@@ -56,7 +79,7 @@ try {
                 default:        $redirect = "index.php";
             }
 
-            // --- 4️⃣ Remember‑Me handling ---
+            // --- 6️⃣ Remember‑Me handling ---
             if (!empty($_POST['remember_me']) && $_POST['remember_me'] === "on") {
                 $token  = bin2hex(random_bytes(32));
                 $expiry = date('Y-m-d H:i:s', strtotime('+30 days'));
@@ -70,10 +93,14 @@ try {
             }
 
             $response["success"]  = true;
+            $response["message"]  = "Login successful! Redirecting...";
             $response["redirect"] = $redirect;
+            $response["role"]     = $user["role"];
+            $response["name"]     = $user["full_name"];
 
         } else {
             $response["message"] = "Incorrect email or password.";
+            $response["invalid_credentials"] = true;
         }
     } else {
         $response["message"] = "Invalid request method.";
@@ -85,7 +112,7 @@ try {
         "success" => false,
         "message" => "Server error: " . $e->getMessage()
     ];
-    // Log internally if you prefer:
+    // Log internally
     file_put_contents(__DIR__ . "/login_error.log",
         date('Y-m-d H:i:s ') . $e->getMessage() . PHP_EOL,
         FILE_APPEND

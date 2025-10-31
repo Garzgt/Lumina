@@ -284,7 +284,7 @@ document.getElementById('generateForm').addEventListener('submit', function(e) {
         btn.disabled = false;
         btn.innerHTML = '<i class="bi bi-lightning-charge-fill"></i> Generate Rankings';
         console.error('Error:', error);
-        alert('An error occurred while generating rankings');
+       
     });
 });
 </script>

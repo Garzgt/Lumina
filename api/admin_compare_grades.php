@@ -6,7 +6,7 @@ if ($_SESSION['role'] !== 'admin') exit;
 
 $subId = $_GET['submission_id'] ?? 0;
 if (!$subId) {
-  exit('<div class="alert alert-warning">Missing submission ID.</div>');
+  exit('<div class="alert alert-warning">Missing submission ID.</div>');
 }
 
 /* ---------- Main submission + student info ---------- */
@@ -23,7 +23,7 @@ $qInfo = $conn->prepare("
 $qInfo->execute([$subId]);
 $info = $qInfo->fetch(PDO::FETCH_ASSOC);
 if(!$info){
-  exit('<div class="alert alert-danger">Submission not found.</div>');
+  exit('<div class="alert alert-danger">Submission not found.</div>');
 }
 
 /* ---------- Extract student number from email ---------- */
@@ -58,148 +58,382 @@ $q->execute([$subId]);
 $rows = $q->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<!-- The rest of your HTML and JS is correct as you posted above! -->
+<!-- Custom styles for the comparison modal -->
+<style>
+.comparison-header {
+  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 12px 12px 0 0;
+  margin: -1rem -1rem 1.5rem -1rem;
+}
 
-<div class="mb-3">
-  <strong>Student Name:</strong> <?= htmlspecialchars($info['full_name']); ?><br>
-  <strong>Student ID No.:</strong> <?= htmlspecialchars($studentNum ?: '— Not available —'); ?><br>
-  <strong>Course Code:</strong> <?= htmlspecialchars($info['course_code'] ?? '—'); ?><br>
-  <strong>Semester:</strong> <?= htmlspecialchars($info['semester_name']); ?><br>
-  <strong>Status:</strong>
-  <span class="badge bg-<?=
-    $info['status']=='approved'?'success':
-    ($info['status']=='rejected'?'danger':'warning')
-  ?>">
-    <?= ucfirst($info['status']); ?>
-  </span>
+.comparison-header h5 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.student-info-card {
+  background: #f8f9fa;
+  border-left: 4px solid #A50000;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.student-info-card strong {
+  color: #A50000;
+  display: inline-block;
+  min-width: 140px;
+}
+
+.document-card {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.document-card:hover {
+  border-color: #A50000;
+  box-shadow: 0 4px 12px rgba(165, 0, 0, 0.15);
+}
+
+.document-card h6 {
+  color: #A50000;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.document-preview {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.document-preview img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.formal-picture-preview img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(165, 0, 0, 0.2);
+}
+
+.pdf-link:hover {
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(165, 0, 0, 0.3);
+}
+
+.no-file-message {
+  color: #6c757d;
+  font-style: italic;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+}
+
+.table-maroon {
+  background: linear-gradient(135deg, #A50000 0%, #8a0000 100%);
+}
+
+.editable-course {
+  background: #fff3cd;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px dashed #ffc107;
+  cursor: text;
+  transition: all 0.3s ease;
+}
+
+.editable-course:focus {
+  background: #fff;
+  border-color: #A50000;
+  outline: none;
+}
+
+.btn-save-course {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+.action-buttons .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.action-buttons .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 768px) {
+  .document-card {
+    margin-bottom: 1rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .action-buttons .btn {
+    width: 100%;
+  }
+}
+</style>
+
+<div class="comparison-header">
+  <h5><i class="bi bi-files"></i> Grade Comparison & Verification</h5>
 </div>
 
-<div class="row mb-4 text-center">
-  <!-- Student ID -->
-  <div class="col-md-4">
-    <h6 class="fw-semibold mb-2">Student ID Card</h6>
-    <?php
-    $stmt = $conn->prepare("SELECT student_id_card_blob, student_id_card_mime FROM submissions WHERE submission_id=?");
-    $stmt->execute([$subId]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    if ($row && !empty($row['student_id_card_blob'])) {
-        $isPdf = (strpos($row['student_id_card_mime'], 'pdf') !== false);
-        if ($isPdf) {
-            echo '<a href="../api/file_blob.php?type=student_id_card&id=' . $subId . '" target="_blank" class="btn btn-outline-maroon btn-sm">
-                    <i class="bi bi-file-earmark-pdf"></i> Open PDF
-                  </a>';
+<div class="student-info-card">
+  <div class="row">
+    <div class="col-md-6">
+      <p class="mb-2"><strong>Student Name:</strong> <?= htmlspecialchars($info['full_name']); ?></p>
+      <p class="mb-2"><strong>Student ID No.:</strong> <?= htmlspecialchars($studentNum ?: '— Not available —'); ?></p>
+    </div>
+    <div class="col-md-6">
+      <p class="mb-2"><strong>Course Code:</strong> <?= htmlspecialchars($info['course_code'] ?? '—'); ?></p>
+      <p class="mb-2"><strong>Semester:</strong> <?= htmlspecialchars($info['semester_name']); ?></p>
+    </div>
+  </div>
+  <p class="mb-0">
+    <strong>Status:</strong>
+    <span class="badge bg-<?=
+      $info['status']=='approved'?'success':
+      ($info['status']=='rejected'?'danger':'warning')
+    ?>">
+      <?= ucfirst($info['status']); ?>
+    </span>
+  </p>
+</div>
+
+<h6 class="mb-3" style="color: #A50000; font-weight: 700;">
+  <i class="bi bi-file-earmark-image"></i> Submitted Documents
+</h6>
+
+<div class="row mb-4">
+  <!-- Student ID Card -->
+  <div class="col-md-4 mb-3">
+    <div class="document-card">
+      <h6><i class="bi bi-person-badge"></i> Student ID Card</h6>
+      <div class="document-preview">
+        <?php
+        $stmt = $conn->prepare("SELECT student_id_card_blob, student_id_card_mime FROM submissions WHERE submission_id = ?");
+        $stmt->execute([$subId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        if ($row && !empty($row['student_id_card_blob'])) {
+            $isPdf = (strpos($row['student_id_card_mime'], 'pdf') !== false);
+            if ($isPdf) {
+                echo '<a href="../api/file_blob.php?type=student_id_card&id=' . $subId . '" 
+                         target="_blank" 
+                         class="pdf-link">
+                        <i class="bi bi-file-earmark-pdf"></i> 
+                        <span>Open PDF</span>
+                      </a>';
+            } else {
+                echo '<img src="../api/file_blob.php?type=student_id_card&id=' . $subId . '" 
+                           alt="Student ID" 
+                           class="img-fluid"
+                           onerror="this.parentElement.innerHTML=\'<div class=\\\'no-file-message\\\'><i class=\\\'bi bi-exclamation-circle\\\'></i><br>Failed to load image</div>\'">';
+            }
         } else {
-            echo '<img src="../api/file_blob.php?type=student_id_card&id=' . $subId . '" alt="Student ID" class="img-thumbnail" style="max-height:200px;object-fit:contain;">';
+            echo '<div class="no-file-message">
+                    <i class="bi bi-inbox"></i><br>
+                    No file uploaded
+                  </div>';
         }
-    } else {
-        echo '<p class="text-muted">No file uploaded or file missing.</p>';
-    }
-    ?>
+        ?>
+      </div>
+    </div>
   </div>
 
-  <!-- COR -->
-  <div class="col-md-4">
-    <h6 class="fw-semibold mb-2">Certificate of Registration (COR)</h6>
-    <?php
-    $stmt = $conn->prepare("SELECT certificate_of_registration_blob, certificate_of_registration_mime FROM submissions WHERE submission_id=?");
-    $stmt->execute([$subId]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    if ($row && !empty($row['certificate_of_registration_blob'])) {
-        $isPdf = (strpos($row['certificate_of_registration_mime'], 'pdf') !== false);
-        if ($isPdf) {
-            echo '<a href="../api/file_blob.php?type=certificate_of_registration&id=' . $subId . '" target="_blank" class="btn btn-outline-maroon btn-sm">
-                    <i class="bi bi-file-earmark-pdf"></i> Open PDF
-                  </a>';
+  <!-- Certificate of Registration (COR) -->
+  <div class="col-md-4 mb-3">
+    <div class="document-card">
+      <h6><i class="bi bi-file-earmark-text"></i> Certificate of Registration</h6>
+      <div class="document-preview">
+        <?php
+        $stmt = $conn->prepare("SELECT certificate_of_registration_blob, certificate_of_registration_mime FROM submissions WHERE submission_id = ?");
+        $stmt->execute([$subId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        if ($row && !empty($row['certificate_of_registration_blob'])) {
+            $isPdf = (strpos($row['certificate_of_registration_mime'], 'pdf') !== false);
+            if ($isPdf) {
+                echo '<a href="../api/file_blob.php?type=certificate_of_registration&id=' . $subId . '" 
+                         target="_blank" 
+                         class="pdf-link">
+                        <i class="bi bi-file-earmark-pdf"></i> 
+                        <span>Open PDF</span>
+                      </a>';
+            } else {
+                echo '<img src="../api/file_blob.php?type=certificate_of_registration&id=' . $subId . '" 
+                           alt="COR" 
+                           class="img-fluid"
+                           onerror="this.parentElement.innerHTML=\'<div class=\\\'no-file-message\\\'><i class=\\\'bi bi-exclamation-circle\\\'></i><br>Failed to load image</div>\'">';
+            }
         } else {
-            echo '<img src="../api/file_blob.php?type=certificate_of_registration&id=' . $subId . '" alt="COR" class="img-thumbnail" style="max-height:200px;object-fit:contain;">';
+            echo '<div class="no-file-message">
+                    <i class="bi bi-inbox"></i><br>
+                    No file uploaded
+                  </div>';
         }
-    } else {
-        echo '<p class="text-muted">No file uploaded or file missing.</p>';
-    }
-    ?>
+        ?>
+      </div>
+    </div>
   </div>
 
-  <!-- Formal Picture -->
-  <div class="col-md-4">
-    <h6 class="fw-semibold mb-2">Formal Picture</h6>
-    <?php
-    $stmt = $conn->prepare("SELECT formal_picture_blob, formal_picture_mime FROM submissions WHERE submission_id=?");
-    $stmt->execute([$subId]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    if ($row && !empty($row['formal_picture_blob'])) {
-        echo '<img src="../api/file_blob.php?type=formal_picture&id=' . $subId . '" alt="Formal Picture" class="img-thumbnail formal-square" style="max-height:200px;width:200px;object-fit:cover;">';
-    } else {
-        echo '<p class="text-muted">No picture uploaded or file missing.</p>';
-    }
-    ?>
+  <!-- Formal Picture -->
+  <div class="col-md-4 mb-3">
+    <div class="document-card">
+      <h6><i class="bi bi-person-square"></i> Formal Picture</h6>
+      <div class="document-preview formal-picture-preview">
+        <?php
+        $stmt = $conn->prepare("SELECT formal_picture_blob, formal_picture_mime FROM submissions WHERE submission_id = ?");
+        $stmt->execute([$subId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        if ($row && !empty($row['formal_picture_blob'])) {
+            echo '<img src="../api/file_blob.php?type=formal_picture&id=' . $subId . '" 
+                       alt="Formal Picture" 
+                       class="img-fluid"
+                       onerror="this.parentElement.innerHTML=\'<div class=\\\'no-file-message\\\'><i class=\\\'bi bi-exclamation-circle\\\'></i><br>Failed to load image</div>\'">';
+        } else {
+            echo '<div class="no-file-message">
+                    <i class="bi bi-inbox"></i><br>
+                    No picture uploaded
+                  </div>';
+        }
+        ?>
+      </div>
+    </div>
   </div>
 </div>
+
+<h6 class="mb-3" style="color: #A50000; font-weight: 700;">
+  <i class="bi bi-card-checklist"></i> Grade Verification Table
+</h6>
 
 <div class="table-responsive mb-4">
   <table class="table table-bordered align-middle small text-center">
     <thead class="table-maroon text-white">
-  <tr>
-    <th>#</th>
-    <th>Course Code</th>
-    <th>Section</th>
-    <th>Units</th>
-    <th>Student Grade</th>
-    <th>Official Grade</th>
-    <th>Grade Status</th>
-    <th>Teacher File</th>
-    <th>Teacher Course Code</th> <!-- NEW COLUMN -->
-    <th>Teacher</th>
-    <th>Status</th>
-  </tr>
-</thead>
-<tbody>
-<?php $i=1;
-foreach($rows as $r){
-  $hasRecord = $r['grade_file'] ? true : false;
-  $clr   = $hasRecord ? 'success' : 'danger';
-  $status = $hasRecord ? 'Match' : 'No record';
-  echo "<tr class='table-$clr' data-subject-id='{$r['subject_record_id']}'>
-          <td>$i</td>
-          <td>
-            <span class='editable-course' contenteditable='true' data-original='{$r['course_code']}'>"
-              .htmlspecialchars($r['course_code'])."
-            </span>
-            <button class='btn btn-sm btn-outline-primary btn-save-course ms-2' style='display:none;'>Save</button>
-          </td>
-          <td>{$r['section']}</td>
-          <td>{$r['units']}</td>
-          <td>{$r['student_grade']}</td>
-          <td>"; // Official Grade
-  if ($hasRecord && $studentNum) {
-      echo "<span class=\"official-grade\" data-grade-id=\"{$r['grade_id']}\" data-student-no=\"{$studentNum}\" data-student-grade=\"{$r['student_grade']}\">Checking...</span>";
-  } else {
-      echo "—";
-  }
-  echo "</td>
-          <td>"; // Grade Status
-  if ($hasRecord && $studentNum) {
-      echo "<span class=\"grade-status\" data-grade-id=\"{$r['grade_id']}\" data-student-no=\"{$studentNum}\" data-student-grade=\"{$r['student_grade']}\">Checking...</span>";
-  } else {
-      echo "—";
-  }
-  echo "</td>
-          <td>";
-  if ($hasRecord) {
-      echo "<a href=\"../download_grade.php?id={$r['grade_id']}\" target=\"_blank\" class=\"text-maroon\">View</a>";
-  } else {
-      echo "—";
-  }
-  echo "</td>
-          <td>".htmlspecialchars($r['teacher_course_code'] ?? '—')."</td> <!-- NEW COLUMN -->
-          <td>".($r['teacher_name']??'—')."</td>
-          <td><span class='badge bg-$clr'>".ucfirst($status)."</span></td>
-        </tr>";
-  $i++;
-}
-?>
-</tbody>
+      <tr>
+        <th>#</th>
+        <th>Course Code</th>
+        <th>Section</th>
+        <th>Units</th>
+        <th>Student Grade</th>
+        <th>Official Grade</th>
+        <th>Grade Status</th>
+        <th>Teacher File</th>
+        <th>Teacher Course Code</th>
+        <th>Teacher</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+    <?php 
+    $i = 1;
+    foreach($rows as $r){
+      $hasRecord = $r['grade_file'] ? true : false;
+      $clr   = $hasRecord ? 'success' : 'danger';
+      $status = $hasRecord ? 'Match' : 'No record';
+      echo "<tr class='table-$clr' data-subject-id='{$r['subject_record_id']}'>
+              <td>$i</td>
+              <td>
+                <span class='editable-course' contenteditable='true' data-original='{$r['course_code']}'>"
+                  .htmlspecialchars($r['course_code'])."
+                </span>
+                <button class='btn btn-sm btn-outline-primary btn-save-course ms-2' style='display:none;'>Save</button>
+              </td>
+              <td>{$r['section']}</td>
+              <td>{$r['units']}</td>
+              <td>{$r['student_grade']}</td>
+              <td>";
+      if ($hasRecord && $studentNum) {
+          echo "<span class=\"official-grade\" data-grade-id=\"{$r['grade_id']}\" data-student-no=\"{$studentNum}\" data-student-grade=\"{$r['student_grade']}\">Checking...</span>";
+      } else {
+          echo "—";
+      }
+      echo "</td>
+              <td>";
+      if ($hasRecord && $studentNum) {
+          echo "<span class=\"grade-status\" data-grade-id=\"{$r['grade_id']}\" data-student-no=\"{$studentNum}\" data-student-grade=\"{$r['student_grade']}\">Checking...</span>";
+      } else {
+          echo "—";
+      }
+      echo "</td>
+              <td>";
+      if ($hasRecord) {
+          echo "<a href=\"../download_grade.php?id={$r['grade_id']}\" target=\"_blank\" class=\"text-maroon\"><i class=\"bi bi-download\"></i> View</a>";
+      } else {
+          echo "—";
+      }
+      echo "</td>
+              <td>".htmlspecialchars($r['teacher_course_code'] ?? '—')."</td>
+              <td>".($r['teacher_name']??'—')."</td>
+              <td><span class='badge bg-$clr'>".ucfirst($status)."</span></td>
+            </tr>";
+      $i++;
+    }
+    ?>
+    </tbody>
   </table>
-  <script>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// EDITABLE COURSE CODE FUNCTIONALITY
+// ═══════════════════════════════════════════════════════════
 document.querySelectorAll('.editable-course').forEach(span => {
   span.addEventListener('input', function() {
     const btn = this.parentElement.querySelector('.btn-save-course');
@@ -213,8 +447,10 @@ document.querySelectorAll('.btn-save-course').forEach(btn => {
     const subjectId = row.dataset.subjectId;
     const newCode = row.querySelector('.editable-course').textContent.trim();
     if (!subjectId || !newCode) return;
+    
     this.disabled = true;
     this.textContent = 'Saving...';
+    
     try {
       const res = await fetch('../api/update_subject_course_code.php', {
         method: 'POST',
@@ -222,42 +458,61 @@ document.querySelectorAll('.btn-save-course').forEach(btn => {
         body: JSON.stringify({ subject_id: subjectId, course_code: newCode })
       });
       const data = await res.json();
+      
       if (data.success) {
         row.querySelector('.editable-course').dataset.original = newCode;
         this.style.display = 'none';
-        Swal.fire('Updated!', 'Course code updated.', 'success');
+        Swal.fire({
+          icon: 'success',
+          title: 'Updated!',
+          text: 'Course code updated successfully.',
+          confirmButtonColor: '#A50000'
+        });
       } else {
-        Swal.fire('Error', data.message, 'error');
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: data.message,
+          confirmButtonColor: '#A50000'
+        });
       }
     } catch (err) {
-      Swal.fire('Error', err.message, 'error');
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: err.message,
+        confirmButtonColor: '#A50000'
+      });
     }
+    
     this.disabled = false;
     this.textContent = 'Save';
   });
 });
-</script>
-</div>
 
-<script>
+// ═══════════════════════════════════════════════════════════
+// OFFICIAL GRADE VERIFICATION
+// ═══════════════════════════════════════════════════════════
 document.querySelectorAll('.official-grade').forEach(span => {
   const gradeId = span.getAttribute('data-grade-id');
   const studentNo = span.getAttribute('data-student-no');
   const studentGrade = span.getAttribute('data-student-grade');
+  
   fetch('../api/admin_grade_match.php?grade_id=' + gradeId + '&student_no=' + studentNo + '&student_grade=' + studentGrade)
     .then(res => res.json())
     .then(data => {
       if (data.success) {
         span.textContent = data.official_grade;
+        
         // Update the status cell in the same row
-        const statusSpan = span.parentElement.parentElement.querySelector('.grade-status');
+        const statusSpan = span.closest('tr').querySelector('.grade-status');
         if (statusSpan) {
           statusSpan.textContent = data.is_match ? 'Match' : 'Mismatch';
           statusSpan.className = 'grade-status badge ' + (data.is_match ? 'bg-success' : 'bg-danger');
         }
       } else {
         span.textContent = '—';
-        const statusSpan = span.parentElement.parentElement.querySelector('.grade-status');
+        const statusSpan = span.closest('tr').querySelector('.grade-status');
         if (statusSpan) {
           statusSpan.textContent = 'No record';
           statusSpan.className = 'grade-status badge bg-danger';
@@ -266,7 +521,7 @@ document.querySelectorAll('.official-grade').forEach(span => {
     })
     .catch(() => {
       span.textContent = 'Error';
-      const statusSpan = span.parentElement.parentElement.querySelector('.grade-status');
+      const statusSpan = span.closest('tr').querySelector('.grade-status');
       if (statusSpan) {
         statusSpan.textContent = 'Error';
         statusSpan.className = 'grade-status badge bg-danger';
@@ -276,22 +531,37 @@ document.querySelectorAll('.official-grade').forEach(span => {
 </script>
 
 <?php if ($info['status'] === 'pending'): ?>
-<div class="text-end">
-  <button id="btnResubmit" class="btn btn-outline-primary me-2"><i class="bi bi-arrow-repeat"></i> Resubmit</button>
-  <button id="btnReject" class="btn btn-outline-danger me-2"><i class="bi bi-x-circle"></i> Decline</button>
-  <button id="btnApprove" class="btn btn-success"><i class="bi bi-check-circle"></i> Accept</button>
+<div class="action-buttons">
+  <button id="btnResubmit" class="btn btn-outline-primary">
+    <i class="bi bi-arrow-repeat"></i> 
+    <span>Request Resubmission</span>
+  </button>
+  <button id="btnReject" class="btn btn-outline-danger">
+    <i class="bi bi-x-circle"></i> 
+    <span>Decline</span>
+  </button>
+  <button id="btnApprove" class="btn btn-success">
+    <i class="bi bi-check-circle"></i> 
+    <span>Accept</span>
+  </button>
 </div>
 
 <script>
 const submissionId = <?= (int)$info['submission_id'];?>;
 
-// Accept
-document.getElementById('btnApprove').addEventListener('click',()=>updateStatus('approved'));
+// ═══════════════════════════════════════════════════════════
+// APPROVE SUBMISSION
+// ═══════════════════════════════════════════════════════════
+document.getElementById('btnApprove').addEventListener('click', () => updateStatus('approved'));
 
-// Decline
-document.getElementById('btnReject').addEventListener('click',()=>updateStatus('rejected'));
+// ═══════════════════════════════════════════════════════════
+// REJECT SUBMISSION
+// ═══════════════════════════════════════════════════════════
+document.getElementById('btnReject').addEventListener('click', () => updateStatus('rejected'));
 
-// Resubmit
+// ═══════════════════════════════════════════════════════════
+// REQUEST RESUBMISSION
+// ═══════════════════════════════════════════════════════════
 document.getElementById('btnResubmit').addEventListener('click', async () => {
   const { value: reason } = await Swal.fire({
     title: 'Request Resubmission',
@@ -301,9 +571,12 @@ document.getElementById('btnResubmit').addEventListener('click', async () => {
     inputAttributes: { 'aria-label': 'Reason' },
     showCancelButton: true,
     confirmButtonText: 'Send & Delete Submission',
-    confirmButtonColor: '#0d6efd'
+    confirmButtonColor: '#0d6efd',
+    cancelButtonColor: '#6c757d'
   });
+  
   if (!reason) return;
+  
   try {
     const res = await fetch('../api/update_submission_status.php', {
       method: 'POST',
@@ -314,32 +587,103 @@ document.getElementById('btnResubmit').addEventListener('click', async () => {
         reason: reason
       })
     });
+    
     const data = await res.json();
-    if (data.success) Swal.fire('Notified!', data.message, 'success').then(()=>location.reload());
-    else Swal.fire('Error', data.message, 'error');
+    
+    if (data.success) {
+      Swal.fire({
+        icon: 'success',
+        title: 'Notified!',
+        text: data.message,
+        confirmButtonColor: '#A50000'
+      }).then(() => {
+        // Close modal and reload pending list
+        const modal = bootstrap.Modal.getInstance(document.getElementById('compareModal'));
+        if (modal) modal.hide();
+        
+        // Remove the row from pending table
+        const row = document.querySelector(`#pendingTable tbody tr[data-id="${submissionId}"]`);
+        if (row) row.remove();
+      });
+    } else {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: data.message,
+        confirmButtonColor: '#A50000'
+      });
+    }
   } catch (err) {
-    Swal.fire('Error', err.message, 'error');
+    Swal.fire({
+      icon: 'error',
+      title: 'Error',
+      text: err.message,
+      confirmButtonColor: '#A50000'
+    });
   }
 });
 
-async function updateStatus(newStatus){
+// ═══════════════════════════════════════════════════════════
+// UPDATE SUBMISSION STATUS (APPROVE/REJECT)
+// ═══════════════════════════════════════════════════════════
+async function updateStatus(newStatus) {
   const confirm = await Swal.fire({
-    title:(newStatus==='approved'?'Accept':'Decline')+' Submission?',
-    icon:'question',showCancelButton:true,
-    confirmButtonColor:(newStatus==='approved'?'#198754':'#dc3545'),
-    confirmButtonText:'Yes, continue'
+    title: (newStatus === 'approved' ? 'Accept' : 'Decline') + ' Submission?',
+    text: newStatus === 'approved' 
+      ? 'This will add the student to the achievers list.'
+      : 'This will reject the submission permanently.',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonColor: (newStatus === 'approved' ? '#198754' : '#dc3545'),
+    cancelButtonColor: '#6c757d',
+    confirmButtonText: 'Yes, continue'
   });
-  if(!confirm.isConfirmed)return;
-  try{
-    const res=await fetch('../api/update_submission_status.php',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({submission_id:submissionId,status:newStatus})
+  
+  if (!confirm.isConfirmed) return;
+  
+  try {
+    const res = await fetch('../api/update_submission_status.php', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        submission_id: submissionId,
+        status: newStatus
+      })
     });
-    const data=await res.json();
-    if(data.success)Swal.fire('Updated!',data.message,'success').then(()=>location.reload());
-    else Swal.fire('Error',data.message,'error');
-  }catch(err){Swal.fire('Error',err.message,'error');}
+    
+    const data = await res.json();
+    
+    if (data.success) {
+      Swal.fire({
+        icon: 'success',
+        title: 'Updated!',
+        text: data.message,
+        confirmButtonColor: '#A50000'
+      }).then(() => {
+        // Close modal and reload pending list
+        const modal = bootstrap.Modal.getInstance(document.getElementById('compareModal'));
+        if (modal) modal.hide();
+        
+        // Remove the row from pending table
+        const row = document.querySelector(`#pendingTable tbody tr[data-id="${submissionId}"]`);
+        if (row) row.remove();
+      });
+    } else {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: data.message,
+        confirmButtonColor: '#A50000'
+      });
+    }
+  } catch (err) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Error',
+      text: err.message,
+      confirmButtonColor: '#A50000'
+    });
+  }
 }
 </script>
 <?php endif; ?>

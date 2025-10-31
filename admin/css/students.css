@@ -214,6 +214,7 @@
 .stu-data-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 
 .stu-data-table thead {
@@ -229,23 +230,40 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   white-space: nowrap;
+  vertical-align: middle;
 }
 
 .stu-col-num {
-  width: 60px;
+  width: 5%;
   text-align: center !important;
 }
 
+.stu-col-student {
+  width: 18%;
+}
+
+.stu-col-email {
+  width: 20%;
+}
+
 .stu-col-course {
-  width: 180px;
+  width: 15%;
+}
+
+.stu-col-department {
+  width: 14%;
+}
+
+.stu-col-campus {
+  width: 12%;
 }
 
 .stu-col-status {
-  width: 120px;
+  width: 10%;
 }
 
 .stu-col-action {
-  width: 160px;
+  width: 12%;
   text-align: center !important;
 }
 
@@ -263,6 +281,9 @@
   padding: 1.25rem 1rem;
   color: #2d3748;
   font-size: 0.95rem;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 /* Row Number */
@@ -308,12 +329,19 @@
 .stu-student-name {
   font-weight: 600;
   color: #2d3748;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
 }
 
 /* Email Cell */
 .stu-email-cell {
   color: #64748b;
   font-size: 0.9rem;
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .stu-email-cell i {
@@ -331,6 +359,10 @@
   font-weight: 600;
   font-size: 0.85rem;
   border: 1px solid #fcd34d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* Department & Campus Cells */
@@ -338,6 +370,9 @@
 .stu-campus-cell {
   color: #475569;
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Status Badges */
@@ -377,11 +412,14 @@
   gap: 0.5rem;
   justify-content: center;
   align-items: center;
+  flex-wrap: nowrap;
 }
 
 .stu-action-btn {
   width: 36px;
   height: 36px;
+  min-width: 36px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -391,6 +429,7 @@
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 1rem;
+  flex-shrink: 0;
 }
 
 .stu-btn-toggle {
@@ -461,6 +500,16 @@
 }
 
 /* Responsive */
+@media (max-width: 1400px) {
+  .stu-data-table {
+    table-layout: auto;
+  }
+  
+  .stu-student-name {
+    max-width: 120px;
+  }
+}
+
 @media (max-width: 1024px) {
   .stu-container {
     padding: 1rem;
@@ -471,7 +520,8 @@
   }
   
   .stu-data-table {
-    min-width: 1100px;
+    min-width: 1200px;
+    table-layout: auto;
   }
 }
 
@@ -534,6 +584,8 @@
   .stu-action-btn {
     width: 32px;
     height: 32px;
+    min-width: 32px;
+    min-height: 32px;
     font-size: 0.9rem;
   }
 }

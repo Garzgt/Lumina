@@ -6,12 +6,12 @@ $type = $_GET['type'] ?? '';
 $id = $_GET['id'] ?? '';
 
 // Enable error logging
-error_log("file_blob.php - Type: $type, User ID: $id");
+error_log("file_blob.php - Type: $type, ID: $id");
 
 // Validate inputs
 if (empty($type) || empty($id) || !is_numeric($id)) {
     error_log("Invalid parameters");
-    serveDefaultImage();
+    serveNotFound($type);
     exit;
 }
 
@@ -80,19 +80,67 @@ try {
         serveDefaultImage();
         exit;
         
-    } else {
-        serveDefaultImage();
+    } 
+    // ═══════════════════════════════════════════════════════
+    // ⭐ SUBMISSION DOCUMENTS (COR, ID, Formal Picture, Grade Screenshot)
+    // ═══════════════════════════════════════════════════════
+    elseif (in_array($type, ['student_id_card', 'certificate_of_registration', 'formal_picture', 'grade_screenshot'])) {
+        
+        // Map type to column names
+        $blobColumn = $type . '_blob';
+        $mimeColumn = $type . '_mime';
+        
+        $stmt = $conn->prepare("
+            SELECT 
+                {$blobColumn} as blob_data,
+                {$mimeColumn} as mime_type
+            FROM submissions
+            WHERE submission_id = ?
+        ");
+        $stmt->execute([$id]);
+        $doc = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        if ($doc && !empty($doc['blob_data'])) {
+            $mimeType = $doc['mime_type'] ?: 'application/octet-stream';
+            error_log("✅ Serving {$type} for submission $id (" . strlen($doc['blob_data']) . " bytes)");
+            
+            // Clean any output buffers
+            while (ob_get_level()) {
+                ob_end_clean();
+            }
+            
+            header('Content-Type: ' . $mimeType);
+            header('Content-Length: ' . strlen($doc['blob_data']));
+            header('Cache-Control: private, max-age=3600');
+            
+            // For PDFs, force inline display
+            if (strpos($mimeType, 'pdf') !== false) {
+                header('Content-Disposition: inline; filename="' . $type . '_' . $id . '.pdf"');
+            }
+            
+            echo $doc['blob_data'];
+            exit;
+        }
+        
+        error_log("❌ No {$type} blob found for submission $id");
+        serveNotFound($type);
+        exit;
+        
+    } 
+    else {
+        error_log("❌ Unknown type: $type");
+        serveNotFound($type);
         exit;
     }
     
 } catch (PDOException $e) {
     error_log('❌ Database error in file_blob.php: ' . $e->getMessage());
-    serveDefaultImage();
+    serveNotFound($type);
     exit;
 }
 
 /**
- * Serve default placeholder image
+ * Serve default placeholder image (for profile pictures only)
  */
 function serveDefaultImage() {
     // Try multiple possible paths
@@ -116,5 +164,18 @@ function serveDefaultImage() {
     error_log("⚠️ No default image found - generating placeholder");
     header('Content-Type: image/png');
     echo base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+}
+
+/**
+ * Serve "not found" response for submission documents
+ */
+function serveNotFound($type) {
+    // Return 404 with appropriate message
+    http_response_code(404);
+    header('Content-Type: application/json');
+    echo json_encode([
+        'success' => false,
+        'message' => ucfirst(str_replace('_', ' ', $type)) . ' not found or not uploaded.'
+    ]);
 }
 ?>
