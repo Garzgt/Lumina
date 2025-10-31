@@ -14,20 +14,11 @@ if ($_SESSION['role'] !== 'admin') {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LUMINA – Admin Panel</title>
 
-  <style>
-    .navbar::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 260px;
-      height: 60px;
-      background: url('img/header_bg.png') right/contain no-repeat;
-      opacity: .15;
+  <!-- ===== Fonts ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-      pointer-events: none;
-    }
-  </style>
   <!-- ===== Frameworks & Libraries ===== -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
@@ -54,21 +45,15 @@ if ($_SESSION['role'] !== 'admin') {
   <link rel="stylesheet" href="../admin/css/top25.css" />
   <link rel="stylesheet" href="../admin/css/sweetalert-custom.css" />
 
-
-
-
-
   <!-- ===== Bootstrap JS first (needed for Collapse / Tooltips) ===== -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-
-
 </head>
 
-<body>
+<body class="lumina-admin-panel">
 
-  <!-- ===== HEADER (Maroon) ===== -->
-  <nav class="navbar navbar-dark bg-maroon fixed-top shadow-sm py-0" style="height:60px;">
+  <!-- ===== HEADER (Fixed) ===== -->
+  <nav class="navbar navbar-dark bg-maroon lumina-header fixed-top shadow-sm py-0">
     <div class="container-fluid d-flex align-items-center justify-content-between h-100 px-3">
       <!-- Left: Hamburger + Logo + Title -->
       <div class="d-flex align-items-center h-100 flex-shrink-1">
@@ -76,29 +61,36 @@ if ($_SESSION['role'] !== 'admin') {
           <i class="bi bi-list"></i>
         </button>
 
-        <!-- Logo -->
-        <img src="img/psu_logo.png" alt="PSU Logo" class="navbar-logo me-2" />
+        <!-- Logo Container -->
+        <div class="logo-container">
+          <img src="img/psu_logo.png" alt="PSU Logo" class="navbar-logo" />
+          <div class="logo-shine"></div>
+        </div>
 
         <div class="brand-box ms-2">
           <span class="navbar-brand fw-semibold fs-6 mb-0 lh-1 text-truncate brand-text d-block">
-            LUMINA – PSU_Admin
-
+            LUMINA
+            <span class="brand-separator">•</span>
+            <span class="brand-subtitle">Admin Panel</span>
           </span>
           <small class="text-light fst-italic d-none d-sm-inline-block brand-tagline">
-            Pampanga State University • Quality – Service – Excellence
+            Pampanga State University <span class="brand-dot">•</span> Excellence in Education
           </small>
         </div>
       </div>
 
       <div class="d-flex align-items-center text-white gap-3">
-        <div id="headerClock" class="small fw-semibold"></div>
+        <div id="headerClock" class="small fw-semibold clock-display">
+          <i class="bi bi-clock-fill me-1 clock-icon"></i>
+          <span class="clock-text"></span>
+        </div>
 
         <!-- Settings -->
-        <a href="settings.php" class="text-white ajax-link" title="Settings">
+        <a href="settings.php" class="text-white ajax-link icon-btn" title="Settings">
           <i class="bi bi-gear-fill fs-5"></i>
         </a>
 
-        <a href="../logout.php" class="text-white" id="headerLogout" title="Logout">
+        <a href="../logout.php" class="text-white icon-btn" id="headerLogout" title="Logout">
           <i class="bi bi-box-arrow-right fs-5"></i>
         </a>
 
@@ -121,8 +113,8 @@ if ($_SESSION['role'] !== 'admin') {
 
       <script>
         setInterval(() => {
-          const el = document.getElementById('headerClock');
-          el.textContent = new Date().toLocaleString('en-PH', {
+          const el = document.querySelector('#headerClock .clock-text');
+          if(el) el.textContent = new Date().toLocaleString('en-PH', {
             dateStyle: 'medium',
             timeStyle: 'short'
           });
@@ -137,8 +129,8 @@ if ($_SESSION['role'] !== 'admin') {
   <!-- ===== SIDEBAR ===== -->
   <nav id="sidebarMenu" class="sidebar text-white pt-3">
     <div class="sidebar-toggle-box text-center mb-3">
-      <button id="sidebarToggle" class="btn btn-toggle-inside rounded-circle">
-        <i class="bi bi-list"></i>
+      <button id="sidebarToggle" class="btn btn-toggle-inside rounded-circle" title="Toggle Sidebar">
+        <i class="bi bi-chevron-left"></i>
       </button>
     </div>
 
@@ -146,7 +138,10 @@ if ($_SESSION['role'] !== 'admin') {
       <!-- Dashboard -->
       <li class="nav-item">
         <a class="nav-link text-white d-flex align-items-center ajax-link" href="dashboard.php" title="Dashboard">
-          <i class="bi bi-speedometer2 me-2"></i><span>Dashboard</span>
+          <span class="nav-icon-wrapper">
+            <i class="bi bi-speedometer2"></i>
+          </span>
+          <span class="nav-text">Dashboard</span>
         </a>
       </li>
 
@@ -155,13 +150,16 @@ if ($_SESSION['role'] !== 'admin') {
         <a class="nav-link dropdown-toggle text-white d-flex align-items-center"
           data-bs-toggle="collapse" href="#acadDropdown" role="button"
           aria-expanded="false" aria-controls="acadDropdown" title="Academics">
-          <i class="bi bi-mortarboard me-2"></i><span>Academics</span>
+          <span class="nav-icon-wrapper">
+            <i class="bi bi-mortarboard"></i>
+          </span>
+          <span class="nav-text">Academics</span>
         </a>
         <div class="collapse" id="acadDropdown" data-bs-parent="#accordionSidebar">
-          <ul class="list-unstyled ms-4">
-            <li><a href="academics/campuses.php" class="nav-link text-white ajax-link"><i class="bi bi-building me-2"></i>Campuses</a></li>
-            <li><a href="academics/departments.php" class="nav-link text-white ajax-link"><i class="bi bi-diagram-3 me-2"></i>Departments</a></li>
-            <li><a href="academics/courses.php" class="nav-link text-white ajax-link"><i class="bi bi-journal-bookmark me-2"></i>Courses</a></li>
+          <ul class="list-unstyled ms-4 submenu">
+            <li><a href="academics/campuses.php" class="nav-link text-white ajax-link"><i class="bi bi-building me-2"></i><span>Campuses</span></a></li>
+            <li><a href="academics/departments.php" class="nav-link text-white ajax-link"><i class="bi bi-diagram-3 me-2"></i><span>Departments</span></a></li>
+            <li><a href="academics/courses.php" class="nav-link text-white ajax-link"><i class="bi bi-journal-bookmark me-2"></i><span>Courses</span></a></li>
           </ul>
         </div>
       </li>
@@ -171,12 +169,15 @@ if ($_SESSION['role'] !== 'admin') {
         <a class="nav-link dropdown-toggle text-white d-flex align-items-center"
           data-bs-toggle="collapse" href="#subsDropdown" role="button"
           aria-expanded="false" aria-controls="subsDropdown" title="Submissions">
-          <i class="bi bi-upload me-2"></i><span>Submissions</span>
+          <span class="nav-icon-wrapper">
+            <i class="bi bi-upload"></i>
+          </span>
+          <span class="nav-text">Submissions</span>
         </a>
         <div class="collapse" id="subsDropdown" data-bs-parent="#accordionSidebar">
-          <ul class="list-unstyled ms-4">
-            <li><a href="submissions/pending.php" class="nav-link text-white ajax-link"><i class="bi bi-hourglass-split me-2"></i>Pending Approvals</a></li>
-            <li><a href="submissions/verified.php" class="nav-link text-white ajax-link"><i class="bi bi-check2-square me-2"></i>Verified Achievers</a></li>
+          <ul class="list-unstyled ms-4 submenu">
+            <li><a href="submissions/pending.php" class="nav-link text-white ajax-link"><i class="bi bi-hourglass-split me-2"></i><span>Pending Approvals</span></a></li>
+            <li><a href="submissions/verified.php" class="nav-link text-white ajax-link"><i class="bi bi-check2-square me-2"></i><span>Verified Achievers</span></a></li>
           </ul>
         </div>
       </li>
@@ -186,12 +187,15 @@ if ($_SESSION['role'] !== 'admin') {
         <a class="nav-link dropdown-toggle text-white d-flex align-items-center"
           data-bs-toggle="collapse" href="#rankDropdown" role="button"
           aria-expanded="false" aria-controls="rankDropdown" title="Rankings">
-          <i class="bi bi-trophy me-2"></i><span>Rankings</span>
+          <span class="nav-icon-wrapper">
+            <i class="bi bi-trophy"></i>
+          </span>
+          <span class="nav-text">Rankings</span>
         </a>
         <div class="collapse" id="rankDropdown" data-bs-parent="#accordionSidebar">
-          <ul class="list-unstyled ms-4">
-            <li><a href="rankings/generate.php" class="nav-link text-white ajax-link"><i class="bi bi-sort-numeric-down me-2"></i>Generate</a></li>
-            <li><a href="../admin/rankings/top25.php" target="_blank" class="nav-link text-white"><i class="bi bi-star me-2"></i>Top 25</a></li>
+          <ul class="list-unstyled ms-4 submenu">
+            <li><a href="rankings/generate.php" class="nav-link text-white ajax-link"><i class="bi bi-sort-numeric-down me-2"></i><span>Generate</span></a></li>
+            <li><a href="../admin/rankings/top25.php" target="_blank" class="nav-link text-white"><i class="bi bi-star me-2"></i><span>Top 25</span></a></li>
           </ul>
         </div>
       </li>
@@ -201,28 +205,45 @@ if ($_SESSION['role'] !== 'admin') {
         <a class="nav-link dropdown-toggle text-white d-flex align-items-center"
           data-bs-toggle="collapse" href="#userDropdown" role="button"
           aria-expanded="false" aria-controls="userDropdown" title="Users">
-          <i class="bi bi-people me-2"></i><span>Users</span>
+          <span class="nav-icon-wrapper">
+            <i class="bi bi-people"></i>
+          </span>
+          <span class="nav-text">Users</span>
         </a>
         <div class="collapse" id="userDropdown" data-bs-parent="#accordionSidebar">
-          <ul class="list-unstyled ms-4">
-            <li><a href="users/students.php" class="nav-link text-white ajax-link"><i class="bi bi-person-badge me-2"></i>Students</a></li>
-            <li><a href="users/teachers.php" class="nav-link text-white ajax-link"><i class="bi bi-person-workspace me-2"></i>Teachers</a></li>
-            <li><a href="users/add_teacher.php" class="nav-link text-white ajax-link"><i class="bi bi-person-plus me-2"></i>Add Teacher</a></li>
+          <ul class="list-unstyled ms-4 submenu">
+            <li><a href="users/students.php" class="nav-link text-white ajax-link"><i class="bi bi-person-badge me-2"></i><span>Students</span></a></li>
+            <li><a href="users/teachers.php" class="nav-link text-white ajax-link"><i class="bi bi-person-workspace me-2"></i><span>Teachers</span></a></li>
+            <li><a href="users/add_teacher.php" class="nav-link text-white ajax-link"><i class="bi bi-person-plus me-2"></i><span>Add Teacher</span></a></li>
           </ul>
         </div>
       </li>
 
-      <hr class="text-white opacity-50" />
+      <div class="sidebar-divider"></div>
 
       <!-- Other Single Links -->
-      <li><a href="semesters.php" class="nav-link text-white d-flex align-items-center ajax-link"><i class="bi bi-calendar3 me-2"></i><span>Semesters</span></a></li>
-      <li><a href="notifications.php" class="nav-link text-white d-flex align-items-center ajax-link"><i class="bi bi-megaphone me-2"></i><span>Notifications</span></a></li>
-      <li><a href="reports.php" class="nav-link text-white d-flex align-items-center ajax-link"><i class="bi bi-file-earmark-text me-2"></i><span>Reports</span></a></li>
-      <li><a href="settings.php" class="nav-link text-white d-flex align-items-center ajax-link"><i class="bi bi-gear me-2"></i><span>Settings</span></a></li>
+      <li><a href="semesters.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Semesters">
+        <span class="nav-icon-wrapper"><i class="bi bi-calendar3"></i></span>
+        <span class="nav-text">Semesters</span>
+      </a></li>
+      <li><a href="notifications.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Notifications">
+        <span class="nav-icon-wrapper"><i class="bi bi-megaphone"></i></span>
+        <span class="nav-text">Notifications</span>
+      </a></li>
+      <li><a href="reports.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Reports">
+        <span class="nav-icon-wrapper"><i class="bi bi-file-earmark-text"></i></span>
+        <span class="nav-text">Reports</span>
+      </a></li>
+      <li><a href="settings.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Settings">
+        <span class="nav-icon-wrapper"><i class="bi bi-gear"></i></span>
+        <span class="nav-text">Settings</span>
+      </a></li>
+      
       <!-- Logout -->
       <li class="mt-2">
-        <a href="../logout.php" class="nav-link text-white d-flex align-items-center">
-          <i class="bi bi-box-arrow-right me-2"></i><span>Logout</span>
+        <a href="../logout.php" class="nav-link text-white d-flex align-items-center logout-link" title="Logout">
+          <span class="nav-icon-wrapper"><i class="bi bi-box-arrow-right"></i></span>
+          <span class="nav-text">Logout</span>
         </a>
       </li>
     </ul>
@@ -259,10 +280,8 @@ if ($_SESSION['role'] !== 'admin') {
   <script src="../admin/script/generate.js"></script>
   <script src="../admin/script/top25.js"></script>
 
-
-
   <script>
-    // ‑‑ Confirm Logout (top icon and sidebar)
+    // ‑‑ Confirm Logout (top icon and sidebar)
     document.querySelectorAll('a[href="../logout.php"]').forEach(el => {
       el.addEventListener('click', e => {
         e.preventDefault();
@@ -281,12 +300,46 @@ if ($_SESSION['role'] !== 'admin') {
 
     // keep clock ticking
     setInterval(() => {
-      const el = document.getElementById('headerClock');
+      const el = document.querySelector('#headerClock .clock-text');
       if (el) el.textContent = new Date().toLocaleString('en-PH', {
         dateStyle: 'medium',
         timeStyle: 'short'
       });
     }, 1000);
+
+    // Toggle sidebar collapsed state icon
+    document.getElementById('sidebarToggle')?.addEventListener('click', function() {
+      const icon = this.querySelector('i');
+      const sidebar = document.getElementById('sidebarMenu');
+      const mainContent = document.querySelector('.main-content');
+      
+      if(sidebar.classList.contains('collapsed')) {
+        icon.className = 'bi bi-chevron-left';
+        mainContent.classList.remove('sidebar-collapsed');
+      } else {
+        icon.className = 'bi bi-chevron-right';
+        mainContent.classList.add('sidebar-collapsed');
+      }
+    });
+
+    // Initialize tooltips for collapsed sidebar
+    function initTooltips() {
+      const sidebar = document.getElementById('sidebarMenu');
+      if(sidebar && sidebar.classList.contains('collapsed')) {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('.sidebar.collapsed [title]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl, {
+            placement: 'right',
+            boundary: 'viewport'
+          });
+        });
+      }
+    }
+
+    // Initialize on sidebar toggle
+    document.getElementById('sidebarToggle')?.addEventListener('click', function() {
+      setTimeout(initTooltips, 300);
+    });
   </script>
 
 </body>

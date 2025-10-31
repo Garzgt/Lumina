@@ -1,212 +1,481 @@
-/* ===== GLOBAL COLORS ===== */
-.bg-maroon { background-color:#760f0f !important; }
-.text-maroon { color:#A50000 !important; }
+/* ========================================
+   LUMINA ADMIN PANEL - ENHANCED UI
+   Namespace: .lumina-admin-panel
+   MOBILE SIDEBAR FIXED
+   ======================================== */
 
-/* ===== SIDEBAR (dark blue‑gray) ===== */
-.sidebar {
-  width:250px;
-  height:100vh;
-  position:fixed;
-  top:60px;
-  left:0;
-  overflow-y:auto;
-  overflow-x:hidden;
-  background-color:#323b4a;
-  color:#d8dee9;
-  transition:transform 0.3s ease, width 0.3s ease;
-  z-index:1040;
-  transform:translateX(0);
-  scroll-behavior: smooth;
-}
-.sidebar.hide { transform:translateX(-100%); }
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* collapsed (desktop) */
-.sidebar.collapsed { width:70px; }
-.sidebar.collapsed .nav-link span,
-.sidebar.collapsed .collapse,
-.sidebar.collapsed .dropdown-toggle::after { display:none !important; }
-.sidebar.collapsed .nav-link { justify-content:center; padding:12px 0; }
-.sidebar.collapsed hr { margin:0.25rem 0; }
-
-/* links */
-.sidebar .nav-link {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 15px;
-  color:#d8dee9;
-  border-radius:6px;
-  transition:background 0.3s;
-}
-.sidebar .nav-link i { font-size:1.2rem; opacity:0.9; }
-.sidebar .nav-link:hover {
-  background-color:#3b4554;
-  color:#ffffff;
-  text-decoration:none;
+/* ===== GLOBAL VARIABLES & COLORS ===== */
+.lumina-admin-panel {
+  --maroon-primary: #A50000;
+  --maroon-dark: #8B0000;
+  --maroon-light: #C20000;
+  --sidebar-bg: #1a1f2e;
+  --sidebar-hover: #242b3d;
+  --sidebar-active: #2c3548;
+  --text-light: #e8ecf1;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255,255,255,0.08);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.16);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.2);
+  --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* built‑in toggle */
-.sidebar-toggle-box {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-.btn-toggle-inside {
-  width:40px;
-  height:40px;
-  border:none;
-  background:#4a5565;
-  color:#d8dee9;
-  font-size:1.4rem;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  border-radius:6px;
-  transition:background .3s, transform .3s;
-}
-.btn-toggle-inside:hover {
-  background:#3b4554;
-  transform:scale(1.05);
-}
-.btn-toggle-inside.active {
-  background:#3b4554;
-  color:#fff;
-}
-
-/* overlay (mobile) */
-.sidebar-overlay {
-  position:fixed;
-  top:60px; left:0; right:0; bottom:0;
-  background:rgba(0,0,0,0.4);
-  opacity:0; visibility:hidden;
-  transition:opacity .3s ease;
-  z-index:1030;
-}
-.sidebar-overlay.show { opacity:1; visibility:visible; }
-
-/* main content */
-.main-content {
-  margin-top:60px;
-  margin-left:250px;
-  transition:margin-left 0.3s ease;
-}
-@media(max-width:991px){
-  .main-content{ margin-left:0; }
-  .sidebar.collapsed{ width:250px; }
-}
-
-/* small header text */
-@media (max-width:575px){
-  .navbar .navbar-brand{ font-size:0.85rem; max-width:180px; white-space:normal; }
-}
-
-/* Hide sidebar's built-in toggle on mobile */
-@media (max-width: 991px) {
-  .sidebar-toggle-box {
-    display: none !important;
-  }
-}
-
-/* Custom scrollbar */
-.sidebar::-webkit-scrollbar{ 
-  width:8px; 
-}
-.sidebar::-webkit-scrollbar-track {
-  background: rgba(0,0,0,0.1);
-  border-radius: 4px;
-}
-.sidebar::-webkit-scrollbar-thumb{
-  background:rgba(255,255,255,0.3);
-  border-radius:4px;
-  transition: background 0.3s;
-}
-.sidebar::-webkit-scrollbar-thumb:hover{
-  background:rgba(255,255,255,0.5);
-}
-
-/* Firefox scrollbar */
-.sidebar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,0.3) rgba(0,0,0,0.1);
-}
-
-/* Scroll shadow indicators */
-.sidebar::before,
-.sidebar::after {
-  content: '';
-  position: sticky;
+/* ===== ENHANCED MAROON NAVBAR (FIXED) ===== */
+.lumina-admin-panel .lumina-header {
+  position: fixed !important;
+  top: 0;
   left: 0;
   right: 0;
-  height: 20px;
-  pointer-events: none;
-  z-index: 10;
-  transition: opacity 0.3s;
+  height: 60px;
+  z-index: 1050;
 }
 
-/* Top shadow (when scrolled down) */
-.sidebar::before {
+.lumina-admin-panel .bg-maroon { 
+  background: linear-gradient(135deg, var(--maroon-primary) 0%, var(--maroon-dark) 100%) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+}
+
+.lumina-admin-panel .text-maroon { 
+  color: var(--maroon-primary) !important; 
+}
+
+.lumina-admin-panel .navbar {
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.lumina-admin-panel .navbar::before {
+  content: '';
+  position: absolute;
   top: 0;
-  background: linear-gradient(to bottom, 
-    rgba(50,59,74,1) 0%, 
-    rgba(50,59,74,0) 100%);
-  opacity: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: shimmer 8s infinite;
 }
 
-/* Bottom shadow (when more content below) */
-.sidebar::after {
-  bottom: 0;
-  background: linear-gradient(to top, 
-    rgba(50,59,74,1) 0%, 
-    rgba(50,59,74,0) 100%);
-  opacity: 0;
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
 }
 
-.sidebar.has-scroll-top::before {
-  opacity: 1;
+/* Logo Container with shine effect */
+.lumina-admin-panel .logo-container {
+  position: relative;
+  display: inline-block;
 }
 
-.sidebar.has-scroll-bottom::after {
-  opacity: 1;
+.lumina-admin-panel .navbar-logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  transition: transform 0.3s ease;
 }
 
-/* Add enough padding at bottom to allow full scroll */
-.sidebar #accordionSidebar {
-  padding-bottom: 250px;
+.lumina-admin-panel .navbar-logo:hover {
+  transform: scale(1.05);
 }
 
-/* Remove padding when collapsed */
-.sidebar.collapsed #accordionSidebar {
-  padding-bottom: 50px;
+.lumina-admin-panel .logo-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+  transform: rotate(45deg);
+  animation: logoShine 3s infinite;
+  pointer-events: none;
 }
 
-/* Hide dropdowns when sidebar is hidden or collapsed */
-.sidebar.hide .collapse,
-.sidebar.collapsed .collapse {
+@keyframes logoShine {
+  0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Enhanced Brand Text */
+.lumina-admin-panel .brand-text {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.lumina-admin-panel .brand-separator {
+  margin: 0 8px;
+  opacity: 0.5;
+}
+
+.lumina-admin-panel .brand-subtitle {
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+.lumina-admin-panel .brand-tagline {
+  opacity: 0.85;
+  letter-spacing: 0.3px;
+}
+
+.lumina-admin-panel .brand-dot {
+  margin: 0 6px;
+  font-size: 0.6em;
+  vertical-align: middle;
+}
+
+/* Clock Display Enhancement */
+.lumina-admin-panel .clock-display {
+  background: rgba(0,0,0,0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lumina-admin-panel .clock-icon {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Icon Buttons */
+.lumina-admin-panel .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.lumina-admin-panel .icon-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.lumina-admin-panel .icon-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+.lumina-admin-panel .icon-btn:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== ENHANCED SIDEBAR ===== */
+.lumina-admin-panel .sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, var(--sidebar-bg) 0%, #151924 100%);
+  color: var(--text-light);
+  transition: var(--transition-base);
+  z-index: 1040;
+  transform: translateX(0);
+  scroll-behavior: smooth;
+  box-shadow: 2px 0 20px rgba(0,0,0,0.3);
+}
+
+/* Hide sidebar */
+.lumina-admin-panel .sidebar.hide { 
+  transform: translateX(-100%); 
+}
+
+/* ===== COLLAPSED STATE - SHOW ONLY ICONS (DESKTOP ONLY) ===== */
+.lumina-admin-panel .sidebar.collapsed { 
+  width: 70px; 
+}
+
+/* Hide text and dropdown arrows when collapsed */
+.lumina-admin-panel .sidebar.collapsed .nav-text,
+.lumina-admin-panel .sidebar.collapsed .dropdown-toggle::after { 
+  display: none !important; 
+}
+
+/* Hide submenus when collapsed */
+.lumina-admin-panel .sidebar.collapsed .collapse {
   display: none !important;
 }
 
-.sidebar.collapsed .dropdown-toggle::after {
-  display: none;
+/* Center icons when collapsed */
+.lumina-admin-panel .sidebar.collapsed .nav-link { 
+  justify-content: center; 
+  padding: 12px 8px; 
 }
 
-/* Visual hint that clicking will open sidebar */
-.sidebar.hide .dropdown-toggle,
-.sidebar.collapsed .dropdown-toggle {
+/* Center icon wrappers when collapsed */
+.lumina-admin-panel .sidebar.collapsed .nav-icon-wrapper {
+  margin-right: 0;
+  width: 32px;
+  height: 32px;
+}
+
+/* Hide toggle button text */
+.lumina-admin-panel .sidebar.collapsed .sidebar-toggle-box {
+  justify-content: center;
+  padding-right: 0;
+}
+
+/* Adjust divider when collapsed */
+.lumina-admin-panel .sidebar.collapsed .sidebar-divider { 
+  margin: 0.5rem 1rem; 
+}
+
+/* Sidebar Divider */
+.lumina-admin-panel .sidebar-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+  margin: 1rem 2rem;
+  transition: var(--transition-base);
+}
+
+/* Navigation Icons */
+.lumina-admin-panel .nav-icon-wrapper {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  transition: var(--transition-base);
+  flex-shrink: 0;
+}
+
+.lumina-admin-panel .nav-icon-wrapper i {
+  font-size: 1rem;
+  transition: var(--transition-base);
+}
+
+/* Enhanced Nav Links */
+.lumina-admin-panel .sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--text-light);
+  border-radius: 12px;
+  margin: 4px 12px;
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Text wrapper for smooth hiding */
+.lumina-admin-panel .nav-text {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+
+.lumina-admin-panel .sidebar.collapsed .nav-text {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.lumina-admin-panel .sidebar .nav-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--maroon-primary);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.lumina-admin-panel .sidebar .nav-link:hover {
+  background: var(--sidebar-hover);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateX(4px);
+}
+
+.lumina-admin-panel .sidebar.collapsed .nav-link:hover {
+  transform: translateX(0);
+}
+
+.lumina-admin-panel .sidebar .nav-link:hover::before {
+  transform: scaleY(1);
+}
+
+.lumina-admin-panel .sidebar .nav-link:hover .nav-icon-wrapper {
+  background: rgba(165,0,0,0.2);
+  transform: rotate(5deg) scale(1.1);
+}
+
+/* Submenu Styling */
+.lumina-admin-panel .submenu {
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+  margin: 8px 12px;
+  padding: 8px 0;
+}
+
+.lumina-admin-panel .submenu .nav-link {
+  padding: 8px 16px;
+  margin: 2px 8px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.lumina-admin-panel .submenu .nav-link:hover {
+  opacity: 1;
+  background: rgba(165,0,0,0.15);
+}
+
+/* Logout Link Special Styling */
+.lumina-admin-panel .logout-link {
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.lumina-admin-panel .logout-link:hover {
+  background: rgba(220,38,38,0.15);
+}
+
+.lumina-admin-panel .logout-link:hover .nav-icon-wrapper {
+  background: rgba(220,38,38,0.2);
+}
+
+/* Toggle Button Enhancement */
+.lumina-admin-panel .sidebar-toggle-box {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 20px;
+  transition: var(--transition-base);
+}
+
+.lumina-admin-panel .btn-toggle-inside {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--sidebar-hover);
+  color: var(--text-light);
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  transition: var(--transition-base);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
   cursor: pointer;
 }
 
-.sidebar.hide .dropdown-toggle:hover,
-.sidebar.collapsed .dropdown-toggle:hover {
-  background-color:#3b4554;
+.lumina-admin-panel .btn-toggle-inside:hover {
+  background: var(--sidebar-active);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
-/* Smooth transition for collapse */
-.collapse {
-  transition: height 0.35s ease;
+.lumina-admin-panel .btn-toggle-inside i {
+  transition: transform 0.3s ease;
 }
 
-/* Highlight active dropdown item */
-.sidebar .collapse.show {
+.lumina-admin-panel .sidebar.collapsed .btn-toggle-inside i {
+  transform: rotate(180deg);
+}
+
+/* Overlay Enhancement */
+.lumina-admin-panel .sidebar-overlay {
+  position: fixed;
+  top: 60px; 
+  left: 0; 
+  right: 0; 
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0; 
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1030;
+}
+
+.lumina-admin-panel .sidebar-overlay.show { 
+  opacity: 1; 
+  visibility: visible; 
+}
+
+/* ===== MAIN CONTENT ===== */
+.lumina-admin-panel .main-content {
+  margin-top: 60px;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+  min-height: calc(100vh - 60px);
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+}
+
+/* Adjust main content when sidebar is collapsed */
+.lumina-admin-panel .main-content.sidebar-collapsed {
+  margin-left: 70px;
+}
+
+/* Enhanced Scrollbar */
+.lumina-admin-panel .sidebar::-webkit-scrollbar { 
+  width: 6px; 
+}
+
+.lumina-admin-panel .sidebar::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+}
+
+.lumina-admin-panel .sidebar::-webkit-scrollbar-thumb {
+  background: rgba(165,0,0,0.3);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+
+.lumina-admin-panel .sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(165,0,0,0.5);
+}
+
+/* Firefox scrollbar */
+.lumina-admin-panel .sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(165,0,0,0.3) rgba(255,255,255,0.05);
+}
+
+/* Dropdown Animation */
+.lumina-admin-panel .collapse {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lumina-admin-panel .sidebar .collapse.show {
   animation: slideDown 0.3s ease;
 }
 
@@ -221,214 +490,181 @@
   }
 }
 
-/* Style the mobile header hamburger to match the maroon navbar */
-#headerSidebarToggle {
-  background: #A50000 !important;   /* Maroon */
-  color: #fff !important;           /* White icon */
-  border: none;
+/* Mobile Header Toggle */
+.lumina-admin-panel #headerSidebarToggle {
+  background: rgba(255,255,255,0.1) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.2);
   box-shadow: none;
   outline: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s, color 0.2s;
-}
-#headerSidebarToggle:active,
-#headerSidebarToggle:focus,
-#headerSidebarToggle.active {
-  background: #7a0000 !important;   /* Slightly darker maroon on press */
-  color: #fff !important;
-}
-#headerSidebarToggle .bi-list {
-  font-size: 1.6rem;
+  transition: var(--transition-base);
+  border-radius: 8px;
+  padding: 6px 10px;
 }
 
-/* Fix header height and vertical alignment on desktop */
+.lumina-admin-panel #headerSidebarToggle:hover,
+.lumina-admin-panel #headerSidebarToggle:active,
+.lumina-admin-panel #headerSidebarToggle.active {
+  background: rgba(255,255,255,0.2) !important;
+  transform: scale(1.05);
+}
+
+.lumina-admin-panel #headerSidebarToggle .bi-list {
+  font-size: 1.4rem;
+}
+
+/* Tooltip styles for collapsed sidebar */
+.lumina-admin-panel .sidebar.collapsed .nav-link {
+  position: relative;
+}
+
+.lumina-admin-panel .tooltip {
+  font-size: 0.875rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.lumina-admin-panel .tooltip-inner {
+  background: var(--sidebar-bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* TABLET AND MOBILE */
+@media (max-width: 991px) {
+  /* Main content takes full width on mobile */
+  .lumina-admin-panel .main-content { 
+    margin-left: 0 !important; 
+  }
+  
+  .lumina-admin-panel .main-content.sidebar-collapsed {
+    margin-left: 0 !important;
+  }
+  
+  /* Sidebar is hidden by default on mobile (off-canvas) */
+  .lumina-admin-panel .sidebar { 
+    transform: translateX(-100%);
+  }
+  
+  /* Sidebar shows when NOT .hide class */
+  .lumina-admin-panel .sidebar:not(.hide) {
+    transform: translateX(0);
+  }
+  
+  /* Force full width sidebar on mobile */
+  .lumina-admin-panel .sidebar,
+  .lumina-admin-panel .sidebar.collapsed { 
+    width: 250px !important;
+  }
+  
+  /* Hide desktop toggle button on mobile */
+  .lumina-admin-panel .sidebar-toggle-box {
+    display: none !important;
+  }
+  
+  /* Always show text on mobile even if "collapsed" class exists */
+  .lumina-admin-panel .sidebar .nav-text,
+  .lumina-admin-panel .sidebar.collapsed .nav-text {
+    display: inline !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+  
+  .lumina-admin-panel .sidebar .dropdown-toggle::after,
+  .lumina-admin-panel .sidebar.collapsed .dropdown-toggle::after {
+    display: inline-block !important;
+  }
+  
+  .lumina-admin-panel .sidebar .nav-link,
+  .lumina-admin-panel .sidebar.collapsed .nav-link {
+    justify-content: flex-start !important;
+    padding: 12px 20px !important;
+  }
+  
+  .lumina-admin-panel .sidebar .nav-icon-wrapper,
+  .lumina-admin-panel .sidebar.collapsed .nav-icon-wrapper {
+    margin-right: 10px !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+  
+  /* Show submenus on mobile */
+  .lumina-admin-panel .sidebar.collapsed .collapse {
+    display: block !important;
+  }
+}
+
+/* MOBILE PHONES */
+@media (max-width: 575px) {
+  .lumina-admin-panel .navbar-logo {
+    height: 30px;
+  }
+  
+  .lumina-admin-panel .brand-text {
+    font-size: 0.95rem;
+  }
+  
+  .lumina-admin-panel .brand-tagline {
+    display: none !important;
+  }
+  
+  .lumina-admin-panel .clock-display {
+    display: none;
+  }
+}
+
+/* DESKTOP ONLY */
 @media (min-width: 992px) {
-  .navbar {
+  .lumina-admin-panel .navbar {
     min-height: 60px;
     height: 60px;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
   }
-  .navbar .container-fluid {
+  
+  .lumina-admin-panel .navbar .container-fluid {
     align-items: center !important;
     height: 60px;
   }
-  .navbar .navbar-brand {
-    display: flex;
-    align-items: center;
-    height: 60px;
-    font-size: 1.25rem;
-    max-width: 230px;
-    white-space: normal;
+  
+  /* Sidebar starts visible on desktop */
+  .lumina-admin-panel .sidebar {
+    transform: translateX(0);
   }
-  .navbar .d-flex.align-items-center {
-    height: 60px;
-    align-items: center !important;
+  
+  /* Keep sidebar collapsed state on desktop */
+  .lumina-admin-panel .sidebar.collapsed {
+    width: 70px;
   }
-}
-
-.sidebar-toggle-box {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-/* When sidebar is hidden or collapsed, center the toggle */
-.sidebar.hide .sidebar-toggle-box,
-.sidebar.collapsed .sidebar-toggle-box {
-  justify-content: center;
-}
-
-
-
-/* ===== LOGO STYLES ===== */
-.navbar-logo {
-  height: 36px;             /* keeps it visually balanced with 60px navbar */
-  width: auto;
-  object-fit: contain;
-}
-
-@media (max-width: 575px) {
-  .navbar-logo {
-    height: 28px;           /* slightly smaller on mobile */
-  }
-  .brand-text {
-    font-size: 0.9rem;
-    max-width: 150px;
-    white-space: normal;
+  
+  /* Main content adjustment for collapsed sidebar on desktop */
+  .lumina-admin-panel .sidebar.collapsed ~ .main-content,
+  .lumina-admin-panel .main-content.sidebar-collapsed {
+    margin-left: 70px;
   }
 }
 
-@media (min-width: 992px) {
-  .navbar .navbar-brand {
-    display: flex;
-    align-items: center;
-    height: 60px;
-    font-size: 1.25rem;
-    white-space: nowrap;
-  }
+/* Ensure padding at bottom for scrolling */
+.lumina-admin-panel .sidebar #accordionSidebar {
+  padding-bottom: 100px;
 }
 
-.bg-maroon {
-  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
-}
-.navbar {
-  box-shadow:0 2px 6px rgba(0,0,0,0.25);
-}
-.navbar .icon-link:hover {
-  color:#ffdfdf!important;
-  transform:scale(1.1);
-  transition:.2s;
-}
-#headerClock { font-size:0.9rem; letter-spacing:.3px; }
-
-
-
-
-/* ============================================================
-   FINAL CENTERED HEADER FIX – desktop/laptop
-   ============================================================ */
-@media (min-width: 992px){
-  .navbar .d-flex.align-items-center.h-100.flex-shrink-1 {
-    display: flex;
-    align-items: center;
-    height: 60px;
-  }
-  .navbar .brand-box {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    line-height: 1;
-  }
-  .navbar .brand-text {
-    display: flex;
-    align-items: center;
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin: 0;
-    padding: 0;
-    line-height: 1;
-  }
-  .navbar .brand-tagline {
-    display: inline-flex !important;
-    align-items: center;
-    font-size: 0.9rem;
-    font-style: italic;
-    color: #fff;
-    opacity: 0.9;
-    margin-left: 6px;
-    position: relative;
-    top: 1px;
-  }
-  .navbar-logo {
-    margin-right: 10px;
-    height: 36px;
-    width: auto;
-  }
+/* Spinner Enhancement */
+.lumina-admin-panel .spinner-border.text-maroon {
+  color: var(--maroon-primary) !important;
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3em;
 }
 
-/* ============================================================
-   FINAL FIX – align center brand-box inside the header
-   ============================================================ */
-@media (min-width: 992px){
-  .navbar .brand-box {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    height: 60px;
-    line-height: 1;
-    gap: 8px;
-  }
-  .navbar .brand-text {
-    display: flex;
-    align-items: center;
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin: 0;
-    padding: 0;
-  }
-  .navbar .brand-tagline {
-    display: flex;
-    align-items: center;
-    margin-left: 6px;
-    font-size: 0.9rem;
-    font-style: italic;
-    color: #fff;
-    opacity: 0.9;
-    position: relative;
-    top: 0;
-  }
-  .navbar-logo {
-    height: 36px;
-    width: auto;
-    object-fit: contain;
-    margin-right: 10px;
-  }
+/* Keep all original functional classes */
+.lumina-admin-panel .sidebar.hide .dropdown-toggle:hover,
+.lumina-admin-panel .sidebar.collapsed .dropdown-toggle:hover {
+  background-color: var(--sidebar-hover);
+  cursor: pointer;
 }
-
-/* ============================================================
-   TRUE CENTERING FIX (added)
-   ============================================================ */
-@media (min-width:992px){
-  .navbar .container-fluid {
-    justify-content: center !important;
-    position: relative;
-  }
-  .navbar .d-flex.align-items-center.h-100.flex-shrink-1 {
-    position: absolute;
-    left: 20px;
-  }
-  .navbar .d-flex.align-items-center.text-white.gap-3 {
-    position: absolute;
-    right: 20px;
-  }
-  .navbar .navbar-brand {
-    margin-top: 45px;
-    padding-right:10px;
-  }
-}
-

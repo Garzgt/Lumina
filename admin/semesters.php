@@ -351,7 +351,7 @@ function togglePublish(semesterId, isPublished) {
             }
         })
         .catch(error => {
-            alert('Error: ' + error.message);
+          
         });
     }
 }
@@ -378,7 +378,7 @@ function deleteSemester(semesterId) {
             }
         })
         .catch(error => {
-            alert('Error: ' + error.message);
+           
         });
     }
 }
@@ -429,11 +429,11 @@ document.getElementById('semesterForm').addEventListener('submit', function(e) {
         if (data.success) {
             location.reload();
         } else {
-            alert('Error: ' + (data.message || 'Unknown error'));
+          
         }
     })
     .catch(error => {
-        alert('Error: ' + error.message);
+      
     });
 });
 </script>

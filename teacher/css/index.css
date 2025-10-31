@@ -1,281 +1,635 @@
-/* ============================================================
-   LUMINA  –  TEACHER PORTAL
-   Mirrors Student/Admin look & behavior
-   ============================================================ */
+/* ========================================
+   LUMINA TEACHER PORTAL - ENHANCED UI
+   Namespace: .lumina-teacher-portal
+   ======================================== */
 
-/* ===== GLOBAL COLORS ===== */
-.bg-maroon { background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important; }
-.text-maroon { color:#A50000!important; }
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* ===== SIDEBAR ===== */
-.sidebar {
-  width:250px;
-  height:100vh;
-  position:fixed;
-  top:60px;
-  left:0;
-  overflow-y:auto;
-  overflow-x:hidden;
-  background-color:#323b4a;
-  color:#d8dee9;
-  transition:transform .3s ease,width .3s ease;
-  z-index:1040;
-  transform:translateX(0);
-  scroll-behavior:smooth;
+/* ===== GLOBAL VARIABLES & COLORS ===== */
+.lumina-teacher-portal {
+  --maroon-primary: #A50000;
+  --maroon-dark: #8B0000;
+  --maroon-light: #C20000;
+  --sidebar-bg: #1a1f2e;
+  --sidebar-hover: #242b3d;
+  --sidebar-active: #2c3548;
+  --text-light: #e8ecf1;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255,255,255,0.08);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.16);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.2);
+  --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.sidebar.hide { transform:translateX(-100%); }
-
-.sidebar.collapsed { width:70px; }
-.sidebar.collapsed .nav-link span,
-.sidebar.collapsed .collapse,
-.sidebar.collapsed .dropdown-toggle::after { display:none!important; }
-.sidebar.collapsed .nav-link { justify-content:center; padding:12px 0; }
-.sidebar.collapsed hr { margin:0.25rem 0; }
-
-/* nav links */
-.sidebar .nav-link {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 15px;
-  color:#d8dee9;
-  border-radius:6px;
-  transition:background .3s;
-}
-.sidebar .nav-link i { font-size:1.2rem; opacity:.9; }
-.sidebar .nav-link:hover,
-.sidebar .nav-link.active {
-  background-color:#3b4554;
-  color:#fff;
-  text-decoration:none;
+/* ===== ENHANCED MAROON NAVBAR (FIXED) ===== */
+.lumina-teacher-portal .lumina-header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  z-index: 1050;
 }
 
-.sidebar hr { border-color:rgba(255,255,255,.15); margin-inline:15px; }
-
-/* Toggle button inside sidebar */
-.sidebar-toggle-box {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-.btn-toggle-inside {
-  width:40px;height:40px;
-  border:none;
-  background:#4a5565;
-  color:#d8dee9;
-  font-size:1.4rem;
-  border-radius:6px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  transition:background .3s,transform .3s;
-}
-.btn-toggle-inside:hover { background:#3b4554; transform:scale(1.05); }
-
-/* overlay for mobile */
-.sidebar-overlay {
-  position:fixed;
-  top:60px;left:0;right:0;bottom:0;
-  background:rgba(0,0,0,.4);
-  opacity:0;visibility:hidden;
-  transition:opacity .3s;
-  z-index:1030;
-}
-.sidebar-overlay.show { opacity:1;visibility:visible; }
-
-/* main content */
-.main-content {
-  margin-top:60px;
-  margin-left:250px;
-  transition:margin-left .3s;
-  background-color:#f8f9fa;
-  min-height:calc(100vh - 60px);
-}
-.sidebar.collapsed ~ .main-content { margin-left:70px; }
-
-/* responsive fix */
-@media(max-width:991px){
-  .main-content{ margin-left:0; }
-  .sidebar.collapsed{ width:250px; }
+.lumina-teacher-portal .bg-maroon { 
+  background: linear-gradient(135deg, var(--maroon-primary) 0%, var(--maroon-dark) 100%) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.2);
 }
 
-/* ===== HEADER / NAVBAR ===== */
-.navbar {
-  background:linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
-  height:60px;
-  box-shadow:0 2px 6px rgba(0,0,0,.25);
-  z-index:1060;
-}
-.navbar-logo {
-  height:36px;width:auto;object-fit:contain;
-}
-.navbar .brand-text {
-  font-size:1.1rem;font-weight:600;
-  color:#fff;white-space:nowrap;
-}
-.navbar .brand-tagline {
-  font-size:0.9rem;font-style:italic;
-  color:#fff;opacity:.9;margin-left:6px;
+.lumina-teacher-portal .text-maroon { 
+  color: var(--maroon-primary) !important; 
 }
 
-/* Right‑side icons */
-.navbar .bi { transition:color .2s,transform .2s; }
-.navbar a:hover .bi { color:#ffdfdf; transform:scale(1.1); }
-#headerClock { font-size:.9rem; letter-spacing:.3px; }
-
-/* mobile hamburger same as admin */
-#headerSidebarToggle {
-  background:#A50000!important;
-  color:#fff!important;
-  border:none;
-  box-shadow:none;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  transition:background .2s,color .2s;
-}
-#headerSidebarToggle:active,
-#headerSidebarToggle:focus,
-#headerSidebarToggle.active {
-  background:#7a0000!important;
-  color:#fff!important;
-}
-#headerSidebarToggle .bi-list { font-size:1.6rem; }
-
-/* ===== SCROLLBAR ===== */
-.sidebar::-webkit-scrollbar{ width:8px; }
-.sidebar::-webkit-scrollbar-track{ background:rgba(0,0,0,.1);border-radius:4px; }
-.sidebar::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.3);border-radius:4px;transition:background .3s; }
-.sidebar::-webkit-scrollbar-thumb:hover{ background:rgba(255,255,255,.5); }
-.sidebar{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.3) rgba(0,0,0,.1); }
-
-/* ===== SCROLL SHADOWS ===== */
-.sidebar::before,
-.sidebar::after{
-  content:'';
-  position:sticky;
-  left:0;right:0;height:20px;
-  pointer-events:none;
-  z-index:10;
-  transition:opacity .3s;
-}
-.sidebar::before{
-  top:0;
-  background:linear-gradient(to bottom,rgba(50,59,74,1)0%,rgba(50,59,74,0)100%);
-  opacity:0;
-}
-.sidebar::after{
-  bottom:0;
-  background:linear-gradient(to top,rgba(50,59,74,1)0%,rgba(50,59,74,0)100%);
-  opacity:0;
-}
-.sidebar.has-scroll-top::before{opacity:1;}
-.sidebar.has-scroll-bottom::after{opacity:1;}
-.sidebar #accordionSidebar{padding-bottom:250px;}
-.sidebar.collapsed #accordionSidebar{padding-bottom:50px;}
-
-/* ===== MEDIA TWEAKS ===== */
-@media(max-width:575px){
-  .navbar-logo{height:28px;}
-  .brand-text{font-size:0.9rem;max-width:150px;}
-}
-@media(min-width:992px){
-  .navbar {min-height:60px;}
-  .navbar .container-fluid{align-items:center!important;height:60px;justify-content:center!important;position:relative;}
-  .navbar .d-flex.align-items-center.h-100.flex-shrink-1{position:absolute;left:20px;}
-  .navbar .d-flex.align-items-center.text-white.gap-3{position:absolute;right:20px;}
-  .navbar .brand-box{display:flex;flex-direction:row;align-items:center;gap:8px;height:60px;}
+.lumina-teacher-portal .navbar {
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
 }
 
-/* minor utility */
-.text-maroon{color:#A50000!important;}
-
-/* ============================================================
-   MOBILE HEADER FIX (≤ 768 px)
-   Keeps icons, clock, and brand aligned nicely
-   ============================================================ */
-@media (max-width: 768px) {
-
-  /* Remove the internal hamburger above "Dashboard" */
-  .sidebar-toggle-box {
-    display: none !important;
-  }
-
-  /* Hide header clock and icon links (profile + logout) */
-  #headerClock,
-  .navbar .d-flex.align-items-center.text-white.gap-3 > a {
-    display: none !important;
-  }
-
-  /* Optional: tighten spacing since icons are gone */
-  .navbar .container-fluid {
-    justify-content: start !important;
-  }
-
-  /* Adjust logo and brand so they sit nicely on the left */
-  .brand-box {
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .brand-text {
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .brand-tagline {
-    display: none !important;
-  }
+.lumina-teacher-portal .navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: shimmer 8s infinite;
 }
 
-/* ============================================================
-   HEADER ALIGNMENT FIX — Laptop/Desktop
-   Move brand/logo section back to the left
-   ============================================================ */
-@media (min-width: 992px) {
-  .navbar .container-fluid {
-    justify-content: flex-start !important;
-    position: static !important;
-  }
-  .navbar .d-flex.align-items-center.h-100.flex-shrink-1 {
-    position: static !important;
-  }
-  .navbar .d-flex.align-items-center.text-white.gap-3 {
-    position: absolute !important;
-    right: 20px;
-    top: 0;
-    height: 60px;
-    display: flex;
-    align-items: center;
-  }
-  .brand-box {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    height: 60px;
-  }
-  .brand-text {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: #fff;
-  }
-  .brand-tagline {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.9rem;
-    font-style: italic;
-    color: #fff;
-    opacity: 0.9;
-    margin-left: 8px;
-  }
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
 }
 
+/* Logo Container with shine effect */
+.lumina-teacher-portal .logo-container {
+  position: relative;
+  display: inline-block;
+}
 
-.sidebar .nav-link.active {
-  background-color: #A50000;
+.lumina-teacher-portal .navbar-logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  transition: transform 0.3s ease;
+}
+
+.lumina-teacher-portal .navbar-logo:hover {
+  transform: scale(1.05);
+}
+
+.lumina-teacher-portal .logo-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+  transform: rotate(45deg);
+  animation: logoShine 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes logoShine {
+  0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Enhanced Brand Text */
+.lumina-teacher-portal .brand-text {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.lumina-teacher-portal .brand-separator {
+  margin: 0 8px;
+  opacity: 0.5;
+}
+
+.lumina-teacher-portal .brand-subtitle {
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+.lumina-teacher-portal .brand-tagline {
+  opacity: 0.85;
+  letter-spacing: 0.3px;
+}
+
+.lumina-teacher-portal .brand-dot {
+  margin: 0 6px;
+  font-size: 0.6em;
+  vertical-align: middle;
+}
+
+/* Clock Display Enhancement */
+.lumina-teacher-portal .clock-display {
+  background: rgba(0,0,0,0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lumina-teacher-portal .clock-icon {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Icon Buttons */
+.lumina-teacher-portal .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.lumina-teacher-portal .icon-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.lumina-teacher-portal .icon-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+.lumina-teacher-portal .icon-btn:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== ENHANCED SIDEBAR ===== */
+.lumina-teacher-portal .sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, var(--sidebar-bg) 0%, #151924 100%);
+  color: var(--text-light);
+  transition: var(--transition-base);
+  z-index: 1040;
+  transform: translateX(0);
+  scroll-behavior: smooth;
+  box-shadow: 2px 0 20px rgba(0,0,0,0.3);
+}
+
+.lumina-teacher-portal .sidebar.hide { 
+  transform: translateX(-100%); 
+}
+
+/* ===== COLLAPSED STATE - SHOW ONLY ICONS (DESKTOP ONLY) ===== */
+.lumina-teacher-portal .sidebar.collapsed { 
+  width: 70px; 
+}
+
+/* Hide text and dropdown arrows when collapsed */
+.lumina-teacher-portal .sidebar.collapsed .nav-text,
+.lumina-teacher-portal .sidebar.collapsed .dropdown-toggle::after { 
+  display: none !important; 
+}
+
+/* Hide submenus when collapsed */
+.lumina-teacher-portal .sidebar.collapsed .collapse {
+  display: none !important;
+}
+
+/* Center icons when collapsed */
+.lumina-teacher-portal .sidebar.collapsed .nav-link { 
+  justify-content: center; 
+  padding: 12px 8px; 
+}
+
+/* Center icon wrappers when collapsed */
+.lumina-teacher-portal .sidebar.collapsed .nav-icon-wrapper {
+  margin-right: 0;
+  width: 32px;
+  height: 32px;
+}
+
+/* Hide toggle button text */
+.lumina-teacher-portal .sidebar.collapsed .sidebar-toggle-box {
+  justify-content: center;
+  padding-right: 0;
+}
+
+/* Adjust divider when collapsed */
+.lumina-teacher-portal .sidebar.collapsed .sidebar-divider { 
+  margin: 0.5rem 1rem; 
+}
+
+/* Sidebar Divider */
+.lumina-teacher-portal .sidebar-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+  margin: 1rem 2rem;
+  transition: var(--transition-base);
+}
+
+/* Navigation Icons */
+.lumina-teacher-portal .nav-icon-wrapper {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  transition: var(--transition-base);
+  flex-shrink: 0;
+}
+
+.lumina-teacher-portal .nav-icon-wrapper i {
+  font-size: 1rem;
+  transition: var(--transition-base);
+}
+
+/* Enhanced Nav Links */
+.lumina-teacher-portal .sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--text-light);
+  border-radius: 12px;
+  margin: 4px 12px;
+  transition: var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Text wrapper for smooth hiding */
+.lumina-teacher-portal .nav-text {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+
+.lumina-teacher-portal .sidebar.collapsed .nav-text {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.lumina-teacher-portal .sidebar .nav-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--maroon-primary);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.lumina-teacher-portal .sidebar .nav-link:hover {
+  background: var(--sidebar-hover);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateX(4px);
+}
+
+.lumina-teacher-portal .sidebar.collapsed .nav-link:hover {
+  transform: translateX(0);
+}
+
+.lumina-teacher-portal .sidebar .nav-link:hover::before {
+  transform: scaleY(1);
+}
+
+.lumina-teacher-portal .sidebar .nav-link:hover .nav-icon-wrapper {
+  background: rgba(165,0,0,0.2);
+  transform: rotate(5deg) scale(1.1);
+}
+
+/* Active Link State */
+.lumina-teacher-portal .sidebar .nav-link.active {
+  background: var(--maroon-primary);
   color: #fff;
+}
+
+.lumina-teacher-portal .sidebar .nav-link.active .nav-icon-wrapper {
+  background: rgba(255,255,255,0.2);
+}
+
+.lumina-teacher-portal .sidebar .nav-link.active::before {
+  transform: scaleY(1);
+}
+
+/* Logout Link Special Styling */
+.lumina-teacher-portal .logout-link {
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.lumina-teacher-portal .logout-link:hover {
+  background: rgba(220,38,38,0.15);
+}
+
+.lumina-teacher-portal .logout-link:hover .nav-icon-wrapper {
+  background: rgba(220,38,38,0.2);
+}
+
+/* Toggle Button Enhancement */
+.lumina-teacher-portal .sidebar-toggle-box {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 20px;
+  transition: var(--transition-base);
+}
+
+.lumina-teacher-portal .btn-toggle-inside {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--sidebar-hover);
+  color: var(--text-light);
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  transition: var(--transition-base);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+.lumina-teacher-portal .btn-toggle-inside:hover {
+  background: var(--sidebar-active);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.lumina-teacher-portal .btn-toggle-inside i {
+  transition: transform 0.3s ease;
+}
+
+.lumina-teacher-portal .sidebar.collapsed .btn-toggle-inside i {
+  transform: rotate(180deg);
+}
+
+/* Overlay Enhancement */
+.lumina-teacher-portal .sidebar-overlay {
+  position: fixed;
+  top: 60px; 
+  left: 0; 
+  right: 0; 
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0; 
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1030;
+}
+
+.lumina-teacher-portal .sidebar-overlay.show { 
+  opacity: 1; 
+  visibility: visible; 
+}
+
+/* ===== MAIN CONTENT ===== */
+.lumina-teacher-portal .main-content {
+  margin-top: 60px;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+  min-height: calc(100vh - 60px);
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+}
+
+/* Adjust main content when sidebar is collapsed */
+.lumina-teacher-portal .main-content.sidebar-collapsed {
+  margin-left: 70px;
+}
+
+/* Enhanced Scrollbar - Match Sidebar Background */
+.lumina-teacher-portal .sidebar::-webkit-scrollbar { 
+  width: 6px; 
+}
+
+.lumina-teacher-portal .sidebar::-webkit-scrollbar-track {
+  background: rgba(21, 25, 36, 0.5);
+  border-radius: 3px;
+}
+
+.lumina-teacher-portal .sidebar::-webkit-scrollbar-thumb {
+  background: rgba(42, 50, 68, 0.8);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+
+.lumina-teacher-portal .sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 69, 91, 0.9);
+}
+
+/* Firefox scrollbar */
+.lumina-teacher-portal .sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(42, 50, 68, 0.8) rgba(21, 25, 36, 0.5);
+}
+
+/* Mobile Header Toggle */
+.lumina-teacher-portal #headerSidebarToggle {
+  background: rgba(255,255,255,0.1) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-base);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.lumina-teacher-portal #headerSidebarToggle:hover,
+.lumina-teacher-portal #headerSidebarToggle:active,
+.lumina-teacher-portal #headerSidebarToggle.active {
+  background: rgba(255,255,255,0.2) !important;
+  transform: scale(1.05);
+}
+
+.lumina-teacher-portal #headerSidebarToggle .bi-list {
+  font-size: 1.4rem;
+}
+
+/* Tooltip styles for collapsed sidebar */
+.lumina-teacher-portal .sidebar.collapsed .nav-link {
+  position: relative;
+}
+
+.lumina-teacher-portal .tooltip {
+  font-size: 0.875rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.lumina-teacher-portal .tooltip-inner {
+  background: var(--sidebar-bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* TABLET AND MOBILE */
+@media (max-width: 991px) {
+  /* Main content takes full width on mobile */
+  .lumina-teacher-portal .main-content { 
+    margin-left: 0 !important; 
+  }
+  
+  .lumina-teacher-portal .main-content.sidebar-collapsed {
+    margin-left: 0 !important;
+  }
+  
+  /* Sidebar is hidden by default on mobile (off-canvas) */
+  .lumina-teacher-portal .sidebar { 
+    transform: translateX(-100%);
+  }
+  
+  /* Sidebar shows when NOT .hide class */
+  .lumina-teacher-portal .sidebar:not(.hide) {
+    transform: translateX(0);
+  }
+  
+  /* Force full width sidebar on mobile */
+  .lumina-teacher-portal .sidebar,
+  .lumina-teacher-portal .sidebar.collapsed { 
+    width: 250px !important;
+  }
+  
+  /* Hide desktop toggle button on mobile */
+  .lumina-teacher-portal .sidebar-toggle-box {
+    display: none !important;
+  }
+  
+  /* Always show text on mobile even if "collapsed" class exists */
+  .lumina-teacher-portal .sidebar .nav-text,
+  .lumina-teacher-portal .sidebar.collapsed .nav-text {
+    display: inline !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+  
+  .lumina-teacher-portal .sidebar .dropdown-toggle::after,
+  .lumina-teacher-portal .sidebar.collapsed .dropdown-toggle::after {
+    display: inline-block !important;
+  }
+  
+  .lumina-teacher-portal .sidebar .nav-link,
+  .lumina-teacher-portal .sidebar.collapsed .nav-link {
+    justify-content: flex-start !important;
+    padding: 12px 20px !important;
+  }
+  
+  .lumina-teacher-portal .sidebar .nav-icon-wrapper,
+  .lumina-teacher-portal .sidebar.collapsed .nav-icon-wrapper {
+    margin-right: 10px !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+  
+  /* Show submenus on mobile */
+  .lumina-teacher-portal .sidebar.collapsed .collapse {
+    display: block !important;
+  }
+}
+
+/* MOBILE PHONES */
+@media (max-width: 575px) {
+  .lumina-teacher-portal .navbar-logo {
+    height: 30px;
+  }
+  
+  .lumina-teacher-portal .brand-text {
+    font-size: 0.95rem;
+  }
+  
+  .lumina-teacher-portal .brand-tagline {
+    display: none !important;
+  }
+  
+  .lumina-teacher-portal .clock-display {
+    display: none;
+  }
+}
+
+/* DESKTOP ONLY */
+@media (min-width: 992px) {
+  .lumina-teacher-portal .navbar {
+    min-height: 60px;
+    height: 60px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  
+  .lumina-teacher-portal .navbar .container-fluid {
+    align-items: center !important;
+    height: 60px;
+  }
+  
+  /* Sidebar starts visible on desktop */
+  .lumina-teacher-portal .sidebar {
+    transform: translateX(0);
+  }
+  
+  /* Keep sidebar collapsed state on desktop */
+  .lumina-teacher-portal .sidebar.collapsed {
+    width: 70px;
+  }
+  
+  /* Main content adjustment for collapsed sidebar on desktop */
+  .lumina-teacher-portal .sidebar.collapsed ~ .main-content,
+  .lumina-teacher-portal .main-content.sidebar-collapsed {
+    margin-left: 70px;
+  }
+}
+
+/* Ensure padding at bottom for scrolling */
+.lumina-teacher-portal .sidebar #accordionSidebar {
+  padding-bottom: 100px;
+}
+
+/* Spinner Enhancement */
+.lumina-teacher-portal .spinner-border.text-maroon {
+  color: var(--maroon-primary) !important;
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3em;
 }
