@@ -1,27 +1,73 @@
-2025-10-11 09:59:02 SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo failed: No such host is known. 
-2025-10-11 09:59:10 SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo failed: No such host is known. 
-2025-10-13 06:16:34 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-2025-10-13 13:12:12 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-2025-10-13 13:12:16 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-2025-10-13 13:12:20 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-2025-10-15 15:12:51 SQLSTATE[HY000] [2006] MySQL server has gone away
-2025-10-15 15:13:00 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-2025-10-15 15:13:07 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-2025-10-15 17:04:22 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-2025-10-16 09:49:50 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-2025-10-16 09:49:51 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.Teacher CRUD Error: No file uploaded.2025-10-24 03:53:53 SQLSTATE[HY000] [2006] MySQL server has gone away
-2025-10-24 03:54:00 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
-Teacher CRUD Error: Current password incorrect.Teacher CRUD Error: No file uploaded.2025-10-31 06:31:53 SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
-2025-10-31 06:31:55 SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
-2025-10-31 06:31:57 SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
-2025-10-31 06:31:57 SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
-2025-10-31 06:31:58 SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
-2025-10-31 09:53:57 could not find driver
-2025-10-31 09:54:08 could not find driver
-2025-10-31 09:54:33 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
-2025-10-31 09:54:35 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
-2025-10-31 09:54:35 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
-2025-10-31 09:54:35 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
-2025-10-31 09:54:36 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
-2025-10-31 10:00:46 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[2025-10-31 15:58:53] === TEMPLATE UPLOAD DEBUG ===
+[2025-10-31 15:58:53] Campus ID: 20
+[2025-10-31 15:58:53] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-10-31 15:58:53] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\php3C.tmp
+[2025-10-31 15:58:53] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-10-31 15:58:53] Final BLOB sizes:
+[2025-10-31 15:58:53] - Background: 471812 bytes
+[2025-10-31 15:58:53] - PSU Logo: 361441 bytes
+[2025-10-31 15:58:53] - Campus Logo: 390373 bytes
+[2025-10-31 15:58:53] UPDATING existing template ID: 1
+[2025-10-31 15:58:53] === TEMPLATE CRUD ERROR ===
+[2025-10-31 15:58:53] Error Message: SQLSTATE[08S01]: Communication link failure: 1153 Got a packet bigger than 'max_allowed_packet' bytes
+[2025-10-31 15:58:53] Error Code: 08S01
+[2025-10-31 15:58:53] SQL State: 08S01
+[2025-10-31 15:58:53] Driver Error Code: 1153
+[2025-10-31 15:58:53] Driver Error Message: Got a packet bigger than 'max_allowed_packet' bytes
+[2025-10-31 15:58:53] Campus Logo File Info: Array
+(
+    [name] => stotomas_logo.png
+    [type] => image/png
+    [tmp_name] => C:\xampp\tmp\php3C.tmp
+    [error] => 0
+    [size] => 390373
+)
+
+[2025-10-31 16:01:47] === TEMPLATE UPLOAD DEBUG ===
+[2025-10-31 16:01:47] Campus ID: 20
+[2025-10-31 16:01:47] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-10-31 16:01:47] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpA6DE.tmp
+[2025-10-31 16:01:47] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-10-31 16:01:47] Final BLOB sizes:
+[2025-10-31 16:01:47] - Background: 471812 bytes
+[2025-10-31 16:01:47] - PSU Logo: 361441 bytes
+[2025-10-31 16:01:47] - Campus Logo: 390373 bytes
+[2025-10-31 16:01:47] UPDATING existing template ID: 1
+[2025-10-31 16:01:47] UPDATE result: SUCCESS
+[2025-10-31 16:01:47] Rows affected: 1
+[2025-10-31 16:01:47] === TEMPLATE UPLOAD SUCCESS ===
+[2025-10-31 16:02:10] === TEMPLATE UPLOAD DEBUG ===
+[2025-10-31 16:02:10] Campus ID: 20
+[2025-10-31 16:02:10] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-10-31 16:02:10] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-10-31 16:02:10] Background image loaded successfully
+[2025-10-31 16:02:10] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-10-31 16:02:10] PSU logo loaded successfully
+[2025-10-31 16:02:10] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\php1B3.tmp
+[2025-10-31 16:02:10] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-10-31 16:02:10] Final BLOB sizes:
+[2025-10-31 16:02:10] - Background: 471812 bytes
+[2025-10-31 16:02:10] - PSU Logo: 361441 bytes
+[2025-10-31 16:02:10] - Campus Logo: 390373 bytes
+[2025-10-31 16:02:10] UPDATING existing template ID: 1
+[2025-10-31 16:02:10] UPDATE result: SUCCESS
+[2025-10-31 16:02:10] Rows affected: 1
+[2025-10-31 16:02:10] === TEMPLATE UPLOAD SUCCESS ===

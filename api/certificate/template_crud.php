@@ -4,6 +4,13 @@ session_start();
 
 header('Content-Type: application/json');
 
+// Custom error logging function
+function logError($message) {
+    $logFile = __DIR__ . '/../../config/pdo_error.log';
+    $timestamp = date('Y-m-d H:i:s');
+    file_put_contents($logFile, "[$timestamp] $message\n", FILE_APPEND);
+}
+
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     http_response_code(401);
     echo json_encode(['success' => false, 'message' => 'Unauthorized']);
@@ -25,13 +32,18 @@ try {
         }
 
         // Get text fields
-        $universityName = trim($_POST['university_name'] ?? 'Pampanga State University');
+        $universityName = trim($_POST['university_name'] ?? 'Pampanga State Agricultural University');
         $campusDisplayName = trim($_POST['campus_display_name'] ?? '');
         $certificateTitle = trim($_POST['certificate_title'] ?? 'CERTIFICATE OF RECOGNITION');
         $recognitionIntro = trim($_POST['recognition_intro'] ?? 'This certificate is presented to');
         $campusHeadName = trim($_POST['campus_head_name'] ?? '');
         $campusHeadTitle = trim($_POST['campus_head_title'] ?? '');
         $issuanceLocation = trim($_POST['issuance_location'] ?? '');
+
+        // DEBUG: Log all uploaded files
+        logError("=== TEMPLATE UPLOAD DEBUG ===");
+        logError("Campus ID: " . $campusId);
+        logError("Files received: " . print_r(array_keys($_FILES), true));
 
         // Check if template exists and get current BLOBs
         $checkStmt = $conn->prepare("
@@ -60,32 +72,68 @@ try {
         // Process Background Image
         if (isset($_FILES['background_image']) && $_FILES['background_image']['error'] === UPLOAD_ERR_OK) {
             $allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
-            if (in_array($_FILES['background_image']['type'], $allowedTypes)) {
+            $fileType = $_FILES['background_image']['type'];
+            $fileSize = $_FILES['background_image']['size'];
+            
+            logError("Background - Type: $fileType, Size: $fileSize bytes");
+            
+            if (in_array($fileType, $allowedTypes)) {
                 $bgBlob = file_get_contents($_FILES['background_image']['tmp_name']);
-                $bgMime = $_FILES['background_image']['type'];
+                $bgMime = $fileType;
+                logError("Background image loaded successfully");
+            } else {
+                logError("Background image type not allowed: $fileType");
             }
         }
 
         // Process PSU Logo
         if (isset($_FILES['psu_main_logo']) && $_FILES['psu_main_logo']['error'] === UPLOAD_ERR_OK) {
             $allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
-            if (in_array($_FILES['psu_main_logo']['type'], $allowedTypes)) {
+            $fileType = $_FILES['psu_main_logo']['type'];
+            $fileSize = $_FILES['psu_main_logo']['size'];
+            
+            logError("PSU Logo - Type: $fileType, Size: $fileSize bytes");
+            
+            if (in_array($fileType, $allowedTypes)) {
                 $psuBlob = file_get_contents($_FILES['psu_main_logo']['tmp_name']);
-                $psuMime = $_FILES['psu_main_logo']['type'];
+                $psuMime = $fileType;
+                logError("PSU logo loaded successfully");
+            } else {
+                logError("PSU logo type not allowed: $fileType");
             }
         }
 
         // Process Campus Logo
         if (isset($_FILES['campus_logo']) && $_FILES['campus_logo']['error'] === UPLOAD_ERR_OK) {
             $allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
-            if (in_array($_FILES['campus_logo']['type'], $allowedTypes)) {
-                $campusBlob = file_get_contents($_FILES['campus_logo']['tmp_name']);
-                $campusMime = $_FILES['campus_logo']['type'];
+            $fileType = $_FILES['campus_logo']['type'];
+            $fileSize = $_FILES['campus_logo']['size'];
+            $fileName = $_FILES['campus_logo']['name'];
+            $tmpName = $_FILES['campus_logo']['tmp_name'];
+            
+            logError("Campus Logo - Name: $fileName, Type: $fileType, Size: $fileSize bytes, TmpName: $tmpName");
+            
+            if (in_array($fileType, $allowedTypes)) {
+                $campusBlob = file_get_contents($tmpName);
+                $campusMime = $fileType;
+                logError("Campus logo loaded successfully - Blob size: " . strlen($campusBlob) . " bytes");
+            } else {
+                logError("Campus logo type not allowed: $fileType");
             }
+        } elseif (isset($_FILES['campus_logo'])) {
+            logError("Campus logo upload error code: " . $_FILES['campus_logo']['error']);
         }
+
+        // DEBUG: Log final BLOB sizes before DB operation
+        logError("Final BLOB sizes:");
+        logError("- Background: " . (is_null($bgBlob) ? 'NULL' : strlen($bgBlob) . ' bytes'));
+        logError("- PSU Logo: " . (is_null($psuBlob) ? 'NULL' : strlen($psuBlob) . ' bytes'));
+        logError("- Campus Logo: " . (is_null($campusBlob) ? 'NULL' : strlen($campusBlob) . ' bytes'));
 
         if ($existing) {
             // UPDATE
+            logError("UPDATING existing template ID: " . $existing['template_id']);
+            
             $sql = "UPDATE certificate_templates SET
                     background_image_blob = ?,
                     background_image_mime = ?,
@@ -104,7 +152,7 @@ try {
                     WHERE campus_id = ?";
             
             $stmt = $conn->prepare($sql);
-            $stmt->execute([
+            $result = $stmt->execute([
                 $bgBlob, $bgMime,
                 $psuBlob, $psuMime,
                 $campusBlob, $campusMime,
@@ -118,8 +166,13 @@ try {
                 $campusId
             ]);
             
+            logError("UPDATE result: " . ($result ? 'SUCCESS' : 'FAILED'));
+            logError("Rows affected: " . $stmt->rowCount());
+            
         } else {
             // INSERT
+            logError("INSERTING new template for campus ID: $campusId");
+            
             $sql = "INSERT INTO certificate_templates (
                     campus_id,
                     template_name,
@@ -140,7 +193,7 @@ try {
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)";
             
             $stmt = $conn->prepare($sql);
-            $stmt->execute([
+            $result = $stmt->execute([
                 $campusId,
                 $campusDisplayName . ' Template',
                 $bgBlob, $bgMime,
@@ -154,6 +207,9 @@ try {
                 $campusHeadTitle,
                 $issuanceLocation
             ]);
+            
+            logError("INSERT result: " . ($result ? 'SUCCESS' : 'FAILED'));
+            logError("Last insert ID: " . $conn->lastInsertId());
         }
 
         // Log activity
@@ -163,13 +219,20 @@ try {
             ($existing ? 'Updated' : 'Created') . ' certificate template for campus ID ' . $campusId
         ]);
 
+        logError("=== TEMPLATE UPLOAD SUCCESS ===");
+
         echo json_encode([
             'success' => true,
             'message' => 'Template saved successfully',
             'debug' => [
+                'campus_id' => $campusId,
                 'background_saved' => !is_null($bgBlob),
+                'background_size' => is_null($bgBlob) ? 0 : strlen($bgBlob),
                 'psu_logo_saved' => !is_null($psuBlob),
-                'campus_logo_saved' => !is_null($campusBlob)
+                'psu_logo_size' => is_null($psuBlob) ? 0 : strlen($psuBlob),
+                'campus_logo_saved' => !is_null($campusBlob),
+                'campus_logo_size' => is_null($campusBlob) ? 0 : strlen($campusBlob),
+                'operation' => $existing ? 'UPDATE' : 'INSERT'
             ]
         ]);
         
@@ -195,11 +258,32 @@ try {
     }
 
 } catch (PDOException $e) {
-    error_log("Template CRUD Error: " . $e->getMessage());
+    logError("=== TEMPLATE CRUD ERROR ===");
+    logError("Error Message: " . $e->getMessage());
+    logError("Error Code: " . $e->getCode());
+    logError("SQL State: " . ($e->errorInfo[0] ?? 'N/A'));
+    logError("Driver Error Code: " . ($e->errorInfo[1] ?? 'N/A'));
+    logError("Driver Error Message: " . ($e->errorInfo[2] ?? 'N/A'));
+    
+    // Check file upload info
+    if (isset($_FILES['campus_logo'])) {
+        logError("Campus Logo File Info: " . print_r($_FILES['campus_logo'], true));
+    }
+    
     echo json_encode([
         'success' => false,
         'message' => 'Database error occurred',
-        'error' => $e->getMessage()
+        'error' => $e->getMessage(),
+        'error_code' => $e->getCode(),
+        'sql_state' => $e->errorInfo[0] ?? null,
+        'driver_code' => $e->errorInfo[1] ?? null,
+        'driver_message' => $e->errorInfo[2] ?? null,
+        'file_info' => isset($_FILES['campus_logo']) ? [
+            'name' => $_FILES['campus_logo']['name'] ?? null,
+            'size' => $_FILES['campus_logo']['size'] ?? null,
+            'type' => $_FILES['campus_logo']['type'] ?? null,
+            'error' => $_FILES['campus_logo']['error'] ?? null
+        ] : null
     ]);
 }
 ?>
