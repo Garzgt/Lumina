@@ -17,3 +17,11 @@ Teacher CRUD Error: Current password incorrect.Teacher CRUD Error: No fi
 2025-10-31 06:31:57 SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
 2025-10-31 06:31:57 SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
 2025-10-31 06:31:58 SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
+2025-10-31 09:53:57 could not find driver
+2025-10-31 09:54:08 could not find driver
+2025-10-31 09:54:33 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
+2025-10-31 09:54:35 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
+2025-10-31 09:54:35 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
+2025-10-31 09:54:35 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
+2025-10-31 09:54:36 SQLSTATE[08006] [7] could not translate host name "db.npybpgbgtuugzjsjruiw.supabase.co" to address: Unknown host
+2025-10-31 10:00:46 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
