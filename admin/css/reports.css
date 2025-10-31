@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    REPORTS PAGE
    Prefix: .rep-
+   Mobile-Optimized with Persistent Styles
    ═══════════════════════════════════════════════════════════ */
 
 /* Container */
@@ -156,13 +157,18 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
+  width: 100%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .rep-filter-select:hover {
   border-color: #cbd5e1;
 }
 
-.rep-filter-select:focus {
+.rep-filter-select:focus,
+.rep-filter-select:active {
   outline: none;
   border-color: #6366f1;
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
@@ -434,7 +440,10 @@
   font-weight: 600;
 }
 
-/* Responsive */
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN - MOBILE OPTIMIZED WITH PERSISTENT STYLES
+   ═══════════════════════════════════════════════════════════ */
+
 @media (max-width: 1024px) {
   .rep-container {
     padding: 1rem;
@@ -453,64 +462,433 @@
   }
 }
 
+/* Tablet Optimization */
 @media (max-width: 768px) {
+  .rep-container {
+    padding: 0.75rem !important;
+  }
+  
   .rep-header {
     flex-direction: column;
     align-items: stretch;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 1rem !important;
   }
   
   .rep-title-section {
-    justify-content: center;
+    justify-content: flex-start;
+  }
+  
+  .rep-icon {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.5rem !important;
   }
   
   .rep-main-title {
-    font-size: 1.5rem;
+    font-size: 1.4rem !important;
+  }
+  
+  .rep-subtitle {
+    font-size: 0.875rem !important;
+  }
+  
+  .rep-header-actions {
+    gap: 0.5rem !important;
+  }
+  
+  .rep-quick-btn {
+    padding: 0.65rem 1rem !important;
+    font-size: 0.875rem !important;
+  }
+  
+  /* Compact Filters */
+  .rep-filters-card {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 12px !important;
+  }
+  
+  .rep-filters-header {
+    font-size: 1rem !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.75rem !important;
   }
   
   .rep-filters-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 0.875rem !important;
+    margin-bottom: 1rem !important;
   }
   
-  .rep-actions-section {
-    flex-direction: column;
+  .rep-filter-item {
+    gap: 0.375rem !important;
   }
-
-  .rep-export-group {
-    width: 100%;
-    justify-content: stretch;
+  
+  .rep-type-item {
+    grid-column: span 1 !important;
+  }
+  
+  .rep-filter-label {
+    font-size: 0.8rem !important;
+  }
+  
+  .rep-filter-select,
+  select.rep-filter-select,
+  .rep-filter-select:hover,
+  .rep-filter-select:focus,
+  .rep-filter-select:active {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  
+  /* Stacked Actions */
+  .rep-actions-section {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+    padding-top: 0.875rem !important;
   }
 
   .rep-btn-generate,
-  .rep-btn-export {
-    width: 100%;
-    justify-content: center;
+  button.rep-btn-generate,
+  .rep-btn-generate:hover,
+  .rep-btn-generate:active {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.75rem 1.25rem !important;
+    font-size: 0.9rem !important;
   }
 
+  .rep-export-group {
+    width: 100% !important;
+    flex-direction: row !important;
+    gap: 0.5rem !important;
+  }
+
+  .rep-btn-export,
+  button.rep-btn-export,
+  .rep-btn-export:hover,
+  .rep-btn-export:active {
+    flex: 1 !important;
+    justify-content: center !important;
+    padding: 0.65rem 1rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Table Header */
   .rep-table-header {
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: stretch;
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+    align-items: stretch !important;
+    padding: 1rem !important;
+  }
+  
+  .rep-table-title {
+    font-size: 1rem !important;
+  }
+  
+  .rep-info-badge {
+    padding: 0.45rem 0.875rem !important;
+    font-size: 0.8rem !important;
+    justify-content: center !important;
+  }
+  
+  .rep-table-card {
+    border-radius: 12px !important;
   }
   
   .rep-data-table thead th,
   .rep-data-table tbody td {
-    padding: 0.75rem;
-    font-size: 0.85rem;
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.8rem !important;
   }
 }
 
+/* Mobile Phone Optimization (480px and below) - ULTRA PERSISTENT */
 @media (max-width: 480px) {
+  .rep-container {
+    padding: 0.5rem !important;
+  }
+  
+  /* Ultra-Compact Header */
+  .rep-header {
+    gap: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  
+  .rep-title-section {
+    gap: 0.75rem !important;
+  }
+  
   .rep-icon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.25rem !important;
+    border-radius: 10px !important;
   }
   
   .rep-main-title {
-    font-size: 1.25rem;
+    font-size: 1.2rem !important;
+  }
+  
+  .rep-subtitle {
+    font-size: 0.8rem !important;
+  }
+  
+  .rep-header-actions {
+    width: 100% !important;
+  }
+  
+  .rep-quick-btn,
+  button.rep-quick-btn,
+  .rep-quick-btn:hover,
+  .rep-quick-btn:active {
+    width: 100% !important;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.85rem !important;
+    justify-content: center !important;
+  }
+  
+  /* Ultra-Compact Filters */
+  .rep-filters-card {
+    padding: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .rep-filters-header {
+    font-size: 0.95rem !important;
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.625rem !important;
+  }
+  
+  .rep-filters-header i {
+    font-size: 1.1rem !important;
+  }
+  
+  .rep-filters-grid {
+    gap: 0.625rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .rep-filter-item {
+    gap: 0.25rem !important;
+  }
+  
+  .rep-filter-label {
+    font-size: 0.75rem !important;
+    gap: 0.375rem !important;
+  }
+  
+  .rep-filter-label i {
+    font-size: 0.875rem !important;
+  }
+  
+  /* FORCE COMPACT STYLES ON ALL STATES */
+  .rep-filter-select,
+  select.rep-filter-select,
+  .rep-filter-select:hover,
+  .rep-filter-select:focus,
+  .rep-filter-select:active,
+  .rep-filter-select:focus-visible,
+  .rep-filter-select[aria-expanded="true"] {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 38px !important;
+  }
+  
+  .rep-type-select,
+  select.rep-type-select {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+  
+  /* Stacked Actions Section */
+  .rep-actions-section {
+    gap: 0.625rem !important;
+    padding-top: 0.75rem !important;
+  }
+  
+  .rep-btn-generate,
+  button.rep-btn-generate,
+  .rep-btn-generate:hover,
+  .rep-btn-generate:focus,
+  .rep-btn-generate:active {
+    width: 100% !important;
+    padding: 0.625rem 1.25rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 8px !important;
+  }
+  
+  .rep-btn-generate i {
+    font-size: 1rem !important;
+  }
+  
+  /* Export Buttons - Stack Vertically on Very Small Screens */
+  .rep-export-group {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+  }
+  
+  .rep-btn-export,
+  button.rep-btn-export,
+  .rep-btn-export:hover,
+  .rep-btn-export:focus,
+  .rep-btn-export:active {
+    width: 100% !important;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+  }
+  
+  .rep-btn-export i {
+    font-size: 0.9rem !important;
+  }
+  
+  /* Table Compact */
+  .rep-table-card {
+    border-radius: 10px !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .rep-table-header {
+    padding: 0.875rem !important;
+    gap: 0.625rem !important;
+  }
+  
+  .rep-table-title {
+    font-size: 0.95rem !important;
+  }
+  
+  .rep-info-badge {
+    padding: 0.4rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    gap: 0.375rem !important;
   }
   
   .rep-data-table {
-    min-width: 700px;
+    min-width: 700px !important;
+  }
+  
+  .rep-data-table thead th {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .rep-data-table tbody td {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  /* Data Badges */
+  .rep-gwa-badge {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+  }
+  
+  .rep-rank-badge {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.75rem !important;
+    gap: 0.25rem !important;
+    border-radius: 12px !important;
+  }
+  
+  /* Empty State */
+  .rep-empty-content {
+    padding: 2.5rem 1rem !important;
+  }
+  
+  .rep-empty-icon {
+    width: 60px !important;
+    height: 60px !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .rep-empty-icon i {
+    font-size: 2rem !important;
+  }
+  
+  .rep-empty-content h4 {
+    font-size: 1.1rem !important;
+  }
+  
+  .rep-empty-content p {
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Extra Small Devices (360px and below) */
+@media (max-width: 360px) {
+  .rep-container {
+    padding: 0.375rem !important;
+  }
+  
+  .rep-icon {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.1rem !important;
+  }
+  
+  .rep-main-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .rep-filters-card {
+    padding: 0.625rem !important;
+  }
+  
+  .rep-filter-select,
+  select.rep-filter-select,
+  .rep-filter-select:hover,
+  .rep-filter-select:focus,
+  .rep-filter-select:active {
+    padding: 0.45rem 0.625rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .rep-btn-generate,
+  button.rep-btn-generate {
+    padding: 0.55rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
+  
+  .rep-btn-export,
+  button.rep-btn-export {
+    padding: 0.5rem 0.875rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .rep-data-table thead th,
+  .rep-data-table tbody td {
+    padding: 0.5rem 0.25rem !important;
+    font-size: 0.7rem !important;
+  }
+}
+
+/* Override any Bootstrap or other framework defaults */
+@media (max-width: 480px) {
+  .rep-container *,
+  .rep-container *:hover,
+  .rep-container *:focus,
+  .rep-container *:active {
+    box-sizing: border-box !important;
+  }
+  
+  /* Prevent any dynamic size changes */
+  .rep-filter-select option {
+    padding: 0.5rem !important;
+    font-size: 0.8rem !important;
   }
 }

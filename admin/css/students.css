@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    STUDENTS MANAGEMENT PAGE
    Prefix: .stu-
+   Mobile-Optimized with Persistent Styles
    ═══════════════════════════════════════════════════════════ */
 
 /* Container */
@@ -134,13 +135,18 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
+  width: 100%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .stu-filter-select:hover {
   border-color: #cbd5e1;
 }
 
-.stu-filter-select:focus {
+.stu-filter-select:focus,
+.stu-filter-select:active {
   outline: none;
   border-color: #A50000;
   box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
@@ -162,13 +168,15 @@
   font-size: 0.95rem;
   font-weight: 500;
   transition: all 0.3s ease;
+  width: 100%;
 }
 
 .stu-search-input:hover {
   border-color: #cbd5e1;
 }
 
-.stu-search-input:focus {
+.stu-search-input:focus,
+.stu-search-input:active {
   outline: none;
   border-color: #A50000;
   box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
@@ -186,11 +194,18 @@
   align-items: center;
   justify-content: center;
   min-width: 48px;
+  flex-shrink: 0;
 }
 
 .stu-refresh-btn:hover {
   transform: rotate(180deg);
   box-shadow: 0 4px 12px rgba(165, 0, 0, 0.25);
+}
+
+.stu-refresh-btn:focus,
+.stu-refresh-btn:active {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.2);
 }
 
 .stu-refresh-btn i {
@@ -499,7 +514,10 @@
   font-size: 1.1rem;
 }
 
-/* Responsive */
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN - MOBILE OPTIMIZED WITH PERSISTENT STYLES
+   ═══════════════════════════════════════════════════════════ */
+
 @media (max-width: 1400px) {
   .stu-data-table {
     table-layout: auto;
@@ -525,67 +543,444 @@
   }
 }
 
+/* Tablet Optimization */
 @media (max-width: 768px) {
+  .stu-container {
+    padding: 0.75rem !important;
+  }
+  
   .stu-header {
     flex-direction: column;
     align-items: stretch;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 1rem !important;
   }
   
   .stu-title-section {
-    justify-content: center;
+    justify-content: flex-start;
+  }
+  
+  .stu-icon {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.5rem !important;
+  }
+  
+  .stu-main-title {
+    font-size: 1.4rem !important;
+  }
+  
+  .stu-subtitle {
+    font-size: 0.875rem !important;
   }
   
   .stu-count-badge {
     justify-content: center;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.9rem !important;
   }
   
-  .stu-main-title {
-    font-size: 1.5rem;
+  .stu-count-badge span {
+    font-size: 1.25rem !important;
+  }
+  
+  /* Compact Filters - Persistent */
+  .stu-filters-card {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 12px !important;
   }
   
   .stu-filters-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 0.875rem !important;
   }
   
-  .stu-search-item {
-    grid-column: span 1;
+  .stu-filter-item {
+    gap: 0.375rem !important;
+  }
+  
+  .stu-filter-label {
+    font-size: 0.8rem !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .stu-filter-select,
+  .stu-filter-select:hover,
+  .stu-filter-select:focus,
+  .stu-filter-select:active {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  
+  .stu-search-input,
+  .stu-search-input:hover,
+  .stu-search-input:focus,
+  .stu-search-input:active {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  
+  .stu-search-wrapper {
+    gap: 0.5rem !important;
+  }
+  
+  .stu-refresh-btn,
+  .stu-refresh-btn:hover,
+  .stu-refresh-btn:focus,
+  .stu-refresh-btn:active {
+    padding: 0.625rem 0.875rem !important;
+    min-width: 44px !important;
+    border-radius: 8px !important;
+  }
+  
+  .stu-refresh-btn i {
+    font-size: 1rem !important;
+  }
+  
+  /* Table Adjustments */
+  .stu-table-card {
+    border-radius: 12px !important;
   }
   
   .stu-data-table thead th,
   .stu-data-table tbody td {
-    padding: 0.75rem;
-    font-size: 0.85rem;
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.8rem !important;
   }
   
   .stu-action-group {
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 480px) {
-  .stu-icon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
-  }
-  
-  .stu-main-title {
-    font-size: 1.25rem;
-  }
-  
-  .stu-count-badge {
-    font-size: 0.9rem;
-  }
-  
-  .stu-data-table {
-    min-width: 900px;
+    gap: 0.375rem !important;
   }
   
   .stu-action-btn {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    min-height: 32px;
-    font-size: 0.9rem;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    font-size: 0.9rem !important;
+  }
+  
+  /* Footer */
+  .stu-footer {
+    margin-top: 1rem !important;
+  }
+  
+  .stu-ban-emails-btn {
+    width: 100% !important;
+    justify-content: center;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Mobile Phone Optimization (480px and below) - ULTRA PERSISTENT */
+@media (max-width: 480px) {
+  .stu-container {
+    padding: 0.5rem !important;
+  }
+  
+  /* Ultra-Compact Header */
+  .stu-header {
+    gap: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  
+  .stu-title-section {
+    gap: 0.75rem !important;
+  }
+  
+  .stu-icon {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.25rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .stu-main-title {
+    font-size: 1.2rem !important;
+  }
+  
+  .stu-subtitle {
+    font-size: 0.8rem !important;
+  }
+  
+  .stu-count-badge {
+    padding: 0.5rem 0.875rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .stu-count-badge i {
+    font-size: 1rem !important;
+  }
+  
+  .stu-count-badge span {
+    font-size: 1.1rem !important;
+  }
+  
+  /* Ultra-Compact Filters - MAXIMUM SPECIFICITY */
+  .stu-filters-card {
+    padding: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .stu-filters-grid {
+    gap: 0.625rem !important;
+  }
+  
+  .stu-filter-item {
+    gap: 0.25rem !important;
+  }
+  
+  .stu-filter-label {
+    font-size: 0.75rem !important;
+    gap: 0.375rem !important;
+  }
+  
+  .stu-filter-label i {
+    font-size: 0.875rem !important;
+  }
+  
+  /* FORCE COMPACT STYLES ON ALL STATES */
+  .stu-filter-select,
+  select.stu-filter-select,
+  .stu-filter-select:hover,
+  .stu-filter-select:focus,
+  .stu-filter-select:active,
+  .stu-filter-select:focus-visible,
+  .stu-filter-select[aria-expanded="true"] {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 38px !important;
+  }
+  
+  .stu-search-input,
+  input.stu-search-input,
+  .stu-search-input:hover,
+  .stu-search-input:focus,
+  .stu-search-input:active,
+  .stu-search-input:focus-visible {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 38px !important;
+  }
+  
+  /* Stacked Search Bar & Button - FORCED LAYOUT */
+  .stu-search-wrapper {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+  }
+  
+  .stu-search-input {
+    width: 100% !important;
+    flex: none !important;
+  }
+  
+  .stu-refresh-btn,
+  button.stu-refresh-btn,
+  .stu-refresh-btn:hover,
+  .stu-refresh-btn:focus,
+  .stu-refresh-btn:active {
+    width: 100% !important;
+    padding: 0.5rem !important;
+    min-width: auto !important;
+    max-width: 100% !important;
+    border-radius: 6px !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .stu-refresh-btn i {
+    font-size: 0.95rem !important;
+  }
+  
+  /* Table Compact */
+  .stu-table-card {
+    border-radius: 10px !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .stu-data-table {
+    min-width: 900px !important;
+  }
+  
+  .stu-data-table thead th {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .stu-data-table tbody td {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .stu-row-number {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .stu-student-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.85rem !important;
+  }
+  
+  .stu-student-info {
+    gap: 0.5rem !important;
+  }
+  
+  .stu-student-name {
+    font-size: 0.8rem !important;
+    max-width: 100px !important;
+  }
+  
+  .stu-email-cell {
+    font-size: 0.75rem !important;
+  }
+  
+  .stu-course-badge {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+  }
+  
+  .stu-status-badge {
+    padding: 0.375rem 0.625rem !important;
+    font-size: 0.75rem !important;
+    gap: 0.25rem !important;
+    border-radius: 12px !important;
+  }
+  
+  .stu-status-badge i {
+    font-size: 0.8rem !important;
+  }
+  
+  /* Compact Action Buttons */
+  .stu-action-group {
+    gap: 0.25rem !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  
+  .stu-action-btn,
+  button.stu-action-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+    font-size: 0.85rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+  }
+  
+  /* Compact Footer */
+  .stu-footer {
+    margin-top: 0.75rem !important;
+  }
+  
+  .stu-ban-emails-btn,
+  button.stu-ban-emails-btn {
+    width: 100% !important;
+    padding: 0.625rem 1rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 8px !important;
+  }
+  
+  .stu-ban-emails-btn i {
+    font-size: 1rem !important;
+  }
+}
+
+/* Extra Small Devices (360px and below) */
+@media (max-width: 360px) {
+  .stu-container {
+    padding: 0.375rem !important;
+  }
+  
+  .stu-icon {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.1rem !important;
+  }
+  
+  .stu-main-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .stu-filters-card {
+    padding: 0.625rem !important;
+  }
+  
+  .stu-filter-select,
+  select.stu-filter-select,
+  .stu-filter-select:hover,
+  .stu-filter-select:focus,
+  .stu-filter-select:active {
+    padding: 0.45rem 0.625rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .stu-search-input,
+  input.stu-search-input,
+  .stu-search-input:hover,
+  .stu-search-input:focus,
+  .stu-search-input:active {
+    padding: 0.45rem 0.625rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .stu-data-table thead th,
+  .stu-data-table tbody td {
+    padding: 0.5rem 0.25rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .stu-action-btn,
+  button.stu-action-btn {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    max-width: 28px !important;
+    max-height: 28px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Override any Bootstrap or other framework defaults */
+@media (max-width: 480px) {
+  .stu-container *,
+  .stu-container *:hover,
+  .stu-container *:focus,
+  .stu-container *:active {
+    box-sizing: border-box !important;
+  }
+  
+  /* Prevent any dynamic size changes */
+  .stu-filter-select option {
+    padding: 0.5rem !important;
+    font-size: 0.8rem !important;
   }
 }

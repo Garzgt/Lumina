@@ -32,6 +32,70 @@ $hasRankings = $conn->query("SELECT COUNT(*) FROM achievers")->fetchColumn() > 0
     </div>
   </div>
 
+
+
+  <!-- Stats Cards -->
+  <div class="gen-stats-grid">
+    
+    <div class="gen-stat-card gen-card-verified">
+      <div class="gen-stat-icon">
+        <i class="bi bi-patch-check-fill"></i>
+      </div>
+      <div class="gen-stat-content">
+        <h3 class="gen-stat-value" id="verifiedCount"><?= number_format($totalVerified) ?></h3>
+        <p class="gen-stat-label">Verified Achievers</p>
+      </div>
+    </div>
+
+    <div class="gen-stat-card gen-card-departments">
+      <div class="gen-stat-icon">
+        <i class="bi bi-diagram-3-fill"></i>
+      </div>
+      <div class="gen-stat-content">
+        <h3 class="gen-stat-value" id="deptCount"><?= number_format($totalDepts) ?></h3>
+        <p class="gen-stat-label">Departments</p>
+      </div>
+    </div>
+
+    <div class="gen-stat-card gen-card-top25">
+      <div class="gen-stat-icon">
+        <i class="bi bi-award-fill"></i>
+      </div>
+      <div class="gen-stat-content">
+        <h3 class="gen-stat-value" id="top25Count"><?= number_format($totalTop25) ?></h3>
+        <p class="gen-stat-label">Top 25 Achievers</p>
+      </div>
+    </div>
+
+    <div class="gen-stat-card gen-card-status">
+      <div class="gen-stat-icon">
+        <i class="bi bi-clipboard-data-fill"></i>
+      </div>
+      <div class="gen-stat-content">
+        <h3 class="gen-stat-value">
+          <span class="gen-status-indicator <?= $hasRankings ? 'generated' : '' ?>" id="rankingStatus">
+            <?= $hasRankings ? 'Generated' : 'Not Generated' ?>
+          </span>
+        </h3>
+        <p class="gen-stat-label">Ranking Status</p>
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   <!-- Generate Form Card -->
   <div class="gen-form-card">
     <div class="gen-form-header">
@@ -92,54 +156,7 @@ $hasRankings = $conn->query("SELECT COUNT(*) FROM achievers")->fetchColumn() > 0
     </form>
   </div>
 
-  <!-- Stats Cards -->
-  <div class="gen-stats-grid">
-    
-    <div class="gen-stat-card gen-card-verified">
-      <div class="gen-stat-icon">
-        <i class="bi bi-patch-check-fill"></i>
-      </div>
-      <div class="gen-stat-content">
-        <h3 class="gen-stat-value" id="verifiedCount"><?= number_format($totalVerified) ?></h3>
-        <p class="gen-stat-label">Verified Achievers</p>
-      </div>
-    </div>
 
-    <div class="gen-stat-card gen-card-departments">
-      <div class="gen-stat-icon">
-        <i class="bi bi-diagram-3-fill"></i>
-      </div>
-      <div class="gen-stat-content">
-        <h3 class="gen-stat-value" id="deptCount"><?= number_format($totalDepts) ?></h3>
-        <p class="gen-stat-label">Departments</p>
-      </div>
-    </div>
-
-    <div class="gen-stat-card gen-card-top25">
-      <div class="gen-stat-icon">
-        <i class="bi bi-award-fill"></i>
-      </div>
-      <div class="gen-stat-content">
-        <h3 class="gen-stat-value" id="top25Count"><?= number_format($totalTop25) ?></h3>
-        <p class="gen-stat-label">Top 25 Achievers</p>
-      </div>
-    </div>
-
-    <div class="gen-stat-card gen-card-status">
-      <div class="gen-stat-icon">
-        <i class="bi bi-clipboard-data-fill"></i>
-      </div>
-      <div class="gen-stat-content">
-        <h3 class="gen-stat-value">
-          <span class="gen-status-indicator <?= $hasRankings ? 'generated' : '' ?>" id="rankingStatus">
-            <?= $hasRankings ? 'Generated' : 'Not Generated' ?>
-          </span>
-        </h3>
-        <p class="gen-stat-label">Ranking Status</p>
-      </div>
-    </div>
-
-  </div>
 
   <!-- Preview/Results Section -->
   <div class="gen-results-card" id="resultsSection" style="display: none;">

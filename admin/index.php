@@ -114,7 +114,7 @@ if ($_SESSION['role'] !== 'admin') {
       <script>
         setInterval(() => {
           const el = document.querySelector('#headerClock .clock-text');
-          if(el) el.textContent = new Date().toLocaleString('en-PH', {
+          if (el) el.textContent = new Date().toLocaleString('en-PH', {
             dateStyle: 'medium',
             timeStyle: 'short'
           });
@@ -223,22 +223,30 @@ if ($_SESSION['role'] !== 'admin') {
 
       <!-- Other Single Links -->
       <li><a href="semesters.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Semesters">
-        <span class="nav-icon-wrapper"><i class="bi bi-calendar3"></i></span>
-        <span class="nav-text">Semesters</span>
-      </a></li>
+          <span class="nav-icon-wrapper"><i class="bi bi-calendar3"></i></span>
+          <span class="nav-text">Semesters</span>
+        </a></li>
+      <li><a href="certificate.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Certificates">
+          <span class="nav-icon-wrapper"><i class="bi bi-award"></i></span>
+          <span class="nav-text">Certificates</span>
+        </a></li>
       <li><a href="notifications.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Notifications">
-        <span class="nav-icon-wrapper"><i class="bi bi-megaphone"></i></span>
-        <span class="nav-text">Notifications</span>
-      </a></li>
+          <span class="nav-icon-wrapper"><i class="bi bi-megaphone"></i></span>
+          <span class="nav-text">Notifications</span>
+        </a></li>
+
       <li><a href="reports.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Reports">
-        <span class="nav-icon-wrapper"><i class="bi bi-file-earmark-text"></i></span>
-        <span class="nav-text">Reports</span>
-      </a></li>
+          <span class="nav-icon-wrapper"><i class="bi bi-file-earmark-text"></i></span>
+          <span class="nav-text">Reports</span>
+        </a></li>
+
+
+
       <li><a href="settings.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Settings">
-        <span class="nav-icon-wrapper"><i class="bi bi-gear"></i></span>
-        <span class="nav-text">Settings</span>
-      </a></li>
-      
+          <span class="nav-icon-wrapper"><i class="bi bi-gear"></i></span>
+          <span class="nav-text">Settings</span>
+        </a></li>
+
       <!-- Logout -->
       <li class="mt-2">
         <a href="../logout.php" class="nav-link text-white d-flex align-items-center logout-link" title="Logout">
@@ -312,8 +320,8 @@ if ($_SESSION['role'] !== 'admin') {
       const icon = this.querySelector('i');
       const sidebar = document.getElementById('sidebarMenu');
       const mainContent = document.querySelector('.main-content');
-      
-      if(sidebar.classList.contains('collapsed')) {
+
+      if (sidebar.classList.contains('collapsed')) {
         icon.className = 'bi bi-chevron-left';
         mainContent.classList.remove('sidebar-collapsed');
       } else {
@@ -325,9 +333,9 @@ if ($_SESSION['role'] !== 'admin') {
     // Initialize tooltips for collapsed sidebar
     function initTooltips() {
       const sidebar = document.getElementById('sidebarMenu');
-      if(sidebar && sidebar.classList.contains('collapsed')) {
+      if (sidebar && sidebar.classList.contains('collapsed')) {
         const tooltipTriggerList = [].slice.call(document.querySelectorAll('.sidebar.collapsed [title]'));
-        tooltipTriggerList.map(function (tooltipTriggerEl) {
+        tooltipTriggerList.map(function(tooltipTriggerEl) {
           return new bootstrap.Tooltip(tooltipTriggerEl, {
             placement: 'right',
             boundary: 'viewport'

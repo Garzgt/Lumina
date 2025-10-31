@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    TEACHERS MANAGEMENT PAGE
    Prefix: .tea-
+   Mobile-Optimized with Persistent Styles
    ═══════════════════════════════════════════════════════════ */
 
 /* Container */
@@ -134,13 +135,18 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
+  width: 100%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .tea-filter-select:hover {
   border-color: #cbd5e1;
 }
 
-.tea-filter-select:focus {
+.tea-filter-select:focus,
+.tea-filter-select:active {
   outline: none;
   border-color: #A50000;
   box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
@@ -162,13 +168,15 @@
   font-size: 0.95rem;
   font-weight: 500;
   transition: all 0.3s ease;
+  width: 100%;
 }
 
 .tea-search-input:hover {
   border-color: #cbd5e1;
 }
 
-.tea-search-input:focus {
+.tea-search-input:focus,
+.tea-search-input:active {
   outline: none;
   border-color: #A50000;
   box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
@@ -186,11 +194,18 @@
   align-items: center;
   justify-content: center;
   min-width: 48px;
+  flex-shrink: 0;
 }
 
 .tea-refresh-btn:hover {
   transform: rotate(180deg);
   box-shadow: 0 4px 12px rgba(165, 0, 0, 0.25);
+}
+
+.tea-refresh-btn:focus,
+.tea-refresh-btn:active {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.2);
 }
 
 .tea-refresh-btn i {
@@ -416,7 +431,10 @@
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
 }
 
-/* Responsive */
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN - MOBILE OPTIMIZED WITH PERSISTENT STYLES
+   ═══════════════════════════════════════════════════════════ */
+
 @media (max-width: 1024px) {
   .tea-container {
     padding: 1rem;
@@ -431,61 +449,416 @@
   }
 }
 
+/* Tablet Optimization */
 @media (max-width: 768px) {
+  .tea-container {
+    padding: 0.75rem !important;
+  }
+  
   .tea-header {
     flex-direction: column;
     align-items: stretch;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 1rem !important;
   }
   
   .tea-title-section {
-    justify-content: center;
+    justify-content: flex-start;
+  }
+  
+  .tea-icon {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.5rem !important;
+  }
+  
+  .tea-main-title {
+    font-size: 1.4rem !important;
+  }
+  
+  .tea-subtitle {
+    font-size: 0.875rem !important;
   }
   
   .tea-count-badge {
     justify-content: center;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.9rem !important;
   }
   
-  .tea-main-title {
-    font-size: 1.5rem;
+  .tea-count-badge span {
+    font-size: 1.25rem !important;
+  }
+  
+  /* Compact Filters - Persistent */
+  .tea-filters-card {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 12px !important;
   }
   
   .tea-filters-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 0.875rem !important;
+  }
+  
+  .tea-filter-item {
+    gap: 0.375rem !important;
   }
   
   .tea-search-item {
-    grid-column: span 1;
+    grid-column: span 1 !important;
+  }
+  
+  .tea-filter-label {
+    font-size: 0.8rem !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .tea-filter-select,
+  .tea-filter-select:hover,
+  .tea-filter-select:focus,
+  .tea-filter-select:active {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  
+  .tea-search-input,
+  .tea-search-input:hover,
+  .tea-search-input:focus,
+  .tea-search-input:active {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  
+  .tea-search-wrapper {
+    gap: 0.5rem !important;
+  }
+  
+  .tea-refresh-btn,
+  .tea-refresh-btn:hover,
+  .tea-refresh-btn:focus,
+  .tea-refresh-btn:active {
+    padding: 0.625rem 0.875rem !important;
+    min-width: 44px !important;
+    border-radius: 8px !important;
+  }
+  
+  .tea-refresh-btn i {
+    font-size: 1rem !important;
+  }
+  
+  /* Table Adjustments */
+  .tea-table-card {
+    border-radius: 12px !important;
   }
   
   .tea-data-table thead th,
   .tea-data-table tbody td {
-    padding: 0.75rem;
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .tea-icon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.8rem !important;
   }
   
-  .tea-main-title {
-    font-size: 1.25rem;
-  }
-  
-  .tea-count-badge {
-    font-size: 0.9rem;
-  }
-  
-  .tea-data-table {
-    min-width: 800px;
+  .tea-action-group {
+    gap: 0.375rem !important;
   }
   
   .tea-action-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 0.9rem;
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Mobile Phone Optimization (480px and below) - ULTRA PERSISTENT */
+@media (max-width: 480px) {
+  .tea-container {
+    padding: 0.5rem !important;
+  }
+  
+  /* Ultra-Compact Header */
+  .tea-header {
+    gap: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  
+  .tea-title-section {
+    gap: 0.75rem !important;
+  }
+  
+  .tea-icon {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.25rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .tea-main-title {
+    font-size: 1.2rem !important;
+  }
+  
+  .tea-subtitle {
+    font-size: 0.8rem !important;
+  }
+  
+  .tea-count-badge {
+    padding: 0.5rem 0.875rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .tea-count-badge i {
+    font-size: 1rem !important;
+  }
+  
+  .tea-count-badge span {
+    font-size: 1.1rem !important;
+  }
+  
+  /* Ultra-Compact Filters - MAXIMUM SPECIFICITY */
+  .tea-filters-card {
+    padding: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .tea-filters-grid {
+    gap: 0.625rem !important;
+  }
+  
+  .tea-filter-item {
+    gap: 0.25rem !important;
+  }
+  
+  .tea-filter-label {
+    font-size: 0.75rem !important;
+    gap: 0.375rem !important;
+  }
+  
+  .tea-filter-label i {
+    font-size: 0.875rem !important;
+  }
+  
+  /* FORCE COMPACT STYLES ON ALL STATES */
+  .tea-filter-select,
+  select.tea-filter-select,
+  .tea-filter-select:hover,
+  .tea-filter-select:focus,
+  .tea-filter-select:active,
+  .tea-filter-select:focus-visible,
+  .tea-filter-select[aria-expanded="true"] {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 38px !important;
+  }
+  
+  .tea-search-input,
+  input.tea-search-input,
+  .tea-search-input:hover,
+  .tea-search-input:focus,
+  .tea-search-input:active,
+  .tea-search-input:focus-visible {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 38px !important;
+  }
+  
+  /* Stacked Search Bar & Button - FORCED LAYOUT */
+  .tea-search-wrapper {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+  }
+  
+  .tea-search-input {
+    width: 100% !important;
+    flex: none !important;
+  }
+  
+  .tea-refresh-btn,
+  button.tea-refresh-btn,
+  .tea-refresh-btn:hover,
+  .tea-refresh-btn:focus,
+  .tea-refresh-btn:active {
+    width: 100% !important;
+    padding: 0.5rem !important;
+    min-width: auto !important;
+    max-width: 100% !important;
+    border-radius: 6px !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .tea-refresh-btn i {
+    font-size: 0.95rem !important;
+  }
+  
+  /* Table Compact */
+  .tea-table-card {
+    border-radius: 10px !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .tea-data-table {
+    min-width: 800px !important;
+  }
+  
+  .tea-data-table thead th {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .tea-data-table tbody td {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .tea-row-number {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .tea-teacher-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.85rem !important;
+  }
+  
+  .tea-teacher-info {
+    gap: 0.5rem !important;
+  }
+  
+  .tea-teacher-name {
+    font-size: 0.8rem !important;
+  }
+  
+  .tea-email-cell {
+    font-size: 0.75rem !important;
+  }
+  
+  .tea-department-badge {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+  }
+  
+  .tea-status-badge {
+    padding: 0.375rem 0.625rem !important;
+    font-size: 0.75rem !important;
+    gap: 0.25rem !important;
+    border-radius: 12px !important;
+  }
+  
+  .tea-status-badge i {
+    font-size: 0.8rem !important;
+  }
+  
+  /* Compact Action Buttons */
+  .tea-action-group {
+    gap: 0.25rem !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  
+  .tea-action-btn,
+  button.tea-action-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+    font-size: 0.85rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+  }
+}
+
+/* Extra Small Devices (360px and below) */
+@media (max-width: 360px) {
+  .tea-container {
+    padding: 0.375rem !important;
+  }
+  
+  .tea-icon {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.1rem !important;
+  }
+  
+  .tea-main-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .tea-filters-card {
+    padding: 0.625rem !important;
+  }
+  
+  .tea-filter-select,
+  select.tea-filter-select,
+  .tea-filter-select:hover,
+  .tea-filter-select:focus,
+  .tea-filter-select:active {
+    padding: 0.45rem 0.625rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .tea-search-input,
+  input.tea-search-input,
+  .tea-search-input:hover,
+  .tea-search-input:focus,
+  .tea-search-input:active {
+    padding: 0.45rem 0.625rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .tea-data-table thead th,
+  .tea-data-table tbody td {
+    padding: 0.5rem 0.25rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .tea-action-btn,
+  button.tea-action-btn {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    max-width: 28px !important;
+    max-height: 28px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Override any Bootstrap or other framework defaults */
+@media (max-width: 480px) {
+  .tea-container *,
+  .tea-container *:hover,
+  .tea-container *:focus,
+  .tea-container *:active {
+    box-sizing: border-box !important;
+  }
+  
+  /* Prevent any dynamic size changes */
+  .tea-filter-select option {
+    padding: 0.5rem !important;
+    font-size: 0.8rem !important;
   }
 }

@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    ADD TEACHER PAGE
    Prefix: .aat- (Admin Add Teacher)
+   Mobile-Optimized with Persistent Styles
    ═══════════════════════════════════════════════════════════ */
 
 /* Container */
@@ -111,6 +112,10 @@
   font-size: 0.95rem;
   font-weight: 500;
   transition: all 0.3s ease;
+  width: 100%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .aat-form-input::placeholder {
@@ -123,7 +128,9 @@
 }
 
 .aat-form-input:focus,
-.aat-form-select:focus {
+.aat-form-input:active,
+.aat-form-select:focus,
+.aat-form-select:active {
   outline: none;
   border-color: #8b5cf6;
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
@@ -206,59 +213,316 @@
   font-size: 1.1rem;
 }
 
-/* Responsive */
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN - MOBILE OPTIMIZED WITH PERSISTENT STYLES
+   ═══════════════════════════════════════════════════════════ */
+
+/* Tablet Optimization */
 @media (max-width: 768px) {
   .aat-container {
-    padding: 1rem;
+    padding: 1rem !important;
   }
 
-  .aat-form-card {
-    padding: 1.5rem;
+  .aat-header {
+    margin-bottom: 1.5rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .aat-icon {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.5rem !important;
   }
 
   .aat-main-title {
-    font-size: 1.5rem;
+    font-size: 1.4rem !important;
+  }
+
+  .aat-subtitle {
+    font-size: 0.875rem !important;
+  }
+
+  .aat-form-card {
+    padding: 1.5rem !important;
+    border-radius: 12px !important;
+  }
+
+  .aat-form {
+    gap: 1.5rem !important;
   }
 
   .aat-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
   }
 
-  .aat-form-actions {
-    flex-direction: column;
+  .aat-form-group {
+    gap: 0.375rem !important;
   }
 
-  .aat-btn-submit,
-  .aat-btn-reset {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .aat-icon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
-  }
-
-  .aat-main-title {
-    font-size: 1.25rem;
-  }
-
-  .aat-form-card {
-    padding: 1.25rem;
+  .aat-form-label {
+    font-size: 0.8rem !important;
   }
 
   .aat-form-input,
-  .aat-form-select {
-    padding: 0.75rem;
-    font-size: 0.9rem;
+  input.aat-form-input,
+  .aat-form-input:hover,
+  .aat-form-input:focus,
+  .aat-form-input:active {
+    padding: 0.75rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+
+  .aat-form-select,
+  select.aat-form-select,
+  .aat-form-select:hover,
+  .aat-form-select:focus,
+  .aat-form-select:active {
+    padding: 0.75rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+
+  .aat-form-actions {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+    padding-top: 1rem !important;
   }
 
   .aat-btn-submit,
-  .aat-btn-reset {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.9rem;
+  button.aat-btn-submit,
+  .aat-btn-submit:hover,
+  .aat-btn-submit:active {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .aat-btn-reset,
+  button.aat-btn-reset,
+  .aat-btn-reset:hover,
+  .aat-btn-reset:active {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Mobile Phone Optimization (480px and below) - ULTRA PERSISTENT */
+@media (max-width: 480px) {
+  .aat-container {
+    padding: 0.75rem !important;
+  }
+
+  .aat-header {
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  .aat-title-section {
+    gap: 0.75rem !important;
+  }
+
+  .aat-icon {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.25rem !important;
+    border-radius: 10px !important;
+  }
+
+  .aat-main-title {
+    font-size: 1.2rem !important;
+  }
+
+  .aat-subtitle {
+    font-size: 0.8rem !important;
+  }
+
+  .aat-form-card {
+    padding: 1rem !important;
+    border-radius: 10px !important;
+  }
+
+  .aat-form {
+    gap: 1.25rem !important;
+  }
+
+  .aat-form-grid {
+    gap: 1rem !important;
+  }
+
+  .aat-form-group {
+    gap: 0.25rem !important;
+  }
+
+  .aat-form-label {
+    font-size: 0.75rem !important;
+    gap: 0.375rem !important;
+  }
+
+  .aat-form-label i {
+    font-size: 0.875rem !important;
+  }
+
+  /* FORCE COMPACT STYLES ON ALL STATES */
+  .aat-form-input,
+  input.aat-form-input,
+  .aat-form-input:hover,
+  .aat-form-input:focus,
+  .aat-form-input:active,
+  .aat-form-input:focus-visible,
+  .aat-form-input.is-invalid {
+    padding: 0.625rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 42px !important;
+  }
+
+  .aat-form-select,
+  select.aat-form-select,
+  .aat-form-select:hover,
+  .aat-form-select:focus,
+  .aat-form-select:active,
+  .aat-form-select:focus-visible,
+  .aat-form-select[aria-expanded="true"] {
+    padding: 0.625rem 0.75rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 42px !important;
+  }
+
+  .aat-form-input::placeholder {
+    font-size: 0.8rem !important;
+  }
+
+  .aat-invalid-feedback {
+    font-size: 0.75rem !important;
+  }
+
+  .aat-form-actions {
+    gap: 0.625rem !important;
+    padding-top: 0.875rem !important;
+  }
+
+  .aat-btn-submit,
+  button.aat-btn-submit,
+  .aat-btn-submit:hover,
+  .aat-btn-submit:active,
+  .aat-btn-submit:focus {
+    width: 100% !important;
+    padding: 0.625rem 1.25rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 8px !important;
+    max-width: 100% !important;
+  }
+
+  .aat-btn-reset,
+  button.aat-btn-reset,
+  .aat-btn-reset:hover,
+  .aat-btn-reset:active,
+  .aat-btn-reset:focus {
+    width: 100% !important;
+    padding: 0.625rem 1.25rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 8px !important;
+    max-width: 100% !important;
+  }
+
+  .aat-btn-submit i,
+  .aat-btn-reset i {
+    font-size: 1rem !important;
+  }
+}
+
+/* Extra Small Devices (360px and below) */
+@media (max-width: 360px) {
+  .aat-container {
+    padding: 0.5rem !important;
+  }
+
+  .aat-icon {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.1rem !important;
+  }
+
+  .aat-main-title {
+    font-size: 1.1rem !important;
+  }
+
+  .aat-form-card {
+    padding: 0.875rem !important;
+  }
+
+  .aat-form {
+    gap: 1rem !important;
+  }
+
+  .aat-form-grid {
+    gap: 0.875rem !important;
+  }
+
+  .aat-form-input,
+  input.aat-form-input,
+  .aat-form-input:hover,
+  .aat-form-input:focus,
+  .aat-form-input:active {
+    padding: 0.5rem 0.625rem !important;
+    font-size: 0.8rem !important;
+    min-height: 40px !important;
+  }
+
+  .aat-form-select,
+  select.aat-form-select,
+  .aat-form-select:hover,
+  .aat-form-select:focus,
+  .aat-form-select:active {
+    padding: 0.5rem 0.625rem !important;
+    font-size: 0.8rem !important;
+    min-height: 40px !important;
+  }
+
+  .aat-btn-submit,
+  button.aat-btn-submit,
+  .aat-btn-reset,
+  button.aat-btn-reset {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Override any Bootstrap or other framework defaults */
+@media (max-width: 480px) {
+  .aat-container *,
+  .aat-container *:hover,
+  .aat-container *:focus,
+  .aat-container *:active {
+    box-sizing: border-box !important;
+  }
+
+  /* Prevent any dynamic size changes */
+  .aat-form-select option {
+    padding: 0.5rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Force full width on all form elements */
+  .aat-form-group input,
+  .aat-form-group select {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }

@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    PENDING SUBMISSIONS PAGE
+   Mobile-Optimized with Persistent Styles
    ═══════════════════════════════════════════════════════════ */
 
 /* Container */
@@ -129,13 +130,18 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
+  width: 100%;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .pending-filter-select:hover {
   border-color: #cbd5e1;
 }
 
-.pending-filter-select:focus {
+.pending-filter-select:focus,
+.pending-filter-select:active {
   outline: none;
   border-color: #A50000;
   box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
@@ -443,7 +449,10 @@
   font-weight: 500;
 }
 
-/* Responsive */
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN - MOBILE OPTIMIZED WITH PERSISTENT STYLES
+   ═══════════════════════════════════════════════════════════ */
+
 @media (max-width: 1024px) {
   .pending-container {
     padding: 1rem;
@@ -458,51 +467,368 @@
   }
 }
 
+/* Tablet Optimization */
 @media (max-width: 768px) {
+  .pending-container {
+    padding: 0.75rem !important;
+  }
+  
   .pending-header {
     flex-direction: column;
     align-items: stretch;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 1rem !important;
   }
   
   .pending-title-section {
-    justify-content: center;
+    justify-content: flex-start;
+  }
+  
+  .pending-icon {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.5rem !important;
+  }
+  
+  .pending-main-title {
+    font-size: 1.4rem !important;
+  }
+  
+  .pending-subtitle {
+    font-size: 0.875rem !important;
   }
   
   .pending-count-badge {
     justify-content: center;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.9rem !important;
   }
   
-  .pending-main-title {
-    font-size: 1.5rem;
+  .pending-count-badge span {
+    font-size: 1.25rem !important;
+  }
+  
+  /* Compact Filters - Persistent */
+  .pending-filters-card {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 12px !important;
   }
   
   .pending-filters-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 0.875rem !important;
+  }
+  
+  .pending-filter-item {
+    gap: 0.375rem !important;
+  }
+  
+  .pending-filter-label {
+    font-size: 0.8rem !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .pending-filter-select,
+  select.pending-filter-select,
+  .pending-filter-select:hover,
+  .pending-filter-select:focus,
+  .pending-filter-select:active {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  
+  /* Table Adjustments */
+  .pending-table-card {
+    border-radius: 12px !important;
   }
   
   .pending-data-table thead th,
   .pending-data-table tbody td {
-    padding: 0.75rem;
-    font-size: 0.85rem;
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.8rem !important;
+  }
+  
+  .pending-compare-btn {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
   }
 }
 
+/* Mobile Phone Optimization (480px and below) - ULTRA PERSISTENT */
 @media (max-width: 480px) {
+  .pending-container {
+    padding: 0.5rem !important;
+  }
+  
+  /* Ultra-Compact Header */
+  .pending-header {
+    gap: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  
+  .pending-title-section {
+    gap: 0.75rem !important;
+  }
+  
   .pending-icon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.25rem !important;
+    border-radius: 10px !important;
   }
   
   .pending-main-title {
-    font-size: 1.25rem;
+    font-size: 1.2rem !important;
+  }
+  
+  .pending-subtitle {
+    font-size: 0.8rem !important;
   }
   
   .pending-count-badge {
-    font-size: 0.9rem;
+    padding: 0.5rem 0.875rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .pending-count-badge i {
+    font-size: 1rem !important;
+  }
+  
+  .pending-count-badge span {
+    font-size: 1.1rem !important;
+  }
+  
+  /* Ultra-Compact Filters - MAXIMUM SPECIFICITY */
+  .pending-filters-card {
+    padding: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .pending-filters-grid {
+    gap: 0.625rem !important;
+  }
+  
+  .pending-filter-item {
+    gap: 0.25rem !important;
+  }
+  
+  .pending-filter-label {
+    font-size: 0.75rem !important;
+    gap: 0.375rem !important;
+  }
+  
+  .pending-filter-label i {
+    font-size: 0.875rem !important;
+  }
+  
+  /* FORCE COMPACT STYLES ON ALL STATES */
+  .pending-filter-select,
+  select.pending-filter-select,
+  .pending-filter-select:hover,
+  .pending-filter-select:focus,
+  .pending-filter-select:active,
+  .pending-filter-select:focus-visible,
+  .pending-filter-select[aria-expanded="true"] {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 38px !important;
+  }
+  
+  /* Table Compact */
+  .pending-table-card {
+    border-radius: 10px !important;
+    margin-bottom: 0.75rem !important;
   }
   
   .pending-data-table {
-    min-width: 700px;
+    min-width: 700px !important;
+  }
+  
+  .pending-data-table thead th {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .pending-data-table tbody td {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .pending-row-number {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .pending-student-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.85rem !important;
+  }
+  
+  .pending-student-info {
+    gap: 0.5rem !important;
+  }
+  
+  .pending-student-name {
+    font-size: 0.8rem !important;
+  }
+  
+  .pending-course-badge {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+  }
+  
+  .pending-date-cell {
+    font-size: 0.75rem !important;
+  }
+  
+  .pending-status-badge {
+    padding: 0.375rem 0.625rem !important;
+    font-size: 0.75rem !important;
+    gap: 0.25rem !important;
+    border-radius: 12px !important;
+  }
+  
+  .pending-status-badge i {
+    font-size: 0.8rem !important;
+  }
+  
+  /* Compact Compare Button */
+  .pending-compare-btn,
+  button.pending-compare-btn,
+  .pending-compare-btn:hover,
+  .pending-compare-btn:active {
+    padding: 0.4rem 0.7rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    gap: 0.25rem !important;
+  }
+  
+  .pending-compare-btn i {
+    font-size: 0.85rem !important;
+  }
+  
+  /* Modal Adjustments */
+  .pending-modal-header {
+    padding: 1rem !important;
+  }
+  
+  .pending-modal-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .pending-modal-body {
+    padding: 1rem !important;
+  }
+  
+  /* Empty State */
+  .pending-empty-content {
+    padding: 2.5rem 1rem !important;
+  }
+  
+  .pending-empty-icon {
+    width: 60px !important;
+    height: 60px !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .pending-empty-icon i {
+    font-size: 2rem !important;
+  }
+  
+  .pending-empty-content h4 {
+    font-size: 1.1rem !important;
+  }
+  
+  .pending-empty-content p {
+    font-size: 0.85rem !important;
+  }
+  
+  /* Loading State */
+  .pending-loading {
+    padding: 2.5rem 1rem !important;
+  }
+  
+  .pending-spinner {
+    width: 40px !important;
+    height: 40px !important;
+    border-width: 3px !important;
+  }
+  
+  .pending-loading p {
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Extra Small Devices (360px and below) */
+@media (max-width: 360px) {
+  .pending-container {
+    padding: 0.375rem !important;
+  }
+  
+  .pending-icon {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.1rem !important;
+  }
+  
+  .pending-main-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .pending-filters-card {
+    padding: 0.625rem !important;
+  }
+  
+  .pending-filter-select,
+  select.pending-filter-select,
+  .pending-filter-select:hover,
+  .pending-filter-select:focus,
+  .pending-filter-select:active {
+    padding: 0.45rem 0.625rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .pending-data-table thead th,
+  .pending-data-table tbody td {
+    padding: 0.5rem 0.25rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .pending-compare-btn,
+  button.pending-compare-btn {
+    padding: 0.35rem 0.6rem !important;
+    font-size: 0.7rem !important;
+  }
+}
+
+/* Override any Bootstrap or other framework defaults */
+@media (max-width: 480px) {
+  .pending-container *,
+  .pending-container *:hover,
+  .pending-container *:focus,
+  .pending-container *:active {
+    box-sizing: border-box !important;
+  }
+  
+  /* Prevent any dynamic size changes */
+  .pending-filter-select option {
+    padding: 0.5rem !important;
+    font-size: 0.8rem !important;
   }
 }
