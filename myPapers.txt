@@ -1,80 +1,98 @@
 LUMINA: Web-Based Academic Achiever Recognition and Ranking System for Pampanga State University
-
-
 INTRODUCTION
+In schools and universities, recognizing students who excel in academics is important because it motivates learners to keep doing their best. However, in many cases, the process of identifying and honoring academic achievers is still done manually. At Pampanga State University, students are required to personally submit their grades and other documents to be considered as academic achievers. This process can be time-consuming, prone to delays, and may cause errors in record-keeping. Moreover, once achievers are identified, there is no centralized system that makes it easy to post or showcase their achievements online in a transparent and organized way. Additionally, students often have to wait for physical certificates to be manually prepared and signed, which adds to the delay in receiving formal recognition.
 
-In schools and universities, recognizing students who excel in academics is important because it motivates learners to keep doing their best. However, in many cases, the process of identifying and honoring academic achievers is still done manually. At Pampanga State University students are required to personally submit their grades and other documents to be considered as academic achievers. This process can be time-consuming, prone to delays, and may cause errors in record-keeping. Moreover, once achievers are identified, there is no centralized system that makes it easy to post or showcase their achievements online in a transparent and organized way. Therefore, administrators have to do it manually as well.
+To address this, the proposed system LUMINA: Web-Based Academic Achiever Recognition and Ranking System was developed. "LUMINA" will allow students to submit their grade screenshots, Certificate of Registration (COR), student IDs, and formal pictures online, while administrators can verify and approve submissions. The system will automatically calculate the General Weighted Average (GWA) from the grade screenshot, rank achievers, generate departmental rankings, and highlight the Top 25 overall students, which will then be publicly viewable on the website. Furthermore, the system will automatically generate digital certificates of recognition complete with student details, GWA, ranking information, and unique verification codes that can be validated online. Automated email notifications will guide students through the process, such as when their application is approved or when their certificate is ready for download. This eliminates the need for repeated walk-ins and paperwork while ensuring fairness, accuracy, and efficiency.
 
-To address this, the proposed system LUMINA: Web-Based Academic Achiever Recognition and Ranking System was developed. “LUMINA” will allow students to submit their grade screenshots, Certificate of Registration (COR), student IDs, and formal pictures online, while administrators can verify and approve. The system will automatically calculate the General Weighted Average (GWA) from the grade screenshot, rank achievers, generate departmental rankings, and highlight the Top 25 overall students, which will then be publicly viewable on the website. In addition, automated email notifications will guide students through the process, such as when their application is approved or when they need to upload a formal picture. This eliminates the need for repeated walk-ins and paperwork while ensuring fairness, accuracy, and efficiency.
+Several studies support the importance of web-based academic management systems. For example, Alboaneen et al. (2022) developed a web-based prediction system for students' academic performance, showing how technology can help improve decision-making in education. Similarly, Savitha et al. (2025) created an AI-driven academic achievement tracker, which highlights the importance of automated systems in monitoring and recognizing student performance. The idea of having an integrated system is also reinforced by Doctor (2022) in her study on an educational management tool for Adamson University, which emphasized how web platforms streamline school operations. Furthermore, the study by Cabrejas et al. (2024) on a Web-Based Registrar System with QR scan and tracking demonstrated that digitizing school processes reduces errors and makes data more accessible. Lastly, Tanuan et al. (2023) introduced E-Retention, a system for HEI board programs, showing that web-based platforms contribute to efficiency and accountability in handling academic data.
 
-Several studies support the importance of web-based academic management systems. For example, Alboaneen et al. (2022) developed a web-based prediction system for students’ academic performance, showing how technology can help improve decision-making in education. Similarly, Savitha et al. (2025) created an AI-driven academic achievement tracker, which highlights the importance of automated systems in monitoring and recognizing student performance. The idea of having an integrated system is also reinforced by Doctor (2022) in her study on an educational management tool for Adamson University, which emphasized how web platforms streamline school operations. Furthermore, the study by Cabrejas et al. (2024) on a Web-Based Registrar System with QR scan and tracking demonstrated that digitizing school processes reduces errors and makes data more accessible. Lastly, Tanuan et al. (2023) introduced E-Retention, a system for HEI board programs, showing that web-based platforms contribute to efficiency and accountability in handling academic data.
-
-By learning from these related studies, the proposed system “LUMINA” is designed to make the recognition of academic achievers more transparent, efficient, and accessible. It aims to reduce the burden on both students and administrators, while at the same time increasing the visibility of achievers by showcasing them publicly online. Ultimately, this project will not only honor students for their hard work but also inspire others to strive for excellence.
-
+By learning from these related studies, the proposed system "LUMINA" is designed to make the recognition of academic achievers more transparent, efficient, and accessible. It aims to reduce the burden on both students and administrators, while at the same time increasing the visibility of achievers by showcasing them publicly online. Ultimately, this project will not only honor students for their hard work but also inspire others to strive for excellence.
 
 OBJECTIVES OF THE STUDY
-
 The main goal of this study is to design and develop LUMINA, a Web-Based Academic Achiever Recognition and Ranking System for Pampanga State University, that will automate the submission, verification, recognition, and ranking of academic achievers in a more transparent and efficient manner. Specifically, the system seeks to:
 
-1. Provide an online submission portal where students can upload their Student ID, grades screenshot from the PSU Portal, Certificate of Registration (COR), and formal picture as requirements for recognition.
-2. Automatically calculate the General Weighted Average (GWA) based on the submitted grade screenshot to reduce manual computation and ensure consistency.
-3. Allow administrators to verify student submissions by comparing them with official grade lists uploaded by teachers in xlsx format.
-4. Generate departmental rankings and highlight the overall Top 25 achievers across the campus.
-5. Integrate automated email notifications to update students on their application status and requirements.
-6. Provide a public web interface where verified achievers will be showcased to promote transparency and motivation among students.
-7. Enable administrators to generate reports and maintain archives of achievers per semester for record-keeping and historical reference.
-8. Ensure data security and integrity through login authentication (using university email), access levels, and validation tools to prevent tampering.
+Provide an online submission portal where students can upload their Student ID, grades screenshot from the PSU Portal, Certificate of Registration (COR), and formal picture as requirements for recognition.
 
+Automatically calculate the General Weighted Average (GWA) based on the submitted grade screenshot to reduce manual computation and ensure consistency.
+
+Allow administrators to verify student submissions by comparing them with official grade lists uploaded by teachers in xlsx format.
+
+Generate departmental rankings and highlight the overall Top 25 achievers across the campus.
+
+Integrate automated email notifications to update students on their application status and requirements.
+
+Automatically generate and provide downloadable digital certificates of recognition for verified academic achievers, complete with student details, GWA, rank, semester information, and unique verification codes.
+
+Provide a public web interface where verified achievers will be showcased and where certificates can be validated using verification codes to promote transparency and prevent fraud.
+
+Enable administrators to generate reports and maintain archives of achievers per semester for record-keeping and historical reference.
+
+Ensure data security and integrity through login authentication (using university email), access levels, and validation tools to prevent tampering.
 
 SCOPE AND LIMITATION
-
 This study focuses on the design and development of LUMINA, a web-based academic achiever recognition and ranking system exclusively for Pampanga State University.
 
-- The system allows students to submit Student ID, grade screenshots from the PSU Portal, Certificate of Registration (COR), and formal picture.
-- The system will automatically calculate the GWA from the uploaded grade screenshot, but the authenticity of the grades must still be manually verified by administrators against official xlsx files uploaded by teachers.
-- Administrators can filter teacher uploads by name, subject, department, and campus to locate and verify grades efficiently.
-- Rankings will be generated per department and overall Top 25, which will be displayed on a public portal.
-- Automated email notifications will guide students through their application status.
-- Reports and archives of achievers per semester will be available to administrators for monitoring and record-keeping.
+Scope:
+
+The system allows students to submit Student ID, grade screenshots from the PSU Portal, Certificate of Registration (COR), and formal picture.
+
+The system will automatically calculate the GWA from the uploaded grade screenshot, but the authenticity of the grades must still be manually verified by administrators against official xlsx files uploaded by teachers.
+
+Administrators can filter teacher uploads by name, subject, department, and campus to locate and verify grades efficiently.
+
+Rankings will be generated per department and overall Top 25, which will be displayed on a public portal.
+
+Automated email notifications will guide students through their application status.
+
+The system will automatically generate digital certificates in PDF format for all verified academic achievers, which can be downloaded by students and archived by administrators.
+
+Certificates will include student name, Student ID, GWA, department rank, overall rank (if applicable), semester, academic year, and a unique verification code.
+
+Each certificate will have a unique verification code that can be validated through the public portal to ensure authenticity and prevent forgery.
+
+Reports and archives of achievers per semester will be available to administrators for monitoring and record-keeping.
 
 Limitations:
-- Verification still depends on admin judgment since screenshots may be tampered with; however, teacher-uploaded xlsx's will serve as the official basis for confirmation.
-- The system will not cover extracurricular, athletic, or leadership awards — only academic achiever recognition.
-- Internet access is required for system use, and the platform is primarily designed for web browsers, not as a mobile app.
-- Only students who submit complete requirements will be considered in the rankings.
 
+Verification still depends on admin judgment since screenshots may be tampered with; however, teacher-uploaded xlsx files will serve as the official basis for confirmation.
+
+The system will not cover extracurricular, athletic, or leadership awards—only academic achiever recognition.
+
+Internet access is required for system use, and the platform is primarily designed for web browsers, not as a mobile app.
+
+Only students who submit complete requirements will be considered in the rankings.
+
+Certificates are digitally generated and require manual printing; the system does not handle physical printing or mailing.
+
+Certificate templates are pre-designed and may require admin access to modify layout or design.
+
+The system does not include digital signature features; official signatures must be added to the template design prior to generation.
 
 SIGNIFICANCE OF THE STUDY
-
 The proposed system, LUMINA, is significant because it addresses the common challenges faced by both students and administrators in the recognition of academic achievers.
 
-For students, the system provides a more convenient way of submitting their requirements, such as grade screenshots, COR, and formal pictures, without the need to personally visit the office. This not only saves time and effort but also ensures fairness in recognition through a standardized process. It also motivates students to excel, since achievers will be publicly recognized on the web platform.
+For students, the system provides a more convenient way of submitting their requirements, such as grade screenshots, COR, and formal pictures, without the need to personally visit the office. This not only saves time and effort but also ensures fairness in recognition through a standardized process. Additionally, students can instantly download their digital certificates of recognition once verified, which they can use for scholarship applications, job portfolios, or personal records. It also motivates students to excel, since achievers will be publicly recognized on the web platform.
 
-For the faculty and administrators, LUMINA reduces the burden of manual checking, paperwork, and ranking by introducing an automated system that validates submissions, generates rankings, and produces reports per semester. This allows them to focus more on decision-making and policy improvements rather than repetitive tasks.
+For the faculty and administrators, LUMINA reduces the burden of manual checking, paperwork, certificate preparation, and ranking by introducing an automated system that validates submissions, generates rankings, produces certificates, and generates reports per semester. This allows them to focus more on decision-making and policy improvements rather than repetitive tasks. The automated certificate generation also eliminates delays in releasing recognition documents.
 
-For the university, the system promotes transparency and strengthens its commitment to recognizing academic excellence. By showcasing achievers on a public platform, the university enhances its image as an institution that values and rewards student performance.
+For the university, the system promotes transparency and strengthens its commitment to recognizing academic excellence. By showcasing achievers on a public platform and providing verifiable digital certificates, the university enhances its image as an institution that values and rewards student performance. The certificate verification feature also protects the integrity of the institution by preventing fraudulent claims of achievement.
 
-Lastly, for future researchers, this study can serve as a reference and foundation for developing related systems in academic recognition, digital student management, and ranking processes. They may build upon the ideas and features of LUMINA to create more advanced or specialized systems in the future.
-
+For future researchers, this study can serve as a reference and foundation for developing related systems in academic recognition, digital student management, automated certificate generation, and ranking processes. They may build upon the ideas and features of LUMINA to create more advanced or specialized systems in the future.
 
 TOOLS TO USE FOR THE DEVELOPMENT OF THE SYSTEM
-
 The development of the proposed system, LUMINA, will utilize a combination of programming languages, frameworks, and tools to ensure functionality, security, and user-friendliness. The core programming languages to be used are PHP for the server-side scripting and JavaScript for client-side interactivity. These technologies will allow dynamic web pages and efficient communication between the user and the server. HTML and CSS will be employed for structuring and styling the web interface, ensuring that the system is both visually appealing and responsive across devices.
 
-For the database, MySQL will serve as the primary storage platform for handling student records, submitted grades, formal pictures, and ranking results. XAMPP and PHPMyAdmin will function as the local server during the development and testing phase, while the system will later be deployed in an online hosting environment for actual use.
+For the database, MySQL will serve as the primary storage platform for handling student records, submitted grades, formal pictures, certificate paths, verification codes, and ranking results. XAMPP (with phpMyAdmin) will function as the local server during the development and testing phase, while the system will later be deployed in an online hosting environment for actual use.
 
-In terms of development environment, Visual Studio Code (VS Code) will serve as the integrated development environment (IDE) due to its flexibility and wide support for extensions. For notification features, the system will make use of PHPMailer to handle automated email alerts for students. Additionally, image upload and validation tools will be incorporated to manage the formal pictures of achievers securely.
+In terms of development environment, Visual Studio Code (VS Code) will serve as the integrated development environment (IDE) due to its flexibility and wide support for extensions. For notification features, the system will make use of PHPMailer to handle automated email alerts for students, including notifications for application status updates and certificate availability.
 
-By combining these tools, LUMINA aims to provide an efficient and secure web-based platform that meets the needs of students, teachers, and administrators.
+For certificate generation, the system will utilize FPDF or TCPDF, PHP libraries designed for creating PDF documents programmatically. This will allow the system to generate professional certificates with custom designs, student information, university branding, and unique verification codes. Certificates will be stored on the server and made available for download, with paths and verification codes archived in the database for future reference and validation.
 
+Additionally, image upload and validation tools will be incorporated to manage the formal pictures of achievers securely. The system may also integrate Optical Character Recognition (OCR) technology, such as Tesseract.js, to assist in extracting grade data from uploaded screenshots, though final verification will still be conducted manually by administrators using teacher-uploaded grade files.
 
-
-
+By combining these tools, LUMINA aims to provide an efficient, secure, and comprehensive web-based platform that meets the needs of students, teachers, and administrators while maintaining the integrity and prestige of academic recognition at Pampanga State University.
 
 Admin
-
-
-
 
 I’m building the Admin Dashboard for LUMINA – a Web‑Based Academic Achiever Recognition and Ranking System for Pampanga State University.
 This dashboard is designed specifically for the main administrator who manages the entire system: user accounts, academic structure, student submissions, semesters, and achiever rankings.
@@ -112,98 +130,9 @@ Sidebar menu text structure:
 - Semesters – set submission start and end dates, manage publish status - can start?
 - Notifications – create and broadcast announcements - can start?
 - Reports – exportable semester and ranking data - can start?
+- Certificate - Certificate generation of achievers
 - Logs – view activity history for auditing - can start?
 - Settings – admin profile and system configuration - can start?
-
-
-
-
-
-┌───────────────────────────────────────────┐
-│ █████  LUMINA  –  Admin Panel             │
-├───────────────────────────────────────────┤
-│ 📊  Dashboard                             │
-│                                           │
-│ 🎓  Academics                             │
-│    ├── 🏫  Campuses                       │
-│    ├── 🧭  Departments                    │
-│    └── 📘  Courses                        │
-│                                           │
-│ 🧾  Submissions                           │
-│    ├── ⏳  Pending Approvals              │
-│    └── ✅  Verified Achievers             │
-│                                           │
-│ 🏅  Rankings                              │
-│    ├── ⚙️  Generate Rankings              │
-│    └── 🏆  Top 25 Lists / Reports         │
-│                                           │
-│ 👥  Users                                 │
-│    ├── 👨‍🎓 Students                     │
-│    ├── 👩‍🏫 Teachers                     │
-│    └── ➕  Add Teacher                    │
-│                                           │
-│ 🗓️  Semesters                             │
-│                                           │
-│ 📢  Notifications                         │
-│                                           │
-│ 📑  Reports                               │
-│                                           │
-│ 🕒  Logs                                  │
-│                                           │
-│ ⚙️  Settings                              │
-│                                           │
-│ ───────────────────────────────────────── │
-│ 🔒  Logout                                │
-└───────────────────────────────────────────┘
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Student
-
-
-
-
-I’m building the Student Dashboard for LUMINA – a Web‑Based Academic Achiever Recognition and Ranking System for Pampanga State University.
-The purpose of this dashboard is to give every verified student an interface to manage their achiever‑recognition application and track progress.
-
-Main features and workflow:
-• Students log in using their verified university credentials (@pampangastateu.edu.ph).
-• Dashboard Home shows summary cards with student name, course, GWA (if any), current semester, and submission status.
-• A Submission module lets students upload requirements (grade screenshot, COR, ID, formal photo) —but only inside the date range defined by the admin (submission_start and submission_end in the semesters table).
-• Students can see real‑time status updates (Pending, Approved, Rejected) and admin remarks from the submissions table.
-• The system automatically hides the form before submission_start and after submission_end.
-• After the admin marks is_published = 1 for the semester, students see the Achievers section showing departmental and Top 25 rankings.
-• A Notifications panel displays messages and email alerts from the admin (approval or announcement type from the notifications table).
-• Students can edit their profile and change passwords.
-• Logout clears session and remember‑me tokens, returning them to the landing page.
-
-Sidebar structure (text layout):
-- Dashboard – overview and status cards
-- Submission – upload requirements / view submission status
-- Achievers – departmental and overall Top 25 lists (visible after publication)
-- Notifications – system and admin messages
-- Profile – edit personal information / change password
-- Help – FAQ or guidelines
-- Logout – end session
-
-
-
-
-
-
 
 📚  LUMINA – Student Portal
 ────────────────────────────────────────────
@@ -221,6 +150,9 @@ Sidebar structure (text layout):
 🔔  Notifications
      → system messages & email alerts sent by admin
 
+certificate 
+ → student can download their certificate
+
 👤  Profile
      → edit personal details / change password
 
@@ -230,25 +162,7 @@ Sidebar structure (text layout):
 🔒  Logout
 ────────────────────────────────────────────
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 teacher
-
-
-
 
 I’m building a Teacher Dashboard for LUMINA – a Web‑Based Academic Achiever Recognition and Ranking System for Pampanga State University.
 This dashboard is dedicated to faculty members (users with role='teacher') who upload official grade records and help validate student submissions.

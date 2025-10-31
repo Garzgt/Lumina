@@ -197,7 +197,58 @@ CREATE TABLE `users` (
   KEY `role` (`role`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+
+
+CREATE TABLE `certificate_templates` (
+  `template_id` int(11) NOT NULL AUTO_INCREMENT,
+  `campus_id` int(11) NOT NULL,
+  `template_name` varchar(100) DEFAULT NULL,
+  `background_image` varchar(255) DEFAULT NULL,
+  `psu_main_logo` varchar(255) DEFAULT 'logos/psu-main-logo.png',
+  `campus_logo` varchar(255) DEFAULT NULL,
+  `university_name` varchar(150) DEFAULT 'Pampanga State University',
+  `campus_display_name` varchar(100) DEFAULT NULL,
+  `certificate_title` varchar(100) DEFAULT 'CERTIFICATE OF RECOGNITION',
+  `recognition_intro` varchar(255) DEFAULT 'This certificate is presented to',
+  `campus_head_name` varchar(150) DEFAULT NULL,
+  `campus_head_title` varchar(100) DEFAULT NULL,
+  `issuance_location` varchar(255) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`template_id`),
+  UNIQUE KEY `campus_id` (`campus_id`),
+  FOREIGN KEY (`campus_id`) REFERENCES `campuses`(`campus_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+CREATE TABLE `certificates` (
+  `certificate_id` int(11) NOT NULL AUTO_INCREMENT,
+  `achiever_id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `semester_id` int(11) NOT NULL,
+  `verification_code` varchar(20) NOT NULL,
+  `certificate_path` varchar(255) DEFAULT NULL,
+  `generated_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `downloaded_at` timestamp NULL DEFAULT NULL,
+  `is_revoked` tinyint(1) DEFAULT 0,
+  `revoked_reason` text DEFAULT NULL,
+  `revoked_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`certificate_id`),
+  UNIQUE KEY `verification_code` (`verification_code`),
+  KEY `achiever_id` (`achiever_id`),
+  KEY `student_id` (`student_id`),
+  KEY `semester_id` (`semester_id`),
+  FOREIGN KEY (`achiever_id`) REFERENCES `achievers`(`achiever_id`),
+  FOREIGN KEY (`student_id`) REFERENCES `users`(`user_id`),
+  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+
 -- ====================================================
 -- Schema created successfully!
--- Total tables: 15
+-- Total tables: 17
 -- ====================================================

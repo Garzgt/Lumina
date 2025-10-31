@@ -43,6 +43,7 @@ if ($_SESSION['role'] !== 'admin') {
   <link rel="stylesheet" href="../admin/css/generate.css" />
   <link rel="stylesheet" href="../admin/css/verified.css" />
   <link rel="stylesheet" href="../admin/css/top25.css" />
+  <link rel="stylesheet" href="../admin/css/certificate.css" />
   <link rel="stylesheet" href="../admin/css/sweetalert-custom.css" />
 
   <!-- ===== Bootstrap JS first (needed for Collapse / Tooltips) ===== -->
@@ -287,6 +288,7 @@ if ($_SESSION['role'] !== 'admin') {
   <script src="../admin/script/verified.js"></script>
   <script src="../admin/script/generate.js"></script>
   <script src="../admin/script/top25.js"></script>
+   <script src="../admin/script/certificate.js"></script>
 
   <script>
     // ‑‑ Confirm Logout (top icon and sidebar)
