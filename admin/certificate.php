@@ -23,8 +23,8 @@ $campuses = $conn->query("SELECT * FROM campuses ORDER BY campus_name")->fetchAl
 // Get semesters
 $semesters = $conn->query("SELECT * FROM semesters ORDER BY semester_id DESC")->fetchAll(PDO::FETCH_ASSOC);
 
-// Get departments
-$departments = $conn->query("SELECT * FROM departments ORDER BY department_name")->fetchAll(PDO::FETCH_ASSOC);
+// Get departments WITH campus_id
+$departments = $conn->query("SELECT department_id, department_name, campus_id FROM departments ORDER BY department_name")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <div class="cert-container">
@@ -138,7 +138,8 @@ $departments = $conn->query("SELECT * FROM departments ORDER BY department_name"
               <select name="department_id" class="cert-form-select">
                 <option value="">All Departments</option>
                 <?php foreach($departments as $dept): ?>
-                  <option value="<?= $dept['department_id'] ?>">
+                  <option value="<?= $dept['department_id'] ?>" 
+                          data-campus-id="<?= $dept['campus_id'] ?>">
                     <?= htmlspecialchars($dept['department_name']) ?>
                   </option>
                 <?php endforeach; ?>
@@ -253,7 +254,6 @@ $departments = $conn->query("SELECT * FROM departments ORDER BY department_name"
             <button type="button" class="cert-bulk-btn" id="bulkDownload">
               <i class="bi bi-download"></i> Download All
             </button>
-           
             <button type="button" class="cert-bulk-btn cert-bulk-danger" id="bulkRevoke">
               <i class="bi bi-x-circle"></i> Revoke
             </button>

@@ -1,327 +1,205 @@
 <?php
-/**
- * Certificate Template CRUD Operations
- * Actions: save_template, delete_template, activate_template
- */
-
 require_once '../../config/db.php';
 session_start();
 
 header('Content-Type: application/json');
 
-// Verify admin authentication
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     http_response_code(401);
     echo json_encode(['success' => false, 'message' => 'Unauthorized']);
     exit;
 }
 
-$action = isset($_POST['action']) ? $_POST['action'] : '';
+$action = $_POST['action'] ?? '';
 $adminId = $_SESSION['user_id'];
 
 try {
-    switch ($action) {
+    
+    if ($action === 'save_template') {
         
-        // ═══════════════════════════════════════════
-        // SAVE/UPDATE TEMPLATE
-        // ═══════════════════════════════════════════
-        case 'save_template':
+        $campusId = intval($_POST['campus_id'] ?? 0);
+        
+        if ($campusId <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Invalid campus ID']);
+            exit;
+        }
+
+        // Get text fields
+        $universityName = trim($_POST['university_name'] ?? 'Pampanga State University');
+        $campusDisplayName = trim($_POST['campus_display_name'] ?? '');
+        $certificateTitle = trim($_POST['certificate_title'] ?? 'CERTIFICATE OF RECOGNITION');
+        $recognitionIntro = trim($_POST['recognition_intro'] ?? 'This certificate is presented to');
+        $campusHeadName = trim($_POST['campus_head_name'] ?? '');
+        $campusHeadTitle = trim($_POST['campus_head_title'] ?? '');
+        $issuanceLocation = trim($_POST['issuance_location'] ?? '');
+
+        // Check if template exists and get current BLOBs
+        $checkStmt = $conn->prepare("
+            SELECT 
+                template_id,
+                background_image_blob,
+                background_image_mime,
+                psu_main_logo_blob,
+                psu_main_logo_mime,
+                campus_logo_blob,
+                campus_logo_mime
+            FROM certificate_templates 
+            WHERE campus_id = ?
+        ");
+        $checkStmt->execute([$campusId]);
+        $existing = $checkStmt->fetch();
+
+        // Keep existing BLOBs if not uploading new ones
+        $bgBlob = $existing['background_image_blob'] ?? null;
+        $bgMime = $existing['background_image_mime'] ?? null;
+        $psuBlob = $existing['psu_main_logo_blob'] ?? null;
+        $psuMime = $existing['psu_main_logo_mime'] ?? null;
+        $campusBlob = $existing['campus_logo_blob'] ?? null;
+        $campusMime = $existing['campus_logo_mime'] ?? null;
+
+        // Process Background Image
+        if (isset($_FILES['background_image']) && $_FILES['background_image']['error'] === UPLOAD_ERR_OK) {
+            $allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            if (in_array($_FILES['background_image']['type'], $allowedTypes)) {
+                $bgBlob = file_get_contents($_FILES['background_image']['tmp_name']);
+                $bgMime = $_FILES['background_image']['type'];
+            }
+        }
+
+        // Process PSU Logo
+        if (isset($_FILES['psu_main_logo']) && $_FILES['psu_main_logo']['error'] === UPLOAD_ERR_OK) {
+            $allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
+            if (in_array($_FILES['psu_main_logo']['type'], $allowedTypes)) {
+                $psuBlob = file_get_contents($_FILES['psu_main_logo']['tmp_name']);
+                $psuMime = $_FILES['psu_main_logo']['type'];
+            }
+        }
+
+        // Process Campus Logo
+        if (isset($_FILES['campus_logo']) && $_FILES['campus_logo']['error'] === UPLOAD_ERR_OK) {
+            $allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
+            if (in_array($_FILES['campus_logo']['type'], $allowedTypes)) {
+                $campusBlob = file_get_contents($_FILES['campus_logo']['tmp_name']);
+                $campusMime = $_FILES['campus_logo']['type'];
+            }
+        }
+
+        if ($existing) {
+            // UPDATE
+            $sql = "UPDATE certificate_templates SET
+                    background_image_blob = ?,
+                    background_image_mime = ?,
+                    psu_main_logo_blob = ?,
+                    psu_main_logo_mime = ?,
+                    campus_logo_blob = ?,
+                    campus_logo_mime = ?,
+                    university_name = ?,
+                    campus_display_name = ?,
+                    certificate_title = ?,
+                    recognition_intro = ?,
+                    campus_head_name = ?,
+                    campus_head_title = ?,
+                    issuance_location = ?,
+                    updated_at = CURRENT_TIMESTAMP
+                    WHERE campus_id = ?";
             
-            $campusId = isset($_POST['campus_id']) ? intval($_POST['campus_id']) : 0;
-            
-            if ($campusId <= 0) {
-                echo json_encode(['success' => false, 'message' => 'Invalid campus ID']);
-                exit;
-            }
-
-            // Get text fields
-            $universityName = isset($_POST['university_name']) ? trim($_POST['university_name']) : 'Pampanga State University';
-            $campusDisplayName = isset($_POST['campus_display_name']) ? trim($_POST['campus_display_name']) : '';
-            $certificateTitle = isset($_POST['certificate_title']) ? trim($_POST['certificate_title']) : 'CERTIFICATE OF RECOGNITION';
-            $recognitionIntro = isset($_POST['recognition_intro']) ? trim($_POST['recognition_intro']) : 'This certificate is presented to';
-            $campusHeadName = isset($_POST['campus_head_name']) ? trim($_POST['campus_head_name']) : '';
-            $campusHeadTitle = isset($_POST['campus_head_title']) ? trim($_POST['campus_head_title']) : '';
-            $issuanceLocation = isset($_POST['issuance_location']) ? trim($_POST['issuance_location']) : '';
-
-            // Check if template exists
-            $checkStmt = $conn->prepare("SELECT template_id FROM certificate_templates WHERE campus_id = :campus_id");
-            $checkStmt->execute([':campus_id' => $campusId]);
-            $existing = $checkStmt->fetch(PDO::FETCH_ASSOC);
-
-            // Handle file uploads
-            $uploadDir = '../../certificates/templates/';
-            
-            // Create directories if not exist
-            if (!is_dir($uploadDir)) {
-                mkdir($uploadDir, 0755, true);
-            }
-            if (!is_dir($uploadDir . 'backgrounds/')) {
-                mkdir($uploadDir . 'backgrounds/', 0755, true);
-            }
-            if (!is_dir($uploadDir . 'logos/')) {
-                mkdir($uploadDir . 'logos/', 0755, true);
-            }
-
-            // Initialize file paths
-            $backgroundImage = null;
-            $psuMainLogo = 'logos/psu-main-logo.png'; // Default
-            $campusLogo = null;
-
-            // Get existing values if updating
-            if ($existing) {
-                $existingData = $conn->prepare("SELECT background_image, psu_main_logo, campus_logo FROM certificate_templates WHERE template_id = :id");
-                $existingData->execute([':id' => $existing['template_id']]);
-                $oldFiles = $existingData->fetch(PDO::FETCH_ASSOC);
-                
-                $backgroundImage = $oldFiles['background_image'];
-                $psuMainLogo = $oldFiles['psu_main_logo'];
-                $campusLogo = $oldFiles['campus_logo'];
-            }
-
-            // Upload Background Image
-            if (isset($_FILES['background_image']) && $_FILES['background_image']['error'] === UPLOAD_ERR_OK) {
-                $file = $_FILES['background_image'];
-                $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-                $allowed = ['jpg', 'jpeg', 'png'];
-                
-                if (in_array($ext, $allowed)) {
-                    $filename = 'bg_campus_' . $campusId . '_' . time() . '.' . $ext;
-                    $filepath = $uploadDir . 'backgrounds/' . $filename;
-                    
-                    if (move_uploaded_file($file['tmp_name'], $filepath)) {
-                        $backgroundImage = 'certificates/templates/backgrounds/' . $filename;
-                        
-                        // Delete old background if exists
-                        if ($existing && !empty($oldFiles['background_image'])) {
-                            $oldPath = '../../' . $oldFiles['background_image'];
-                            if (file_exists($oldPath)) {
-                                unlink($oldPath);
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Upload PSU Main Logo
-            if (isset($_FILES['psu_main_logo']) && $_FILES['psu_main_logo']['error'] === UPLOAD_ERR_OK) {
-                $file = $_FILES['psu_main_logo'];
-                $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-                $allowed = ['png'];
-                
-                if (in_array($ext, $allowed)) {
-                    $filename = 'psu_logo_' . time() . '.' . $ext;
-                    $filepath = $uploadDir . 'logos/' . $filename;
-                    
-                    if (move_uploaded_file($file['tmp_name'], $filepath)) {
-                        $psuMainLogo = 'certificates/templates/logos/' . $filename;
-                    }
-                }
-            }
-
-            // Upload Campus Logo
-            if (isset($_FILES['campus_logo']) && $_FILES['campus_logo']['error'] === UPLOAD_ERR_OK) {
-                $file = $_FILES['campus_logo'];
-                $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-                $allowed = ['png'];
-                
-                if (in_array($ext, $allowed)) {
-                    $filename = 'campus_' . $campusId . '_logo_' . time() . '.' . $ext;
-                    $filepath = $uploadDir . 'logos/' . $filename;
-                    
-                    if (move_uploaded_file($file['tmp_name'], $filepath)) {
-                        $campusLogo = 'certificates/templates/logos/' . $filename;
-                        
-                        // Delete old campus logo if exists
-                        if ($existing && !empty($oldFiles['campus_logo'])) {
-                            $oldPath = '../../' . $oldFiles['campus_logo'];
-                            if (file_exists($oldPath)) {
-                                unlink($oldPath);
-                            }
-                        }
-                    }
-                }
-            }
-
-            if ($existing) {
-                // UPDATE existing template
-                $sql = "
-                    UPDATE certificate_templates SET
-                        background_image = :background_image,
-                        psu_main_logo = :psu_main_logo,
-                        campus_logo = :campus_logo,
-                        university_name = :university_name,
-                        campus_display_name = :campus_display_name,
-                        certificate_title = :certificate_title,
-                        recognition_intro = :recognition_intro,
-                        campus_head_name = :campus_head_name,
-                        campus_head_title = :campus_head_title,
-                        issuance_location = :issuance_location,
-                        updated_at = CURRENT_TIMESTAMP
-                    WHERE campus_id = :campus_id
-                ";
-            } else {
-                // INSERT new template
-                $sql = "
-                    INSERT INTO certificate_templates (
-                        campus_id,
-                        template_name,
-                        background_image,
-                        psu_main_logo,
-                        campus_logo,
-                        university_name,
-                        campus_display_name,
-                        certificate_title,
-                        recognition_intro,
-                        campus_head_name,
-                        campus_head_title,
-                        issuance_location,
-                        is_active
-                    ) VALUES (
-                        :campus_id,
-                        :template_name,
-                        :background_image,
-                        :psu_main_logo,
-                        :campus_logo,
-                        :university_name,
-                        :campus_display_name,
-                        :certificate_title,
-                        :recognition_intro,
-                        :campus_head_name,
-                        :campus_head_title,
-                        :issuance_location,
-                        1
-                    )
-                ";
-            }
-
             $stmt = $conn->prepare($sql);
-            $stmt->bindValue(':campus_id', $campusId, PDO::PARAM_INT);
-            $stmt->bindValue(':background_image', $backgroundImage);
-            $stmt->bindValue(':psu_main_logo', $psuMainLogo);
-            $stmt->bindValue(':campus_logo', $campusLogo);
-            $stmt->bindValue(':university_name', $universityName);
-            $stmt->bindValue(':campus_display_name', $campusDisplayName);
-            $stmt->bindValue(':certificate_title', $certificateTitle);
-            $stmt->bindValue(':recognition_intro', $recognitionIntro);
-            $stmt->bindValue(':campus_head_name', $campusHeadName);
-            $stmt->bindValue(':campus_head_title', $campusHeadTitle);
-            $stmt->bindValue(':issuance_location', $issuanceLocation);
-            
-            if (!$existing) {
-                $stmt->bindValue(':template_name', $campusDisplayName . ' Template');
-            }
-            
-            $stmt->execute();
-
-            // Log activity
-            $logStmt = $conn->prepare("
-                INSERT INTO activity_logs (user_id, action_description) 
-                VALUES (:user_id, :description)
-            ");
-            $logStmt->execute([
-                ':user_id' => $adminId,
-                ':description' => ($existing ? 'Updated' : 'Created') . ' certificate template for campus ID ' . $campusId
-            ]);
-
-            echo json_encode([
-                'success' => true,
-                'message' => 'Template saved successfully',
-                'template_id' => $existing ? $existing['template_id'] : $conn->lastInsertId()
-            ]);
-            break;
-
-        // ═══════════════════════════════════════════
-        // DELETE TEMPLATE
-        // ═══════════════════════════════════════════
-        case 'delete_template':
-            
-            $templateId = isset($_POST['template_id']) ? intval($_POST['template_id']) : 0;
-            
-            if ($templateId <= 0) {
-                echo json_encode(['success' => false, 'message' => 'Invalid template ID']);
-                exit;
-            }
-
-            // Get file paths before deleting
-            $filesStmt = $conn->prepare("SELECT background_image, campus_logo FROM certificate_templates WHERE template_id = :id");
-            $filesStmt->execute([':id' => $templateId]);
-            $files = $filesStmt->fetch(PDO::FETCH_ASSOC);
-
-            // Delete template
-            $deleteStmt = $conn->prepare("DELETE FROM certificate_templates WHERE template_id = :id");
-            $deleteStmt->execute([':id' => $templateId]);
-
-            // Delete associated files
-            if ($files) {
-                if (!empty($files['background_image'])) {
-                    $bgPath = '../../' . $files['background_image'];
-                    if (file_exists($bgPath)) {
-                        unlink($bgPath);
-                    }
-                }
-                if (!empty($files['campus_logo'])) {
-                    $logoPath = '../../' . $files['campus_logo'];
-                    if (file_exists($logoPath)) {
-                        unlink($logoPath);
-                    }
-                }
-            }
-
-            // Log activity
-            $logStmt = $conn->prepare("
-                INSERT INTO activity_logs (user_id, action_description) 
-                VALUES (:user_id, :description)
-            ");
-            $logStmt->execute([
-                ':user_id' => $adminId,
-                ':description' => 'Deleted certificate template ID ' . $templateId
-            ]);
-
-            echo json_encode([
-                'success' => true,
-                'message' => 'Template deleted successfully'
-            ]);
-            break;
-
-        // ═══════════════════════════════════════════
-        // ACTIVATE/DEACTIVATE TEMPLATE
-        // ═══════════════════════════════════════════
-        case 'toggle_active':
-            
-            $templateId = isset($_POST['template_id']) ? intval($_POST['template_id']) : 0;
-            $isActive = isset($_POST['is_active']) ? intval($_POST['is_active']) : 0;
-            
-            if ($templateId <= 0) {
-                echo json_encode(['success' => false, 'message' => 'Invalid template ID']);
-                exit;
-            }
-
-            $stmt = $conn->prepare("UPDATE certificate_templates SET is_active = :active WHERE template_id = :id");
             $stmt->execute([
-                ':active' => $isActive,
-                ':id' => $templateId
+                $bgBlob, $bgMime,
+                $psuBlob, $psuMime,
+                $campusBlob, $campusMime,
+                $universityName,
+                $campusDisplayName,
+                $certificateTitle,
+                $recognitionIntro,
+                $campusHeadName,
+                $campusHeadTitle,
+                $issuanceLocation,
+                $campusId
             ]);
+            
+        } else {
+            // INSERT
+            $sql = "INSERT INTO certificate_templates (
+                    campus_id,
+                    template_name,
+                    background_image_blob,
+                    background_image_mime,
+                    psu_main_logo_blob,
+                    psu_main_logo_mime,
+                    campus_logo_blob,
+                    campus_logo_mime,
+                    university_name,
+                    campus_display_name,
+                    certificate_title,
+                    recognition_intro,
+                    campus_head_name,
+                    campus_head_title,
+                    issuance_location,
+                    is_active
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)";
+            
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([
+                $campusId,
+                $campusDisplayName . ' Template',
+                $bgBlob, $bgMime,
+                $psuBlob, $psuMime,
+                $campusBlob, $campusMime,
+                $universityName,
+                $campusDisplayName,
+                $certificateTitle,
+                $recognitionIntro,
+                $campusHeadName,
+                $campusHeadTitle,
+                $issuanceLocation
+            ]);
+        }
 
-            echo json_encode([
-                'success' => true,
-                'message' => 'Template status updated'
-            ]);
-            break;
+        // Log activity
+        $logStmt = $conn->prepare("INSERT INTO activity_logs (user_id, action_description) VALUES (?, ?)");
+        $logStmt->execute([
+            $adminId,
+            ($existing ? 'Updated' : 'Created') . ' certificate template for campus ID ' . $campusId
+        ]);
 
-        default:
-            echo json_encode([
-                'success' => false,
-                'message' => 'Invalid action'
-            ]);
-            break;
+        echo json_encode([
+            'success' => true,
+            'message' => 'Template saved successfully',
+            'debug' => [
+                'background_saved' => !is_null($bgBlob),
+                'psu_logo_saved' => !is_null($psuBlob),
+                'campus_logo_saved' => !is_null($campusBlob)
+            ]
+        ]);
+        
+    } elseif ($action === 'delete_template') {
+        
+        $templateId = intval($_POST['template_id'] ?? 0);
+        
+        if ($templateId <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Invalid template ID']);
+            exit;
+        }
+
+        $stmt = $conn->prepare("DELETE FROM certificate_templates WHERE template_id = ?");
+        $stmt->execute([$templateId]);
+
+        $logStmt = $conn->prepare("INSERT INTO activity_logs (user_id, action_description) VALUES (?, ?)");
+        $logStmt->execute([$adminId, 'Deleted certificate template ID ' . $templateId]);
+
+        echo json_encode(['success' => true, 'message' => 'Template deleted successfully']);
+        
+    } else {
+        echo json_encode(['success' => false, 'message' => 'Invalid action']);
     }
 
 } catch (PDOException $e) {
     error_log("Template CRUD Error: " . $e->getMessage());
-    http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Database error occurred'
+        'message' => 'Database error occurred',
+        'error' => $e->getMessage()
     ]);
 }
 ?>

@@ -1,8 +1,7 @@
 <?php
-/**
- * Get Recent Certificate Activity Log
- * For admin dashboard "Recent Activity" section
- */
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
 require_once '../../config/db.php';
 session_start();
@@ -103,7 +102,8 @@ try {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Failed to load activity log'
+        'message' => 'Failed to load activity log',
+        'error' => $e->getMessage() // For debugging
     ]);
 }
 ?>

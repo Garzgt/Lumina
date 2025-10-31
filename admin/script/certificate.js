@@ -25,45 +25,182 @@ function initCertificate() {
   const closeModalBtn = document.getElementById('closeTemplateModal');
   const cancelTemplateBtn = document.getElementById('cancelTemplate');
   const templateForm = document.getElementById('templateForm');
+  const previewCanvas = document.getElementById('templatePreview'); // MOVED HERE - DECLARE FIRST
   
   templateCampusSelect?.addEventListener('change', () => {
     openTemplateBtn.disabled = !templateCampusSelect.value;
   });
   
   openTemplateBtn?.addEventListener('click', async () => {
-    const campusId = templateCampusSelect.value;
-    if (!campusId) return;
-    
-    // Load existing template
-    try {
-      const res = await fetch(`../api/certificate/get_template.php?campus_id=${campusId}`);
-      const data = await res.json();
-      
-      if (data.success && data.template) {
-        populateTemplateForm(data.template);
-      }
-      
-      document.getElementById('templateCampusId').value = campusId;
-      templateModal.style.display = 'flex';
-    } catch (err) {
-      console.error(err);
-      Swal.fire('Error', 'Failed to load template', 'error');
-    }
+  const campusId = templateCampusSelect.value;
+  if (!campusId) return;
+  
+  Swal.fire({
+    title: 'Loading Template...',
+    allowOutsideClick: false,
+    didOpen: () => Swal.showLoading()
   });
+  
+  try {
+    const res = await fetch(`../api/certificate/get_template.php?campus_id=${campusId}`);
+    const data = await res.json();
+    
+    Swal.close();
+    
+    if (data.success && data.template) {
+      populateTemplateForm(data.template);
+      
+      // Load BLOB images for preview
+      if (data.template.background_image_url) {
+        previewCanvas.innerHTML = `
+          <img src="${data.template.background_image_url}" 
+               style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;"
+               alt="Current Background"
+               onerror="this.parentElement.innerHTML='<div class=\'cert-preview-placeholder\'><i class=\'bi bi-image\'></i><p>Image load error</p></div>'">
+        `;
+        previewCanvas.style.position = 'relative';
+        
+        // Add campus logo badge
+        if (data.template.campus_logo_url) {
+          const campusBadge = document.createElement('div');
+          campusBadge.className = 'preview-campus-logo';
+          campusBadge.style.cssText = 'position: absolute; top: 20px; right: 20px; width: 60px; height: 60px; border: 2px solid white; border-radius: 50%; overflow: hidden; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2);';
+          campusBadge.innerHTML = `<img src="${data.template.campus_logo_url}" style="width: 100%; height: 100%; object-fit: cover;">`;
+          previewCanvas.appendChild(campusBadge);
+        }
+        
+        // Add PSU logo badge
+        if (data.template.psu_logo_url) {
+          const psuBadge = document.createElement('div');
+          psuBadge.className = 'preview-psu-logo';
+          psuBadge.style.cssText = 'position: absolute; top: 20px; left: 20px; width: 60px; height: 60px; border: 2px solid white; border-radius: 50%; overflow: hidden; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2);';
+          psuBadge.innerHTML = `<img src="${data.template.psu_logo_url}" style="width: 100%; height: 100%; object-fit: cover;">`;
+          previewCanvas.appendChild(psuBadge);
+        }
+      } else {
+        previewCanvas.innerHTML = `
+          <div class="cert-preview-placeholder">
+            <i class="bi bi-image"></i>
+            <p>No background image uploaded</p>
+            <small>Upload to preview</small>
+          </div>
+        `;
+      }
+    }
+    
+    document.getElementById('templateCampusId').value = campusId;
+    templateModal.style.display = 'flex';
+    
+  } catch (err) {
+    console.error(err);
+    Swal.close();
+    Swal.fire('Error', 'Failed to load template', 'error');
+  }
+});
   
   closeModalBtn?.addEventListener('click', () => {
     templateModal.style.display = 'none';
+    resetTemplateModal();
   });
   
   cancelTemplateBtn?.addEventListener('click', () => {
     templateModal.style.display = 'none';
+    resetTemplateModal();
   });
   
   templateModal?.addEventListener('click', (e) => {
     if (e.target === templateModal) {
       templateModal.style.display = 'none';
+      resetTemplateModal();
     }
   });
+  
+  function resetTemplateModal() {
+    // Reset form
+    document.getElementById('templateForm')?.reset();
+    
+    // Reset preview to placeholder
+    if (previewCanvas) {
+      previewCanvas.innerHTML = `
+        <div class="cert-preview-placeholder">
+          <i class="bi bi-image"></i>
+          <p>Template preview will appear here</p>
+        </div>
+      `;
+    }
+    
+    // Reset current file indicators
+    document.getElementById('currentBg').textContent = 'None';
+    document.getElementById('currentPsuLogo').textContent = 'Default';
+    document.getElementById('currentCampusLogo').textContent = 'None';
+  }
+  
+  // ══════════════════════════════════════════
+  // TEMPLATE PREVIEW FUNCTIONALITY
+  // ══════════════════════════════════════════
+  
+  const backgroundInput = templateForm?.querySelector('input[name="background_image"]');
+  const campusLogoInput = templateForm?.querySelector('input[name="campus_logo"]');
+  const psuLogoInput = templateForm?.querySelector('input[name="psu_main_logo"]');
+  
+  // Preview background image
+  backgroundInput?.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        previewCanvas.innerHTML = `
+          <img src="${event.target.result}" 
+               style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;"
+               alt="Background Preview">
+        `;
+        previewCanvas.style.position = 'relative';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  
+  // Preview campus logo
+  campusLogoInput?.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        let badge = previewCanvas.querySelector('.preview-campus-logo');
+        if (!badge) {
+          badge = document.createElement('div');
+          badge.className = 'preview-campus-logo';
+          badge.style.cssText = 'position: absolute; top: 20px; right: 20px; width: 60px; height: 60px; border: 2px solid white; border-radius: 50%; overflow: hidden; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2);';
+          previewCanvas.appendChild(badge);
+        }
+        badge.innerHTML = `<img src="${event.target.result}" style="width: 100%; height: 100%; object-fit: cover;">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  
+  // Preview PSU logo
+  psuLogoInput?.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        let badge = previewCanvas.querySelector('.preview-psu-logo');
+        if (!badge) {
+          badge = document.createElement('div');
+          badge.className = 'preview-psu-logo';
+          badge.style.cssText = 'position: absolute; top: 20px; left: 20px; width: 60px; height: 60px; border: 2px solid white; border-radius: 50%; overflow: hidden; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2);';
+          previewCanvas.appendChild(badge);
+        }
+        badge.innerHTML = `<img src="${event.target.result}" style="width: 100%; height: 100%; object-fit: cover;">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  
+  // ══════════════════════════════════════════
+  // TEMPLATE FORM SUBMISSION
+  // ══════════════════════════════════════════
   
   templateForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -82,6 +219,7 @@ function initCertificate() {
       if (data.success) {
         Swal.fire('Success', 'Template saved successfully', 'success');
         templateModal.style.display = 'none';
+        resetTemplateModal();
       } else {
         Swal.fire('Error', data.message || 'Failed to save template', 'error');
       }
@@ -139,6 +277,69 @@ function initCertificate() {
     } catch (err) {
       console.error(err);
       Swal.fire('Error', 'Failed to generate certificates', 'error');
+    }
+  });
+  
+  // ══════════════════════════════════════════
+  // DYNAMIC DEPARTMENT FILTERING BY CAMPUS
+  // ══════════════════════════════════════════
+  
+  const campusSelect = generateForm?.querySelector('select[name="campus_id"]');
+  const departmentSelect = generateForm?.querySelector('select[name="department_id"]');
+  
+  let allDepartments = [];
+  
+  // Store all department options on load
+  if (departmentSelect) {
+    allDepartments = Array.from(departmentSelect.options).map(opt => ({
+      value: opt.value,
+      text: opt.text,
+      campusId: opt.getAttribute('data-campus-id')
+    }));
+  }
+  
+  // Filter departments when campus changes
+  campusSelect?.addEventListener('change', function() {
+    const selectedCampusId = this.value;
+    
+    if (!departmentSelect) return;
+    
+    // Clear current options
+    departmentSelect.innerHTML = '<option value="">All Departments</option>';
+    
+    if (!selectedCampusId) {
+      // Show all departments if "All Campuses" selected
+      allDepartments.forEach(dept => {
+        if (dept.value) {
+          const option = document.createElement('option');
+          option.value = dept.value;
+          option.textContent = dept.text;
+          option.setAttribute('data-campus-id', dept.campusId);
+          departmentSelect.appendChild(option);
+        }
+      });
+    } else {
+      // Show only departments for selected campus
+      const filteredDepts = allDepartments.filter(dept => 
+        dept.campusId === selectedCampusId && dept.value
+      );
+      
+      if (filteredDepts.length > 0) {
+        filteredDepts.forEach(dept => {
+          const option = document.createElement('option');
+          option.value = dept.value;
+          option.textContent = dept.text;
+          option.setAttribute('data-campus-id', dept.campusId);
+          departmentSelect.appendChild(option);
+        });
+      } else {
+        // No departments for this campus
+        const option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'No departments available';
+        option.disabled = true;
+        departmentSelect.appendChild(option);
+      }
     }
   });
   
@@ -394,10 +595,9 @@ function initCertificate() {
     }
   });
   
-  // Bulk Email - REMOVED (optional feature)
-document.getElementById('bulkEmail')?.addEventListener('click', () => {
+  document.getElementById('bulkEmail')?.addEventListener('click', () => {
     Swal.fire('Feature Disabled', 'Email functionality has been disabled', 'info');
-});
+  });
   
   document.getElementById('bulkRevoke')?.addEventListener('click', async () => {
     const ids = Array.from(selectedCerts);
@@ -555,7 +755,8 @@ document.getElementById('bulkEmail')?.addEventListener('click', () => {
             generated: 'stars',
             downloaded: 'download',
             revoked: 'x-circle-fill',
-            emailed: 'envelope'
+            emailed: 'envelope',
+            template: 'palette'
           };
           
           return `
@@ -617,20 +818,24 @@ document.getElementById('bulkEmail')?.addEventListener('click', () => {
   // HELPER FUNCTIONS
   // ══════════════════════════════════════════
   
-  function populateTemplateForm(template) {
-    const form = document.getElementById('templateForm');
-    
-    form.university_name.value = template.university_name || '';
-    form.campus_display_name.value = template.campus_display_name || '';
-    form.certificate_title.value = template.certificate_title || '';
-    form.recognition_intro.value = template.recognition_intro || '';
-    form.campus_head_name.value = template.campus_head_name || '';
-    form.campus_head_title.value = template.campus_head_title || '';
-    form.issuance_location.value = template.issuance_location || '';
-    
-    document.getElementById('currentBg').textContent = template.background_image || 'None';
-    document.getElementById('currentPsuLogo').textContent = template.psu_main_logo || 'Default';
-    document.getElementById('currentCampusLogo').textContent = template.campus_logo || 'None';
-  }
+function populateTemplateForm(template) {
+  const form = document.getElementById('templateForm');
+  
+  form.university_name.value = template.university_name || 'Pampanga State University';
+  form.campus_display_name.value = template.campus_display_name || '';
+  form.certificate_title.value = template.certificate_title || 'CERTIFICATE OF RECOGNITION';
+  form.recognition_intro.value = template.recognition_intro || 'This certificate is presented to';
+  form.campus_head_name.value = template.campus_head_name || '';
+  form.campus_head_title.value = template.campus_head_title || 'Campus Director';
+  form.issuance_location.value = template.issuance_location || '';
+  
+  // Update current file indicators
+  document.getElementById('currentBg').textContent = template.has_background ? 
+    'Uploaded (view in preview)' : 'None';
+  document.getElementById('currentPsuLogo').textContent = template.has_psu_logo ? 
+    'Uploaded (view in preview)' : 'Default';
+  document.getElementById('currentCampusLogo').textContent = template.has_campus_logo ? 
+    'Uploaded (view in preview)' : 'None';
+}
   
 }

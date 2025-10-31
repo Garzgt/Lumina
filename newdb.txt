@@ -203,9 +203,20 @@ CREATE TABLE `certificate_templates` (
   `template_id` int(11) NOT NULL AUTO_INCREMENT,
   `campus_id` int(11) NOT NULL,
   `template_name` varchar(100) DEFAULT NULL,
+  
+  -- File paths (optional - can keep for backward compatibility)
   `background_image` varchar(255) DEFAULT NULL,
+  `background_image_blob` LONGBLOB DEFAULT NULL,
+  `background_image_mime` varchar(50) DEFAULT NULL,
+  
   `psu_main_logo` varchar(255) DEFAULT 'logos/psu-main-logo.png',
+  `psu_main_logo_blob` LONGBLOB DEFAULT NULL,
+  `psu_main_logo_mime` varchar(50) DEFAULT NULL,
+  
   `campus_logo` varchar(255) DEFAULT NULL,
+  `campus_logo_blob` LONGBLOB DEFAULT NULL,
+  `campus_logo_mime` varchar(50) DEFAULT NULL,
+  
   `university_name` varchar(150) DEFAULT 'Pampanga State University',
   `campus_display_name` varchar(100) DEFAULT NULL,
   `certificate_title` varchar(100) DEFAULT 'CERTIFICATE OF RECOGNITION',
@@ -220,7 +231,6 @@ CREATE TABLE `certificate_templates` (
   UNIQUE KEY `campus_id` (`campus_id`),
   FOREIGN KEY (`campus_id`) REFERENCES `campuses`(`campus_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
 
 
 CREATE TABLE `certificates` (

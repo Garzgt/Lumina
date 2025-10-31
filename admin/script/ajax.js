@@ -165,4 +165,17 @@ document.addEventListener('content-loaded', function(e) {
     document.body.appendChild(script);
   }
 
+
+
+  // CERTIFICATE MANAGEMENT PAGE
+  if (e.detail && e.detail.includes('certificate.php')) {
+    document.querySelectorAll('script[data-certificate]').forEach(s => s.remove());
+    const script = document.createElement('script');
+    script.src = '../admin/script/certificate.js';
+    script.setAttribute('data-certificate', '1');
+    document.body.appendChild(script);
+  }
+
+
+
 });

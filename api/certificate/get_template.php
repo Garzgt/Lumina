@@ -1,29 +1,19 @@
 <?php
-/**
- * Get Certificate Template by Campus ID
- * Returns existing template configuration or defaults
- */
-
 require_once '../../config/db.php';
 session_start();
 
 header('Content-Type: application/json');
 
-// Verify admin authentication
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     http_response_code(401);
     echo json_encode(['success' => false, 'message' => 'Unauthorized']);
     exit;
 }
 
-// Get campus ID
-$campusId = isset($_GET['campus_id']) ? intval($_GET['campus_id']) : 0;
+$campusId = intval($_GET['campus_id'] ?? 0);
 
 if ($campusId <= 0) {
-    echo json_encode([
-        'success' => false,
-        'message' => 'Invalid campus ID'
-    ]);
+    echo json_encode(['success' => false, 'message' => 'Invalid campus ID']);
     exit;
 }
 
@@ -33,9 +23,6 @@ try {
             template_id,
             campus_id,
             template_name,
-            background_image,
-            psu_main_logo,
-            campus_logo,
             university_name,
             campus_display_name,
             certificate_title,
@@ -45,47 +32,60 @@ try {
             issuance_location,
             is_active,
             created_at,
-            updated_at
+            updated_at,
+            CASE WHEN background_image_blob IS NOT NULL THEN 1 ELSE 0 END as has_background,
+            CASE WHEN psu_main_logo_blob IS NOT NULL THEN 1 ELSE 0 END as has_psu_logo,
+            CASE WHEN campus_logo_blob IS NOT NULL THEN 1 ELSE 0 END as has_campus_logo,
+            background_image_mime,
+            psu_main_logo_mime,
+            campus_logo_mime
         FROM certificate_templates
-        WHERE campus_id = :campus_id
+        WHERE campus_id = ?
         LIMIT 1
     ";
 
     $stmt = $conn->prepare($sql);
-    $stmt->bindValue(':campus_id', $campusId, PDO::PARAM_INT);
-    $stmt->execute();
-    
-    $template = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt->execute([$campusId]);
+    $template = $stmt->fetch();
 
     if ($template) {
-        // Template exists
+        // Add BLOB image URLs
+        if ($template['has_background']) {
+            $template['background_image_url'] = "../api/certificate/get_template_image.php?campus_id={$campusId}&type=background&t=" . time();
+        }
+        if ($template['has_psu_logo']) {
+            $template['psu_logo_url'] = "../api/certificate/get_template_image.php?campus_id={$campusId}&type=psu_logo&t=" . time();
+        }
+        if ($template['has_campus_logo']) {
+            $template['campus_logo_url'] = "../api/certificate/get_template_image.php?campus_id={$campusId}&type=campus_logo&t=" . time();
+        }
+        
         echo json_encode([
             'success' => true,
             'template' => $template,
             'exists' => true
         ]);
     } else {
-        // No template yet - return defaults with campus info
-        $campusStmt = $conn->prepare("SELECT campus_name FROM campuses WHERE campus_id = :id");
-        $campusStmt->execute([':id' => $campusId]);
-        $campus = $campusStmt->fetch(PDO::FETCH_ASSOC);
+        // No template - return defaults
+        $campusStmt = $conn->prepare("SELECT campus_name FROM campuses WHERE campus_id = ?");
+        $campusStmt->execute([$campusId]);
+        $campus = $campusStmt->fetch();
 
         echo json_encode([
             'success' => true,
             'template' => [
                 'campus_id' => $campusId,
                 'template_name' => $campus ? $campus['campus_name'] . ' Template' : 'New Template',
-                'background_image' => null,
-                'psu_main_logo' => 'logos/psu-main-logo.png',
-                'campus_logo' => null,
                 'university_name' => 'Pampanga State University',
-                'campus_display_name' => $campus ? $campus['campus_name'] : '',
+                'campus_display_name' => $campus['campus_name'] ?? '',
                 'certificate_title' => 'CERTIFICATE OF RECOGNITION',
                 'recognition_intro' => 'This certificate is presented to',
                 'campus_head_name' => '',
                 'campus_head_title' => 'Campus Director',
                 'issuance_location' => '',
-                'is_active' => 1
+                'has_background' => 0,
+                'has_psu_logo' => 0,
+                'has_campus_logo' => 0
             ],
             'exists' => false
         ]);
