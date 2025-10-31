@@ -1,103 +1,556 @@
-.teacher-dashboard {
-  padding-bottom: 2rem;
-  padding-top: 1rem;
+/* ========================================
+   TEACHER DASHBOARD STYLES
+   Unique prefix: teach-dash-
+   Theme: PSU Maroon (#A50000)
+======================================== */
+
+/* Container */
+.teach-dash-container {
+    max-width: 100%;
+    padding: 0;
 }
-.welcome-box {
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 2px 8px rgba(165,0,0,0.07);
-  padding: 2rem 2rem 1.5rem 2rem;
-  margin-bottom: 2rem;
-  text-align: left;
+
+/* Welcome Header */
+.teach-dash-header {
+    background: linear-gradient(135deg, #A50000 0%, #d32f2f 100%);
+    border-radius: 20px;
+    padding: 35px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(165, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
 }
-.welcome-box h2 {
-  font-size: 2.1rem;
-  font-weight: 700;
+
+.teach-dash-header::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
 }
-.welcome-box .lead {
-  font-size: 1.1rem;
-  color: #555;
+
+.teach-dash-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    z-index: 1;
 }
-.btn-maroon {
-  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
-  color: #fff;
-  border: none;
-  font-weight: 600;
-  letter-spacing: .5px;
-  box-shadow: 0 2px 8px rgba(165,0,0,0.07);
+
+.teach-dash-greeting {
+    flex: 1;
+    min-width: 0;
 }
-.btn-maroon:hover, .btn-maroon:focus {
-  background: #7a0000 !important;
-  color: #fff;
+
+.teach-dash-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    margin: 0 0 12px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
-.dashcard {
-  border: none;
-  border-radius: 16px;
-  background: #fff;
-  min-height: 100px;
-  transition: box-shadow .2s;
-  margin-bottom: 0;
+
+.teach-dash-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0;
+    line-height: 1.6;
 }
-.dashcard .icon-circle {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.7rem;
-  box-shadow: 0 2px 8px rgba(165,0,0,0.08);
+
+.teach-dash-action {
+    flex-shrink: 0;
 }
-.dashcard-label {
-  font-size: 1.02rem;
-  color: #888;
-  margin-bottom: 0.2rem;
-  font-weight: 500;
+
+.teach-dash-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    background: white;
+    color: #A50000;
+    padding: 14px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
 }
-.dashcard-value {
-  font-size: 1.7rem;
-  font-weight: 700;
-  color: #A50000;
-  margin: 0;
+
+.teach-dash-upload-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    color: #8b0000;
 }
-.bg-maroon {
-  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
+
+/* Grid Layout */
+.teach-dash-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr 300px;
+    gap: 25px;
 }
-.text-maroon {
-  color: #A50000 !important;
+
+/* Sidebar */
+.teach-dash-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
-.card-header {
-  background: #fff;
-  border-bottom: none;
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: #222;
-  padding-bottom: 0.5rem;
+
+/* Stat Card */
+.teach-dash-stat-card {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+    border: 2px solid #A50000;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 20px rgba(165, 0, 0, 0.15);
 }
-.table th, .table td {
-  vertical-align: middle;
+
+.teach-dash-stat-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 5px 20px rgba(165, 0, 0, 0.3);
 }
-.table th {
-  font-weight: 600;
+
+.teach-dash-stat-content {
+    flex: 1;
+    min-width: 0;
 }
-.table-borderless > :not(caption) > * > * {
-  border-bottom-width: 0;
+
+.teach-dash-stat-label {
+    font-size: 0.85rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
 }
-.list-unstyled li {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
+
+.teach-dash-stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #A50000;
+    line-height: 1;
 }
-.list-unstyled small {
-  font-size: 0.85em;
+
+/* Card Base */
+.teach-dash-last-upload-card,
+.teach-dash-recent-card,
+.teach-dash-ann-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden;
 }
-@media (max-width: 991px) {
-  .dashcard { min-height: 90px; }
-  .teacher-dashboard .row.g-4 > [class^="col-"] { margin-bottom: 1.5rem; }
-  .welcome-box { padding: 1.2rem 1rem 1rem 1rem; }
+
+.teach-dash-card-header {
+    background: linear-gradient(135deg, #fff5f5, #ffe5e5);
+    padding: 18px 25px;
+    border-bottom: 2px solid #ffd5d5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
-@media (max-width: 575px) {
-  .dashcard .icon-circle { width: 36px; height: 36px; font-size: 1.1rem; }
-  .dashcard-value { font-size: 1.1rem !important; }
-  .teacher-dashboard { padding: 0 0.5rem; }
-  .welcome-box h2 { font-size: 1.2rem; }
+
+.teach-dash-card-header i {
+    font-size: 1.4rem;
+    color: #A50000;
+    flex-shrink: 0;
+}
+
+.teach-dash-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #A50000;
+    margin: 0;
+}
+
+.teach-dash-card-body {
+    padding: 25px;
+}
+
+/* Last Upload Info */
+.teach-dash-upload-info {
+    margin-bottom: 20px;
+}
+
+.teach-dash-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.teach-dash-info-row:last-child {
+    border-bottom: none;
+}
+
+.teach-dash-info-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.teach-dash-info-value {
+    font-size: 0.9rem;
+    color: #2c3e50;
+    font-weight: 500;
+    text-align: right;
+}
+
+.teach-dash-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(165, 0, 0, 0.3);
+}
+
+.teach-dash-view-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(165, 0, 0, 0.4);
+    color: white;
+}
+
+/* Upload List */
+.teach-dash-upload-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.teach-dash-upload-item {
+    background: #fafafa;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.teach-dash-upload-item:hover {
+    border-color: #A50000;
+    box-shadow: 0 5px 20px rgba(165, 0, 0, 0.1);
+    transform: translateX(3px);
+}
+
+.teach-dash-upload-number {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.teach-dash-upload-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.teach-dash-upload-subject {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+.teach-dash-upload-date {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.teach-dash-upload-actions {
+    flex-shrink: 0;
+}
+
+.teach-dash-view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #A50000;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.teach-dash-view-link:hover {
+    background: #8b0000;
+    transform: translateY(-2px);
+    color: white;
+}
+
+.teach-dash-na {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* Announcements */
+.teach-dash-ann-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.teach-dash-ann-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.teach-dash-ann-list::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.teach-dash-ann-list::-webkit-scrollbar-thumb {
+    background: #A50000;
+    border-radius: 10px;
+}
+
+.teach-dash-ann-item {
+    background: #fafafa;
+    border-left: 4px solid #A50000;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.teach-dash-ann-item:hover {
+    background: #fff5f5;
+    transform: translateX(3px);
+}
+
+.teach-dash-ann-icon {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #fff5f5, #ffe5e5);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #A50000;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.teach-dash-ann-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.teach-dash-ann-message {
+    font-size: 0.9rem;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.teach-dash-ann-date {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* Empty State */
+.teach-dash-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.teach-dash-empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.teach-dash-empty-state p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .teach-dash-grid {
+        grid-template-columns: 300px 1fr 280px;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 992px) {
+    .teach-dash-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .teach-dash-sidebar {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .teach-dash-stat-card,
+    .teach-dash-last-upload-card {
+        flex: 1;
+    }
+
+    .teach-dash-announcements {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .teach-dash-header {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+
+    .teach-dash-header-content {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .teach-dash-title {
+        font-size: 1.6rem;
+    }
+
+    .teach-dash-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .teach-dash-upload-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+
+    .teach-dash-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .teach-dash-sidebar {
+        flex-direction: column;
+    }
+
+    .teach-dash-upload-item {
+        flex-wrap: wrap;
+    }
+
+    .teach-dash-upload-actions {
+        width: 100%;
+    }
+
+    .teach-dash-view-link {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .teach-dash-header {
+        padding: 25px 15px;
+    }
+
+    .teach-dash-title {
+        font-size: 1.4rem;
+    }
+
+    .teach-dash-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .teach-dash-card-body {
+        padding: 20px 15px;
+    }
+
+    .teach-dash-card-header {
+        padding: 15px;
+    }
+
+    .teach-dash-stat-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .teach-dash-stat-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .teach-dash-stat-value {
+        font-size: 2rem;
+    }
+
+    .teach-dash-upload-item {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .teach-dash-upload-number {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+
+    .teach-dash-upload-subject {
+        font-size: 0.95rem;
+    }
+
+    .teach-dash-ann-item {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .teach-dash-title {
+        font-size: 1.2rem;
+    }
+
+    .teach-dash-card-title {
+        font-size: 1.05rem;
+    }
+
+    .teach-dash-stat-value {
+        font-size: 1.8rem;
+    }
 }

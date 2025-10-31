@@ -7,9 +7,12 @@ $sem_stmt = $conn->query("SELECT * FROM semesters WHERE is_published=1 ORDER BY 
 $sem = $sem_stmt ? $sem_stmt->fetch(PDO::FETCH_ASSOC) : null;
 
 if(!$sem){
-  echo '<div class="alert alert-warning mt-4 shadow-sm text-center p-4">
-          <h5 class="fw-bold text-maroon mb-2">No Active Semester</h5>
-          <p class="mb-0 small">
+  echo '<div class="stud-sub-no-semester">
+          <div class="stud-sub-no-semester-icon">
+            <i class="bi bi-calendar-x"></i>
+          </div>
+          <h5 class="stud-sub-no-semester-title">No Active Semester</h5>
+          <p class="stud-sub-no-semester-text">
             Please check again once the administrator opens a new submission period.
           </p>
         </div>';
@@ -24,125 +27,211 @@ $today = date('Y-m-d');
 $withinWindow = ($today >= $sem['submission_start'] && $today <= $sem['submission_end']);
 ?>
 
-<div class="submission-header mb-4">
-  <h2 class="fw-bold text-maroon mb-1">Submission – Requirements</h2>
-  <p class="mb-1">Semester:
-    <strong><?= htmlspecialchars($sem['semester_name']); ?></strong>
-  </p>
-  <p class="text-muted small mb-4">
-    Allowed window:
-    <?= date("M d, Y", strtotime($sem['submission_start'])); ?> – 
-    <?= date("M d, Y", strtotime($sem['submission_end'])); ?>
-  </p>
+<!-- Submission Page Header -->
+<div class="stud-sub-page-header">
+  <div class="stud-sub-header-content">
+    <div class="stud-sub-header-icon">
+      <i class="bi bi-file-earmark-arrow-up"></i>
+    </div>
+    <div class="stud-sub-header-text">
+      <h2 class="stud-sub-page-title">Submit Your Requirements</h2>
+      <p class="stud-sub-page-subtitle">
+        <i class="bi bi-calendar-event me-2"></i>
+        <strong><?= htmlspecialchars($sem['semester_name']); ?></strong>
+      </p>
+    </div>
+  </div>
+  <div class="stud-sub-deadline-badge">
+    <div class="stud-sub-deadline-label">Submission Window</div>
+    <div class="stud-sub-deadline-dates">
+      <?= date("M d, Y", strtotime($sem['submission_start'])); ?> 
+      <i class="bi bi-arrow-right mx-2"></i>
+      <?= date("M d, Y", strtotime($sem['submission_end'])); ?>
+    </div>
+  </div>
 </div>
 
-<div class="card p-4 shadow-sm submission-card bg-white border-0 rounded-4">
+<!-- Main Submission Container -->
+<div class="stud-sub-main-container">
 <?php if(!$withinWindow): ?>
-  <div class="alert alert-info mb-0 p-4 rounded-3">
-    The submission window will be open from
-    <strong><?= date("M d, Y", strtotime($sem['submission_start'])); ?></strong>
-    to <strong><?= date("M d, Y", strtotime($sem['submission_end'])); ?></strong>.
+  <div class="stud-sub-window-closed">
+    <div class="stud-sub-window-closed-icon">
+      <i class="bi bi-clock-history"></i>
+    </div>
+    <h4 class="stud-sub-window-closed-title">Submission Window Not Active</h4>
+    <p class="stud-sub-window-closed-text">
+      The submission window will be open from
+      <strong><?= date("M d, Y", strtotime($sem['submission_start'])); ?></strong>
+      to <strong><?= date("M d, Y", strtotime($sem['submission_end'])); ?></strong>.
+    </p>
+    <p class="stud-sub-window-closed-note">Please return during the active submission period.</p>
   </div>
 
 <?php else: ?>
-<form id="submissionForm" enctype="multipart/form-data" class="submission-form">
+<form id="submissionForm" enctype="multipart/form-data" class="stud-sub-form">
   <input type="hidden" name="semester_id" value="<?= $sem['semester_id']; ?>">
 
-  <!-- ================= Upload Boxes ================= -->
-  <div class="row g-4">
+  <!-- Step Indicator -->
+  <div class="stud-sub-steps">
+    <div class="stud-sub-step stud-sub-step-active">
+      <div class="stud-sub-step-number">1</div>
+      <div class="stud-sub-step-label">Upload Files</div>
+    </div>
+    <div class="stud-sub-step-line"></div>
+    <div class="stud-sub-step">
+      <div class="stud-sub-step-number">2</div>
+      <div class="stud-sub-step-label">Verify Details</div>
+    </div>
+    <div class="stud-sub-step-line"></div>
+    <div class="stud-sub-step">
+      <div class="stud-sub-step-number">3</div>
+      <div class="stud-sub-step-label">Submit</div>
+    </div>
+  </div>
+
+  <!-- Upload Section Title -->
+  <div class="stud-sub-section-header">
+    <i class="bi bi-cloud-upload stud-sub-section-icon"></i>
+    <h4 class="stud-sub-section-title">Document Uploads</h4>
+    <p class="stud-sub-section-desc">Upload all required documents. Drag and drop or click to browse.</p>
+  </div>
+
+  <!-- Upload Grid -->
+  <div class="stud-sub-upload-grid">
 
     <!-- 1: Grades Screenshot -->
-    <div class="col-lg-6 col-md-12">
-      <label class="form-label fw-semibold">Grades Screenshot <span class="text-danger">*</span></label>
-      <div class="upload-box" id="box-grade">
+    <div class="stud-sub-upload-item">
+      <label class="stud-sub-upload-label">
+        <i class="bi bi-graph-up me-2"></i>Grades Screenshot
+        <span class="stud-sub-required">*</span>
+      </label>
+      <div class="stud-sub-dropzone" id="box-grade">
         <input type="file" name="grade_screenshot" id="file-grade" accept="image/*,.pdf" hidden>
-        <div class="upload-inner text-center" id="inner-grade">
-          <i class="bi bi-cloud-arrow-up display-5 text-maroon"></i>
-          <p class="fw-semibold mb-1">Drag & Drop or Click to Browse</p>
-          <small class="text-muted">Upload a clear table of grades</small>
+        <div class="stud-sub-dropzone-content" id="inner-grade">
+          <div class="stud-sub-dropzone-icon">
+            <i class="bi bi-cloud-arrow-up"></i>
+          </div>
+          <p class="stud-sub-dropzone-title">Drop file here or click to upload</p>
+          <span class="stud-sub-dropzone-hint">Clear table of grades (PNG, JPG, PDF)</span>
         </div>
-        <img id="img-grade" class="preview-img" style="display:none;max-width:100%;max-height:200px;" alt="Preview grades">
+        <img id="img-grade" class="stud-sub-preview-img" style="display:none;" alt="Preview grades">
       </div>
     </div>
 
     <!-- 2: Certificate of Registration -->
-    <div class="col-lg-6 col-md-12">
-      <label class="form-label fw-semibold">Certificate of Registration (COR) <span class="text-danger">*</span></label>
-      <div class="upload-box" id="box-cor">
+    <div class="stud-sub-upload-item">
+      <label class="stud-sub-upload-label">
+        <i class="bi bi-file-earmark-text me-2"></i>Certificate of Registration
+        <span class="stud-sub-required">*</span>
+      </label>
+      <div class="stud-sub-dropzone" id="box-cor">
         <input type="file" name="certificate_of_registration" id="file-cor" accept="image/*,.pdf" hidden>
-        <div class="upload-inner text-center" id="inner-cor">
-          <i class="bi bi-file-earmark-pdf display-5 text-maroon"></i>
-          <p class="fw-semibold mb-1">Drag & Drop or Click to Upload</p>
-          <small class="text-muted">PDF or Image format only</small>
+        <div class="stud-sub-dropzone-content" id="inner-cor">
+          <div class="stud-sub-dropzone-icon">
+            <i class="bi bi-file-earmark-pdf"></i>
+          </div>
+          <p class="stud-sub-dropzone-title">Drop file here or click to upload</p>
+          <span class="stud-sub-dropzone-hint">Official COR document (PNG, JPG, PDF)</span>
         </div>
-        <img id="img-cor" class="preview-img" style="display:none;" alt="Preview COR">
+        <img id="img-cor" class="stud-sub-preview-img" style="display:none;" alt="Preview COR">
       </div>
     </div>
 
     <!-- 3: Student ID -->
-    <div class="col-lg-6 col-md-12">
-      <label class="form-label fw-semibold">Student ID Card <span class="text-danger">*</span></label>
-      <div class="upload-box" id="box-id">
+    <div class="stud-sub-upload-item">
+      <label class="stud-sub-upload-label">
+        <i class="bi bi-person-badge me-2"></i>Student ID Card
+        <span class="stud-sub-required">*</span>
+      </label>
+      <div class="stud-sub-dropzone" id="box-id">
         <input type="file" name="student_id_card" id="file-id" accept="image/*,.pdf" hidden>
-        <div class="upload-inner text-center" id="inner-id">
-          <i class="bi bi-person-badge display-5 text-maroon"></i>
-          <p class="fw-semibold mb-1">Drag & Drop or Click to Upload</p>
-          <small class="text-muted">Upload your University ID</small>
+        <div class="stud-sub-dropzone-content" id="inner-id">
+          <div class="stud-sub-dropzone-icon">
+            <i class="bi bi-person-badge"></i>
+          </div>
+          <p class="stud-sub-dropzone-title">Drop file here or click to upload</p>
+          <span class="stud-sub-dropzone-hint">University ID card (PNG, JPG, PDF)</span>
         </div>
-        <img id="img-id" class="preview-img" style="display:none;" alt="Preview ID">
+        <img id="img-id" class="stud-sub-preview-img" style="display:none;" alt="Preview ID">
       </div>
     </div>
 
     <!-- 4: Formal Picture -->
-    <div class="col-lg-6 col-md-12">
-      <label class="form-label fw-semibold">Formal Picture <span class="text-danger">*</span></label>
-      <div class="upload-box" id="box-pic">
+    <div class="stud-sub-upload-item">
+      <label class="stud-sub-upload-label">
+        <i class="bi bi-image me-2"></i>Formal Picture
+        <span class="stud-sub-required">*</span>
+      </label>
+      <div class="stud-sub-dropzone" id="box-pic">
         <input type="file" name="formal_picture" id="file-pic" accept="image/*" hidden>
-        <div class="upload-inner text-center" id="inner-pic">
-          <i class="bi bi-image display-5 text-maroon"></i>
-          <p class="fw-semibold mb-1">Drag & Drop or Click to Upload</p>
-          <small class="text-muted">1×1 or 2×2 Formal Photo</small>
+        <div class="stud-sub-dropzone-content" id="inner-pic">
+          <div class="stud-sub-dropzone-icon">
+            <i class="bi bi-image"></i>
+          </div>
+          <p class="stud-sub-dropzone-title">Drop file here or click to upload</p>
+          <span class="stud-sub-dropzone-hint">1×1 or 2×2 Formal Photo (PNG, JPG)</span>
         </div>
-        <img id="img-pic" class="preview-img" style="display:none;" alt="Preview Picture">
+        <img id="img-pic" class="stud-sub-preview-img" style="display:none;" alt="Preview Picture">
       </div>
     </div>
 
-  </div> <!-- end row g-4 -->
+  </div> <!-- end upload grid -->
 
-  <!-- ================= Section Input ================= -->
-  <div class="mt-4">
-    <label class="form-label fw-semibold">Section <span class="text-danger">*</span></label>
+  <!-- Section Input -->
+  <div class="stud-sub-section-header mt-5">
+    <i class="bi bi-pencil-square stud-sub-section-icon"></i>
+    <h4 class="stud-sub-section-title">Additional Information</h4>
+  </div>
+
+  <div class="stud-sub-field-group">
+    <label class="stud-sub-field-label">
+      <i class="bi bi-people me-2"></i>Section
+      <span class="stud-sub-required">*</span>
+    </label>
     <input type="text"
-           class="form-control"
+           class="stud-sub-input"
            id="sectionInput"
            name="section"
            maxlength="10"
            placeholder="e.g., A / B / C / D"
            required>
+    <small class="stud-sub-field-hint">Enter your class section</small>
   </div>
 
-  <!-- ================= Reminder and Sample Button ================= -->
-  <div class="alert alert-warning mt-4" style="font-size:1rem;">
-    <b>Reminder:</b> Make sure your uploaded screenshot matches the table below. You can edit the table if the OCR made a mistake.
-    <button type="button" class="btn btn-outline-primary btn-sm ms-2" id="showSampleBtn">
-      <i class="bi bi-image"></i> View Sample Screenshot
+  <!-- Reminder Box -->
+  <div class="stud-sub-reminder-box">
+    <div class="stud-sub-reminder-icon">
+      <i class="bi bi-exclamation-triangle"></i>
+    </div>
+    <div class="stud-sub-reminder-content">
+      <strong>Important Reminder:</strong> Make sure your uploaded screenshot matches the table below. 
+      You can edit the table if the OCR made a mistake.
+    </div>
+    <button type="button" class="stud-sub-sample-btn" id="showSampleBtn">
+      <i class="bi bi-image me-2"></i>View Sample
     </button>
   </div>
 
-  <!-- ================= Detected Grades (Editable Table) ================= -->
-  <div class="mt-4" id="ocrResultTable" style="display:none;">
+  <!-- OCR Result Table -->
+  <div class="stud-sub-ocr-section" id="ocrResultTable" style="display:none;">
     <!-- JS will inject the editable table and GWA here -->
   </div>
 
-  <!-- ================= Remarks & Submit ================= -->
-  <div class="mt-4">
-    <label class="form-label fw-semibold">Remarks (optional)</label>
-    <textarea class="form-control" name="remarks" rows="2" placeholder="Add a note (optional)"></textarea>
+  <!-- Remarks -->
+  <div class="stud-sub-field-group">
+    <label class="stud-sub-field-label">
+      <i class="bi bi-chat-left-text me-2"></i>Remarks (optional)
+    </label>
+    <textarea class="stud-sub-textarea" 
+              name="remarks" 
+              rows="3" 
+              placeholder="Add any additional notes or comments here (optional)"></textarea>
   </div>
 
-  <div class="text-end mt-4">
-    <button type="submit" class="btn btn-maroon px-5 py-2 fw-semibold" id="submitBtn" disabled>
-      <i class="bi bi-cloud-upload me-2"></i>Submit Requirements
+  <!-- Submit Button -->
+  <div class="stud-sub-submit-section">
+    <button type="submit" class="stud-sub-submit-btn" id="submitBtn" disabled>
+      <i class="bi bi-send-check me-2"></i>Submit Requirements
     </button>
   </div>
 </form>
@@ -162,7 +251,6 @@ $withinWindow = ($today >= $sem['submission_start'] && $today <= $sem['submissio
   </div>
 </div>
 
-
 <!-- Sample Screenshot Modal -->
 <div class="modal fade" id="sampleModal" tabindex="-1" aria-labelledby="sampleModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -180,20 +268,34 @@ $withinWindow = ($today >= $sem['submission_start'] && $today <= $sem['submissio
 <?php endif; ?>
 </div>
 
+<!-- Submission Status Preview -->
 <?php if($submission): ?>
-<div class="card mt-4 p-3 shadow-sm">
-  <h6 class="fw-semibold">Submission Status Preview</h6>
-  <p>Status:
-    <span class="badge bg-<?=
-      strtolower($submission['status'])=='approved'?'success':
-      (strtolower($submission['status'])=='rejected'?'danger':'warning')
-    ?>">
-      <?= htmlspecialchars($submission['status']); ?>
-    </span>
-  </p>
-  <p>Date: <?= date("M d, Y", strtotime($submission['created_at'])); ?></p>
-  <?php if (!empty($submission['remarks'])): ?>
-    <p>Admin Remarks: <?= htmlspecialchars($submission['remarks']); ?></p>
-  <?php endif; ?>
+<div class="stud-sub-status-card">
+  <div class="stud-sub-status-header">
+    <i class="bi bi-info-circle me-2"></i>
+    <h5 class="stud-sub-status-title">Your Previous Submission</h5>
+  </div>
+  <div class="stud-sub-status-body">
+    <div class="stud-sub-status-item">
+      <span class="stud-sub-status-label">Status:</span>
+      <span class="stud-sub-status-badge stud-sub-status-<?= strtolower($submission['status']) ?>">
+        <i class="bi bi-<?= 
+          strtolower($submission['status'])=='approved'?'check-circle':
+          (strtolower($submission['status'])=='rejected'?'x-circle':'clock-history')
+        ?> me-1"></i>
+        <?= htmlspecialchars(ucfirst($submission['status'])); ?>
+      </span>
+    </div>
+    <div class="stud-sub-status-item">
+      <span class="stud-sub-status-label">Submitted on:</span>
+      <span class="stud-sub-status-value"><?= date("M d, Y h:i A", strtotime($submission['created_at'])); ?></span>
+    </div>
+    <?php if (!empty($submission['remarks'])): ?>
+    <div class="stud-sub-status-item">
+      <span class="stud-sub-status-label">Admin Remarks:</span>
+      <span class="stud-sub-status-value"><?= htmlspecialchars($submission['remarks']); ?></span>
+    </div>
+    <?php endif; ?>
+  </div>
 </div>
 <?php endif; ?>

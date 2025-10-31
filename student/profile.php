@@ -70,54 +70,182 @@ if ($user && $user['profile_picture_blob']) {
     $mime = $user['profile_picture_mime'] ?: 'image/png';
     $profile_img = 'data:' . $mime . ';base64,' . base64_encode($user['profile_picture_blob']);
 } else {
-    $profile_img = '../admin/img/psu_logo.png'; // fallback image
+    $profile_img = '../admin/img/psu_logo.png';
 }
 ?>
-<div class="profile-header-container">
-  <div class="profile-header mb-4 d-flex align-items-center justify-content-center">
-    <i class="bi bi-person-circle fs-1 text-maroon me-2"></i>
-    <h2 class="fw-bold text-maroon mb-0">My Profile</h2>
+
+<!-- Profile Page Container -->
+<div class="stud-prof-container">
+  
+  <!-- Page Header -->
+  <div class="stud-prof-header">
+    <div class="stud-prof-header-content">
+      <div class="stud-prof-header-icon">
+        <i class="bi bi-person-circle"></i>
+      </div>
+      <div>
+        <h1 class="stud-prof-title">My Profile</h1>
+        <p class="stud-prof-subtitle">Manage your personal information and account security</p>
+      </div>
+    </div>
   </div>
-</div>
-<div class="profile-card">
-  <div class="profile-avatar">
-    <img src="<?= htmlspecialchars($profile_img) ?>" alt="Profile Photo" id="profilePhotoPreview">
-    <form id="profilePhotoForm" enctype="multipart/form-data">
-      <input type="file" name="profile_photo" id="profilePhotoInput" accept="image/*" hidden>
-      <button type="button" class="btn btn-outline-maroon mt-2" id="changePhotoBtn">
-        <i class="bi bi-camera"></i> Change Photo
-      </button>
-    </form>
+
+  <!-- Main Content Grid -->
+  <div class="stud-prof-grid">
+    
+    <!-- LEFT COLUMN: Profile Card -->
+    <div class="stud-prof-sidebar">
+      <div class="stud-prof-card stud-prof-avatar-card">
+        
+        <!-- Avatar Section -->
+        <div class="stud-prof-avatar-section">
+          <div class="stud-prof-avatar-frame">
+            <img src="<?= htmlspecialchars($profile_img) ?>" 
+                 alt="Profile Photo" 
+                 id="profilePhotoPreview" 
+                 class="stud-prof-avatar-img">
+            <div class="stud-prof-avatar-badge">
+              <i class="bi bi-camera-fill"></i>
+            </div>
+          </div>
+          
+          <form id="profilePhotoForm" enctype="multipart/form-data">
+            <input type="file" 
+                   name="profile_photo" 
+                   id="profilePhotoInput" 
+                   accept="image/*" 
+                   hidden>
+            <button type="button" 
+                    class="stud-prof-upload-btn" 
+                    id="changePhotoBtn">
+              <i class="bi bi-cloud-upload me-2"></i>
+              Change Photo
+            </button>
+          </form>
+        </div>
+
+        <!-- User Info -->
+        <div class="stud-prof-user-info">
+          <h3 class="stud-prof-user-name"><?= htmlspecialchars($user['full_name']) ?></h3>
+          <p class="stud-prof-user-email">
+            <i class="bi bi-envelope-fill me-2"></i>
+            <?= htmlspecialchars($user['email']) ?>
+          </p>
+          <p class="stud-prof-user-course">
+            <i class="bi bi-mortarboard-fill me-2"></i>
+            <?= htmlspecialchars($course ?: 'No Course Assigned') ?>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Info & Password -->
+    <div class="stud-prof-main-content">
+      
+      <!-- Personal Information Card -->
+      <div class="stud-prof-card stud-prof-info-card">
+        <div class="stud-prof-card-header">
+          <i class="bi bi-person-vcard-fill"></i>
+          <h2 class="stud-prof-card-title">Personal Information</h2>
+        </div>
+        <div class="stud-prof-card-body">
+          <div class="stud-prof-info-grid">
+            
+            <div class="stud-prof-info-item">
+              <label class="stud-prof-label">
+                <i class="bi bi-person"></i>
+                Full Name
+              </label>
+              <div class="stud-prof-value">
+                <?= htmlspecialchars($user['full_name']) ?>
+              </div>
+            </div>
+
+            <div class="stud-prof-info-item">
+              <label class="stud-prof-label">
+                <i class="bi bi-envelope"></i>
+                Email Address
+              </label>
+              <div class="stud-prof-value">
+                <?= htmlspecialchars($user['email']) ?>
+              </div>
+            </div>
+
+            <div class="stud-prof-info-item stud-prof-full-width">
+              <label class="stud-prof-label">
+                <i class="bi bi-book"></i>
+                Course/Program
+              </label>
+              <div class="stud-prof-value">
+                <?= htmlspecialchars($course ?: 'Not Assigned') ?>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Security / Password Card -->
+      <div class="stud-prof-card stud-prof-security-card">
+        <div class="stud-prof-card-header">
+          <i class="bi bi-shield-lock-fill"></i>
+          <h2 class="stud-prof-card-title">Security Settings</h2>
+        </div>
+        <div class="stud-prof-card-body">
+          <form id="profilePasswordForm" autocomplete="off">
+            
+            <div class="stud-prof-form-row">
+              <div class="stud-prof-form-group">
+                <label class="stud-prof-input-label">
+                  <i class="bi bi-key"></i>
+                  Current Password
+                </label>
+                <input type="password" 
+                       class="stud-prof-input" 
+                       id="oldPassword" 
+                       placeholder="Enter current password" 
+                       autocomplete="off">
+              </div>
+            </div>
+
+            <div class="stud-prof-form-row stud-prof-two-cols">
+              <div class="stud-prof-form-group">
+                <label class="stud-prof-input-label">
+                  <i class="bi bi-lock"></i>
+                  New Password
+                </label>
+                <input type="password" 
+                       class="stud-prof-input" 
+                       id="newPassword" 
+                       placeholder="Min. 6 characters" 
+                       autocomplete="off">
+              </div>
+
+              <div class="stud-prof-form-group">
+                <label class="stud-prof-input-label">
+                  <i class="bi bi-check-circle"></i>
+                  Confirm Password
+                </label>
+                <input type="password" 
+                       class="stud-prof-input" 
+                       id="confirmPassword" 
+                       placeholder="Re-enter new password" 
+                       autocomplete="off">
+              </div>
+            </div>
+
+            <div class="stud-prof-form-actions">
+              <button type="submit" class="stud-prof-save-btn">
+                <i class="bi bi-shield-check me-2"></i>
+                Update Password
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+
   </div>
-  <form class="profile-info" id="profilePasswordForm" autocomplete="off">
-    <div class="mb-3">
-      <label class="form-label">Full Name</label>
-      <input type="text" class="form-control" value="<?= htmlspecialchars($user['full_name']) ?>" readonly>
-    </div>
-    <div class="mb-3">
-      <label class="form-label">Email</label>
-      <input type="email" class="form-control" value="<?= htmlspecialchars($user['email']) ?>" readonly>
-    </div>
-    <div class="mb-3">
-      <label class="form-label">Course</label>
-      <input type="text" class="form-control" value="<?= htmlspecialchars($course) ?>" readonly>
-    </div>
-    <div class="mb-2 mt-4">
-      <label class="form-label">Change Password</label>
-    </div>
-    <div class="row g-2">
-      <div class="col-md-4 mb-2">
-        <input type="password" class="form-control" id="oldPassword" placeholder="Old password" autocomplete="off">
-      </div>
-      <div class="col-md-4 mb-2">
-        <input type="password" class="form-control" id="newPassword" placeholder="New password" autocomplete="off">
-      </div>
-      <div class="col-md-4 mb-2">
-        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm new password" autocomplete="off">
-      </div>
-    </div>
-    <button type="submit" class="btn btn-maroon mt-3" id="saveProfileBtn">
-      <i class="bi bi-save"></i> Save Changes
-    </button>
-  </form>
 </div>

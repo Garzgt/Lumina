@@ -23,13 +23,14 @@ $uploads->execute([$user_id]);
 // ========== TABLE-ONLY AJAX RELOAD SUPPORT ==========
 if (isset($_GET['table_only'])) {
 ?>
-<div class="card-header bg-white fw-semibold border-0 pb-0">
-  <i class="bi bi-clock-history me-2 text-maroon"></i>Recent Grade Uploads
+<div class="teacher-upload-card-header">
+  <i class="bi bi-clock-history"></i>
+  <span>Recent Grade Uploads</span>
 </div>
-<div class="card-body pt-2">
+<div class="teacher-upload-card-body">
   <?php if ($uploads->rowCount() > 0): ?>
-    <div class="table-responsive">
-      <table class="table table-borderless align-middle mb-0">
+    <div class="teacher-upload-table-wrapper">
+      <table class="teacher-upload-table">
         <thead>
           <tr>
             <th>#</th>
@@ -44,30 +45,38 @@ if (isset($_GET['table_only'])) {
         <tbody>
           <?php $i=1; while($r = $uploads->fetch(PDO::FETCH_ASSOC)): ?>
           <tr>
-            <td><?= $i++ ?></td>
-            <td>
+            <td data-label="#"><?= $i++ ?></td>
+            <td data-label="Semester">
               <?php
               $semName = $conn->query("SELECT semester_name FROM semesters WHERE semester_id=".(int)$r['semester_id'])->fetchColumn();
               echo htmlspecialchars($semName);
               ?>
             </td>
-            <td><?= htmlspecialchars($r['subject_name']) ?></td>
-            <td><?= htmlspecialchars($r['section']) ?></td>
-            <td>
+            <td data-label="Subject"><?= htmlspecialchars($r['subject_name']) ?></td>
+            <td data-label="Section"><?= htmlspecialchars($r['section']) ?></td>
+            <td data-label="File">
               <?php if ($r['grade_file']): ?>
-                <a href="../download_grade.php?id=<?= $r['grade_id'] ?>" target="_blank" class="text-maroon"><?= htmlspecialchars($r['grade_file']) ?></a>
+                <a href="../download_grade.php?id=<?= $r['grade_id'] ?>" target="_blank" class="teacher-upload-file-link">
+                  <i class="bi bi-file-earmark-excel"></i>
+                  <?= htmlspecialchars($r['grade_file']) ?>
+                </a>
               <?php else: ?>
-                <span class="text-muted">N/A</span>
+                <span class="teacher-upload-na">N/A</span>
               <?php endif; ?>
             </td>
-            <td><?= date('M d, Y h:i A', strtotime($r['uploaded_at'])) ?></td>
-            <td>
-              <button class="btn btn-sm btn-outline-primary me-1 edit-btn" data-id="<?= $r['grade_id'] ?>">
-                <i class="bi bi-pencil"></i>
-              </button>
-              <button class="btn btn-sm btn-outline-danger delete-btn" data-id="<?= $r['grade_id'] ?>">
-                <i class="bi bi-trash"></i>
-              </button>
+            <td data-label="Uploaded At">
+              <span class="teacher-upload-date"><?= date('M d, Y', strtotime($r['uploaded_at'])) ?></span>
+              <span class="teacher-upload-time"><?= date('h:i A', strtotime($r['uploaded_at'])) ?></span>
+            </td>
+            <td data-label="Actions">
+              <div class="teacher-upload-action-btns">
+                <button class="teacher-upload-btn-edit edit-btn" data-id="<?= $r['grade_id'] ?>" title="Edit">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="teacher-upload-btn-delete delete-btn" data-id="<?= $r['grade_id'] ?>" title="Delete">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </div>
             </td>
           </tr>
           <?php endwhile; ?>
@@ -75,7 +84,10 @@ if (isset($_GET['table_only'])) {
       </table>
     </div>
   <?php else: ?>
-    <div class="text-muted small">No uploads yet.</div>
+    <div class="teacher-upload-empty">
+      <i class="bi bi-inbox"></i>
+      <p>No uploads yet.</p>
+    </div>
   <?php endif; ?>
 </div>
 <?php
@@ -84,53 +96,116 @@ if (isset($_GET['table_only'])) {
 // ========== END TABLE-ONLY AJAX RELOAD SUPPORT ==========
 ?>
 
-<div class="upload-grade-container">
-  <h2 class="fw-bold text-maroon mb-3">Upload Grade File</h2>
-  <div class="card shadow-sm mb-4">
-    <div class="card-body">
+<div class="teacher-upload-container">
+  <!-- Page Header -->
+  <div class="teacher-upload-header">
+    <div class="teacher-upload-title-group">
+      <i class="bi bi-cloud-upload"></i>
+      <h2>Upload Grade File</h2>
+    </div>
+    <p class="teacher-upload-subtitle">Submit official grade records for your handled subjects</p>
+  </div>
+
+  <!-- Upload Form Card -->
+  <div class="teacher-upload-card teacher-upload-form-card">
+    <div class="teacher-upload-card-body">
       <form id="gradeUploadForm" enctype="multipart/form-data" autocomplete="off">
-        <div class="row g-3 align-items-end">
-          <div class="col-md-3">
-            <label for="semester" class="form-label fw-semibold">Semester <span class="text-danger">*</span></label>
-            <select class="form-select" id="semester" name="semester" required>
-              <option value="">Select Semester</option>
-              <?php while($sem = $semesters->fetch(PDO::FETCH_ASSOC)): ?>
-                <option value="<?= $sem['semester_id'] ?>"><?= htmlspecialchars($sem['semester_name']) ?></option>
-              <?php endwhile; ?>
-            </select>
+        <div class="teacher-upload-form-grid">
+          <!-- Semester -->
+          <div class="teacher-upload-form-group">
+            <label for="semester" class="teacher-upload-label">
+              Semester <span class="teacher-upload-required">*</span>
+            </label>
+            <div class="teacher-upload-select-wrapper">
+              <select class="teacher-upload-select" id="semester" name="semester" required>
+                <option value="">Select Semester</option>
+                <?php 
+                $semesters->execute();
+                while($sem = $semesters->fetch(PDO::FETCH_ASSOC)): ?>
+                  <option value="<?= $sem['semester_id'] ?>"><?= htmlspecialchars($sem['semester_name']) ?></option>
+                <?php endwhile; ?>
+              </select>
+              <i class="bi bi-chevron-down teacher-upload-select-icon"></i>
+            </div>
           </div>
-          <div class="col-md-3">
-            <label for="subject" class="form-label fw-semibold">Subject Name <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" id="subject" name="subject" maxlength="100" required placeholder="e.g. MOBDEV 223">
+
+          <!-- Subject Name -->
+          <div class="teacher-upload-form-group">
+            <label for="subject" class="teacher-upload-label">
+              Subject Name <span class="teacher-upload-required">*</span>
+            </label>
+            <input 
+              type="text" 
+              class="teacher-upload-input" 
+              id="subject" 
+              name="subject" 
+              maxlength="100" 
+              required 
+              placeholder="e.g. MOBDEV 223"
+            >
           </div>
-          <div class="col-md-2">
-            <label for="section" class="form-label fw-semibold">Section <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" id="section" name="section" maxlength="50" required placeholder="e.g. B">
+
+          <!-- Section -->
+          <div class="teacher-upload-form-group">
+            <label for="section" class="teacher-upload-label">
+              Section <span class="teacher-upload-required">*</span>
+            </label>
+            <input 
+              type="text" 
+              class="teacher-upload-input" 
+              id="section" 
+              name="section" 
+              maxlength="50" 
+              required 
+              placeholder="e.g. B"
+            >
           </div>
-          <div class="col-md-4">
-            <label for="grade_file" class="form-label fw-semibold">Grade File <span class="text-danger">*</span></label>
-            <input type="file" class="form-control" id="grade_file" name="grade_file" accept=".xlsx,.xls,.pdf" required>
-            <div class="form-text">Accepted: XLSX, XLS, PDF (max 5MB)</div>
+
+          <!-- Grade File -->
+          <div class="teacher-upload-form-group teacher-upload-file-group">
+            <label for="grade_file" class="teacher-upload-label">
+              Grade File <span class="teacher-upload-required">*</span>
+            </label>
+            <div class="teacher-upload-file-input-wrapper">
+              <input 
+                type="file" 
+                class="teacher-upload-file-input" 
+                id="grade_file" 
+                name="grade_file" 
+                accept=".xlsx,.xls,.pdf" 
+                required
+              >
+              <label for="grade_file" class="teacher-upload-file-label">
+                <i class="bi bi-paperclip"></i>
+                <span class="teacher-upload-file-text">Choose file</span>
+              </label>
+            </div>
+            <small class="teacher-upload-hint">Accepted: XLSX, XLS, PDF (max 5MB)</small>
           </div>
         </div>
-        <div class="mt-4 d-flex justify-content-end">
-          <button type="submit" class="btn btn-maroon btn-lg px-4">
-            <i class="bi bi-upload me-2"></i>Upload
+
+        <!-- Submit Button -->
+        <div class="teacher-upload-form-actions">
+          <button type="submit" class="teacher-upload-btn-submit">
+            <i class="bi bi-upload"></i>
+            <span>Upload Grade File</span>
           </button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- Recent Uploads Table -->
   <div id="recentUploadsTable">
-    <div class="card shadow-sm">
-      <div class="card-header bg-white fw-semibold border-0 pb-0">
-        <i class="bi bi-clock-history me-2 text-maroon"></i>Recent Grade Uploads
+    <div class="teacher-upload-card">
+      <div class="teacher-upload-card-header">
+        <i class="bi bi-clock-history"></i>
+        <span>Recent Grade Uploads</span>
       </div>
-      <div class="card-body pt-2">
+      <div class="teacher-upload-card-body">
         <?php if ($uploads->rowCount() > 0): ?>
-          <div class="table-responsive">
-            <table class="table table-borderless align-middle mb-0">
+          <div class="teacher-upload-table-wrapper">
+            <table class="teacher-upload-table">
               <thead>
                 <tr>
                   <th>#</th>
@@ -145,30 +220,38 @@ if (isset($_GET['table_only'])) {
               <tbody>
                 <?php $i=1; while($r = $uploads->fetch(PDO::FETCH_ASSOC)): ?>
                 <tr>
-                  <td><?= $i++ ?></td>
-                  <td>
+                  <td data-label="#"><?= $i++ ?></td>
+                  <td data-label="Semester">
                     <?php
                     $semName = $conn->query("SELECT semester_name FROM semesters WHERE semester_id=".(int)$r['semester_id'])->fetchColumn();
                     echo htmlspecialchars($semName);
                     ?>
                   </td>
-                  <td><?= htmlspecialchars($r['subject_name']) ?></td>
-                  <td><?= htmlspecialchars($r['section']) ?></td>
-                  <td>
+                  <td data-label="Subject"><?= htmlspecialchars($r['subject_name']) ?></td>
+                  <td data-label="Section"><?= htmlspecialchars($r['section']) ?></td>
+                  <td data-label="File">
                     <?php if ($r['grade_file']): ?>
-                      <a href="../download_grade.php?id=<?= $r['grade_id'] ?>" target="_blank" class="text-maroon"><?= htmlspecialchars($r['grade_file']) ?></a>
+                      <a href="../download_grade.php?id=<?= $r['grade_id'] ?>" target="_blank" class="teacher-upload-file-link">
+                        <i class="bi bi-file-earmark-excel"></i>
+                        <?= htmlspecialchars($r['grade_file']) ?>
+                      </a>
                     <?php else: ?>
-                      <span class="text-muted">N/A</span>
+                      <span class="teacher-upload-na">N/A</span>
                     <?php endif; ?>
                   </td>
-                  <td><?= date('M d, Y h:i A', strtotime($r['uploaded_at'])) ?></td>
-                  <td>
-                    <button class="btn btn-sm btn-outline-primary me-1 edit-btn" data-id="<?= $r['grade_id'] ?>">
-                      <i class="bi bi-pencil"></i>
-                    </button>
-                    <button class="btn btn-sm btn-outline-danger delete-btn" data-id="<?= $r['grade_id'] ?>">
-                      <i class="bi bi-trash"></i>
-                    </button>
+                  <td data-label="Uploaded At">
+                    <span class="teacher-upload-date"><?= date('M d, Y', strtotime($r['uploaded_at'])) ?></span>
+                    <span class="teacher-upload-time"><?= date('h:i A', strtotime($r['uploaded_at'])) ?></span>
+                  </td>
+                  <td data-label="Actions">
+                    <div class="teacher-upload-action-btns">
+                      <button class="teacher-upload-btn-edit edit-btn" data-id="<?= $r['grade_id'] ?>" title="Edit">
+                        <i class="bi bi-pencil-square"></i>
+                      </button>
+                      <button class="teacher-upload-btn-delete delete-btn" data-id="<?= $r['grade_id'] ?>" title="Delete">
+                        <i class="bi bi-trash3"></i>
+                      </button>
+                    </div>
                   </td>
                 </tr>
                 <?php endwhile; ?>
@@ -176,7 +259,10 @@ if (isset($_GET['table_only'])) {
             </table>
           </div>
         <?php else: ?>
-          <div class="text-muted small">No uploads yet.</div>
+          <div class="teacher-upload-empty">
+            <i class="bi bi-inbox"></i>
+            <p>No uploads yet.</p>
+          </div>
         <?php endif; ?>
       </div>
     </div>
@@ -187,45 +273,63 @@ if (isset($_GET['table_only'])) {
 <div class="modal fade" id="editGradeModal" tabindex="-1" aria-labelledby="editGradeModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <form id="editGradeForm" enctype="multipart/form-data">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="editGradeModalLabel">Edit Grade Upload</h5>
+      <div class="modal-content teacher-upload-modal">
+        <div class="modal-header teacher-upload-modal-header">
+          <h5 class="modal-title" id="editGradeModalLabel">
+            <i class="bi bi-pencil-square me-2"></i>Edit Grade Upload
+          </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body">
+        <div class="modal-body teacher-upload-modal-body">
           <input type="hidden" name="grade_id" id="edit_grade_id">
-          <div class="mb-3">
-            <label for="edit_subject" class="form-label">Subject Name</label>
-            <input type="text" class="form-control" id="edit_subject" name="subject" required>
+          
+          <div class="teacher-upload-form-group">
+            <label for="edit_subject" class="teacher-upload-label">Subject Name</label>
+            <input type="text" class="teacher-upload-input" id="edit_subject" name="subject" required>
           </div>
-          <div class="mb-3">
-            <label for="edit_section" class="form-label">Section</label>
-            <input type="text" class="form-control" id="edit_section" name="section" required>
+          
+          <div class="teacher-upload-form-group">
+            <label for="edit_section" class="teacher-upload-label">Section</label>
+            <input type="text" class="teacher-upload-input" id="edit_section" name="section" required>
           </div>
-          <div class="mb-3">
-            <label for="edit_semester" class="form-label">Semester</label>
-            <select class="form-select" id="edit_semester" name="semester" required>
-              <?php
-              $semesters2 = $conn->query("SELECT semester_id, semester_name FROM semesters ORDER BY semester_id DESC");
-              while($sem = $semesters2->fetch(PDO::FETCH_ASSOC)): ?>
-                <option value="<?= $sem['semester_id'] ?>"><?= htmlspecialchars($sem['semester_name']) ?></option>
-              <?php endwhile; ?>
-            </select>
+          
+          <div class="teacher-upload-form-group">
+            <label for="edit_semester" class="teacher-upload-label">Semester</label>
+            <div class="teacher-upload-select-wrapper">
+              <select class="teacher-upload-select" id="edit_semester" name="semester" required>
+                <?php
+                $semesters2 = $conn->query("SELECT semester_id, semester_name FROM semesters ORDER BY semester_id DESC");
+                while($sem = $semesters2->fetch(PDO::FETCH_ASSOC)): ?>
+                  <option value="<?= $sem['semester_id'] ?>"><?= htmlspecialchars($sem['semester_name']) ?></option>
+                <?php endwhile; ?>
+              </select>
+              <i class="bi bi-chevron-down teacher-upload-select-icon"></i>
+            </div>
           </div>
-          <div class="mb-3">
-            <label for="edit_grade_file" class="form-label">Replace File (optional)</label>
-            <input type="file" class="form-control" id="edit_grade_file" name="grade_file" accept=".xlsx,.xls,.pdf">
-            <div class="form-text">Leave blank to keep current file.</div>
+          
+          <div class="teacher-upload-form-group">
+            <label for="edit_grade_file" class="teacher-upload-label">Replace File (optional)</label>
+            <div class="teacher-upload-file-input-wrapper">
+              <input type="file" class="teacher-upload-file-input" id="edit_grade_file" name="grade_file" accept=".xlsx,.xls,.pdf">
+              <label for="edit_grade_file" class="teacher-upload-file-label">
+                <i class="bi bi-paperclip"></i>
+                <span class="teacher-upload-file-text">Choose new file</span>
+              </label>
+            </div>
+            <small class="teacher-upload-hint">Leave blank to keep current file.</small>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-maroon">Save Changes</button>
+        <div class="modal-footer teacher-upload-modal-footer">
+          <button type="button" class="teacher-upload-btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="teacher-upload-btn-submit">
+            <i class="bi bi-check-circle"></i>
+            Save Changes
+          </button>
         </div>
       </div>
     </form>
   </div>
 </div>
 
-<!-- Make sure these are at the bottom of your page -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="script/upload.js"></script>

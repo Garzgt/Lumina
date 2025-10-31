@@ -53,133 +53,151 @@ $rank_over_stmt   = $conn->query("SELECT rank_overall FROM achievers WHERE stude
 $rank_dept    = $rank_dept_stmt ? $rank_dept_stmt->fetchColumn() : null;
 $rank_overall = $rank_over_stmt ? $rank_over_stmt->fetchColumn() : null;
 ?>
-<div class="dashboard-header mb-3">
-  <h2 class="fw-bold text-maroon">Dashboard – Overview</h2>
-  <p class="mb-0">Welcome back, <strong><?= htmlspecialchars($_SESSION['full_name']); ?></strong>!</p>
+
+<!-- Dashboard Header -->
+<div class="stud-dash-header">
+    <h1 class="stud-dash-title">
+        <i class="bi bi-speedometer2 me-2"></i>Dashboard Overview
+    </h1>
+    <div class="stud-dash-welcome">
+        Welcome back, <span class="stud-dash-username"><?= htmlspecialchars($_SESSION['full_name']); ?></span>! 
+        Track your academic achievements and stay updated.
+    </div>
 </div>
 
-<!-- ===== SUMMARY CARDS ===== -->
-<div class="dashboard-summary-grid mb-3">
-  <!-- My GWA -->
-  <div>
-    <div class="dash-card position-relative">
-      <div class="icon"><i class="bi bi-graph-up"></i></div>
-      <div class="label">My GWA</div>
-      <h2><?= $gwa ?: '—' ?></h2>
+<!-- Stats Cards Grid -->
+<div class="stud-dash-stats-grid">
+    <!-- GWA Card -->
+    <div class="stud-dash-card">
+        <div class="stud-dash-card-icon">
+            <i class="bi bi-graph-up-arrow"></i>
+        </div>
+        <div class="stud-dash-card-label">General Weighted Average</div>
+        <h2 class="stud-dash-card-value stud-dash-gwa-value"><?= $gwa ?: '—' ?></h2>
     </div>
-  </div>
-  <!-- Submission Status -->
-  <div>
-    <div class="dash-card position-relative">
-      <div class="icon"><i class="bi bi-file-earmark-text"></i></div>
-      <div class="label">Submission Status</div>
-      <?php
-        $badgeColor = 'secondary';
-        switch (strtolower($status_txt)) {
-          case 'approved': $badgeColor = 'success'; break;
-          case 'pending':  $badgeColor = 'warning'; break;
-          case 'rejected': $badgeColor = 'danger';  break;
-        }
-      ?>
-      <span class="badge bg-<?= $badgeColor ?> px-3">
-        <?= htmlspecialchars(ucfirst($status_txt)); ?>
-      </span>
-      <div class="small text-muted">(<?= $status_date; ?>)</div>
+
+    <!-- Submission Status Card -->
+    <div class="stud-dash-card">
+        <div class="stud-dash-card-icon">
+            <i class="bi bi-file-earmark-check"></i>
+        </div>
+        <div class="stud-dash-card-label">Submission Status</div>
+        <?php
+            $badgeClass = 'stud-dash-badge-none';
+            switch (strtolower($status_txt)) {
+                case 'approved': $badgeClass = 'stud-dash-badge-approved'; break;
+                case 'pending':  $badgeClass = 'stud-dash-badge-pending'; break;
+                case 'rejected': $badgeClass = 'stud-dash-badge-rejected'; break;
+            }
+        ?>
+        <span class="stud-dash-status-badge <?= $badgeClass ?>">
+            <?= htmlspecialchars(ucfirst($status_txt)); ?>
+        </span>
+        <div class="stud-dash-card-date">Last updated: <?= $status_date; ?></div>
     </div>
-  </div>
-  <!-- Requirements Progress -->
-  <div>
-    <div class="dash-card position-relative">
-      <div class="icon"><i class="bi bi-list-task"></i></div>
-      <div class="label">Requirements Progress</div>
-      <div class="progress rounded-pill my-2" style="height:8px;">
-        <div class="progress-bar bg-maroon" style="width:<?= $reqProgress; ?>%;"></div>
-      </div>
-      <small class="text-muted"><?= $reqProgress; ?>% Complete</small>
+
+    <!-- Requirements Progress Card -->
+    <div class="stud-dash-card">
+        <div class="stud-dash-card-icon">
+            <i class="bi bi-list-check"></i>
+        </div>
+        <div class="stud-dash-card-label">Requirements Progress</div>
+        <div class="stud-dash-progress-wrapper">
+            <div class="stud-dash-progress-bar">
+                <div class="stud-dash-progress-fill" style="width: <?= $reqProgress; ?>%;"></div>
+            </div>
+            <div class="stud-dash-progress-text"><?= $reqProgress; ?>% Complete</div>
+        </div>
     </div>
-  </div>
-  <!-- Department Rank -->
-  <div>
-    <div class="dash-card position-relative">
-      <div class="icon"><i class="bi bi-mortarboard-fill"></i></div>
-      <div class="label">Department Rank</div>
-      <h5><?= $rank_dept ? "#{$rank_dept}" : '—'; ?></h5>
+
+    <!-- Department Rank Card -->
+    <div class="stud-dash-card">
+        <div class="stud-dash-card-icon">
+            <i class="bi bi-award"></i>
+        </div>
+        <div class="stud-dash-card-label">Department Ranking</div>
+        <div class="stud-dash-rank-display <?= $rank_dept ? '' : 'stud-dash-no-rank' ?>">
+            <?= $rank_dept ? "#{$rank_dept}" : 'Not Ranked' ?>
+        </div>
     </div>
-  </div>
 </div>
 
-<!-- ===== SECOND ROW: 2 CARDS SIDE BY SIDE ===== -->
-<div class="dashboard-row-2 mb-3">
-  <!-- Overall Top 25 Status -->
-  <div>
-    <div class="dash-card position-relative h-100">
-      <div class="icon"><i class="bi bi-stars"></i></div>
-      <div class="label">Overall Top 25 Status</div>
-      <h5><?= $rank_overall ? "#{$rank_overall}" : 'Not Listed'; ?></h5>
+<!-- Second Row: Top 25 Status & Announcements -->
+<div class="stud-dash-row-2col">
+    <!-- Overall Top 25 Status -->
+    <div class="stud-dash-card">
+        <div class="stud-dash-card-icon">
+            <i class="bi bi-trophy-fill"></i>
+        </div>
+        <div class="stud-dash-card-label">Overall Top 25 Status</div>
+        <div class="stud-dash-rank-display <?= $rank_overall ? '' : 'stud-dash-no-rank' ?>">
+            <?= $rank_overall ? "Rank #{$rank_overall}" : 'Not Listed' ?>
+        </div>
     </div>
-  </div>
-  <!-- Announcements -->
-  <div>
-    <div class="dash-card position-relative h-100">
-      <div class="icon position-absolute end-0 top-0 m-3" style="opacity:0.3;">
-        <i class="bi bi-megaphone fs-2"></i>
-      </div>
-      <div class="label mb-1 fw-semibold">Announcements</div>
-      <ul class="dashboard-list mb-0 small">
-        <?php if (count($announcements) > 0): ?>
-          <?php foreach ($announcements as $a): ?>
-            <li>
-              <?= nl2br(htmlspecialchars($a['message'])) ?>
-              <br>
-              <span class="text-muted" style="font-size:0.95em;">
-                <?= date('M d, Y h:i A', strtotime($a['sent_at'])) ?>
-              </span>
-            </li>
-          <?php endforeach; ?>
-        <?php else: ?>
-          <li class="text-muted">No announcements at this time.</li>
-        <?php endif; ?>
-      </ul>
+
+    <!-- Announcements Card -->
+    <div class="stud-dash-announcements-card">
+        <div class="stud-dash-announcements-header">
+            <div class="stud-dash-announcements-title">
+                <i class="bi bi-megaphone-fill stud-dash-announcements-icon"></i>
+                Latest Announcements
+            </div>
+        </div>
+        <div class="stud-dash-announcement-list">
+            <?php if (count($announcements) > 0): ?>
+                <?php foreach ($announcements as $a): ?>
+                    <div class="stud-dash-announcement-item">
+                        <div class="stud-dash-announcement-message">
+                            <?= nl2br(htmlspecialchars($a['message'])) ?>
+                        </div>
+                        <div class="stud-dash-announcement-time">
+                            <i class="bi bi-clock"></i>
+                            <?= date('M d, Y • h:i A', strtotime($a['sent_at'])) ?>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="stud-dash-no-announcements">
+                    <i class="bi bi-inbox fs-3 text-muted mb-2"></i>
+                    <p class="mb-0">No announcements at this time</p>
+                </div>
+            <?php endif; ?>
+        </div>
     </div>
-  </div>
 </div>
 
-<!-- ===== NEXT STEPS / SHORTCUT BLOCKS ===== -->
-<div class="row g-3 mt-4">
-  <!-- 1️⃣ Submit Requirements  -->
-  <div class="col-md-4">
-    <a href="submission.php" class="next-link ajax-link">
-      <div class="dash-card text-center py-4 h-100">
-        <i class="bi bi-cloud-arrow-up text-maroon next-icon"></i>
-        <h6 class="mt-2 fw-semibold">Submit Requirements</h6>
-        <p class="small text-muted mb-0">
-          Upload your grades and COR in the Submission section.
+<!-- Quick Actions Section -->
+<div class="stud-dash-quick-actions">
+    <!-- Submit Requirements -->
+    <a href="submission.php" class="stud-dash-action-card ajax-link">
+        <div class="stud-dash-action-icon">
+            <i class="bi bi-cloud-upload"></i>
+        </div>
+        <h3 class="stud-dash-action-title">Submit Requirements</h3>
+        <p class="stud-dash-action-desc">
+            Upload your grade screenshots, COR, ID, and formal picture
         </p>
-      </div>
     </a>
-  </div>
-  <!-- 2️⃣ Track Your Progress -->
-  <div class="col-md-4">
-    <a href="achievers.php" class="next-link ajax-link">
-      <div class="dash-card text-center py-4 h-100">
-        <i class="bi bi-graph-up-arrow text-maroon next-icon"></i>
-        <h6 class="mt-2 fw-semibold">Track Your Progress</h6>
-        <p class="small text-muted mb-0">
-          Monitor application approvals and rankings here.
+
+    <!-- Track Progress -->
+    <a href="achievers.php" class="stud-dash-action-card ajax-link">
+        <div class="stud-dash-action-icon">
+            <i class="bi bi-bar-chart-line"></i>
+        </div>
+        <h3 class="stud-dash-action-title">Track Your Progress</h3>
+        <p class="stud-dash-action-desc">
+            Monitor your application status and view achiever rankings
         </p>
-      </div>
     </a>
-  </div>
-  <!-- 3️⃣ Stay Informed -->
-  <div class="col-md-4">
-    <a href="notifications.php" class="next-link ajax-link">
-      <div class="dash-card text-center py-4 h-100">
-        <i class="bi bi-bell text-maroon next-icon"></i>
-        <h6 class="mt-2 fw-semibold">Stay Informed</h6>
-        <p class="small text-muted mb-0">
-          Check announcements for deadlines and achievers.
+
+    <!-- View Notifications -->
+    <a href="notifications.php" class="stud-dash-action-card ajax-link">
+        <div class="stud-dash-action-icon">
+            <i class="bi bi-bell"></i>
+        </div>
+        <h3 class="stud-dash-action-title">Stay Informed</h3>
+        <p class="stud-dash-action-desc">
+            Check important updates, deadlines, and announcements
         </p>
-      </div>
     </a>
-  </div>
 </div>

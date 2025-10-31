@@ -1,279 +1,755 @@
-/* =========================
-   LUMINA Teacher Upload CSS
-   ========================= */
+/* ============================================
+   TEACHER UPLOAD PAGE - LUMINA THEME
+   All classes prefixed with: teacher-upload-
+   ============================================ */
 
-/* Container & Headings */
-.upload-grade-container {
-  max-width: 1100px;
+:root {
+  --teacher-upload-maroon: #A50000;
+  --teacher-upload-maroon-dark: #8B0000;
+  --teacher-upload-maroon-light: #C41E3A;
+  --teacher-upload-white: #FFFFFF;
+  --teacher-upload-gray-50: #F9FAFB;
+  --teacher-upload-gray-100: #F3F4F6;
+  --teacher-upload-gray-200: #E5E7EB;
+  --teacher-upload-gray-300: #D1D5DB;
+  --teacher-upload-gray-400: #9CA3AF;
+  --teacher-upload-gray-500: #6B7280;
+  --teacher-upload-gray-600: #4B5563;
+  --teacher-upload-gray-700: #374151;
+  --teacher-upload-gray-800: #1F2937;
+  --teacher-upload-success: #10B981;
+  --teacher-upload-danger: #EF4444;
+  --teacher-upload-warning: #F59E0B;
+  --teacher-upload-info: #3B82F6;
+  --teacher-upload-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --teacher-upload-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --teacher-upload-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --teacher-upload-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --teacher-upload-radius-sm: 0.375rem;
+  --teacher-upload-radius: 0.5rem;
+  --teacher-upload-radius-lg: 0.75rem;
+  --teacher-upload-transition: all 0.2s ease;
+}
+
+/* ============================================
+   CONTAINER & LAYOUT
+   ============================================ */
+
+.teacher-upload-container {
+  max-width: 1400px;
   margin: 0 auto;
-  padding-bottom: 2rem;
-  padding-top: 1rem;
-  background: #faf9f9 !important;
-}
-.upload-grade-container h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #A50000;
-  letter-spacing: 0.5px;
+  padding: 1.5rem;
 }
 
-/* Card Styling */
-.card {
-  border-radius: 16px;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 16px rgba(165,0,0,0.07);
-  border: none;
-  background: #fff;
-  transition: box-shadow 0.2s, transform 0.2s;
-}
-.card:hover {
-  box-shadow: 0 6px 24px rgba(165,0,0,0.13);
-  transform: translateY(-2px) scale(1.01);
-}
-.card-header {
-  background: #fff;
-  border-bottom: none;
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: #222;
-  padding-bottom: 0.5rem;
-  letter-spacing: 0.2px;
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+
+.teacher-upload-header {
+  margin-bottom: 2rem;
 }
 
-/* Buttons */
-.btn-maroon {
-  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
-  color: #fff !important;
-  border: none;
-  font-weight: 600;
-  letter-spacing: .5px;
-  border-radius: 12px !important;
-  box-shadow: 0 4px 16px rgba(165,0,0,0.10);
-  transition: background 0.2s, box-shadow 0.2s;
-}
-.btn-maroon:hover, .btn-maroon:focus {
-  background: #7a0000 !important;
-  color: #fff !important;
-  box-shadow: 0 6px 24px rgba(165,0,0,0.13);
-}
-.card .btn {
-  border-radius: 8px;
-  min-width: 36px;
-  min-height: 36px;
-  padding: 0;
-  font-size: 1.1rem;
-  display: inline-flex;
+.teacher-upload-title-group {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  transition: background 0.15s;
-}
-.card .btn:focus {
-  outline: 2px solid #A50000;
-  outline-offset: 2px;
-}
-.card .btn-outline-primary {
-  border: 1.5px solid #A50000;
-  color: #A50000;
-  background: #fff;
-}
-.card .btn-outline-primary:hover, .card .btn-outline-primary:focus {
-  background: #A50000;
-  color: #fff;
-}
-.card .btn-outline-secondary {
-  border: 1.5px solid #888;
-  color: #888;
-  background: #fff;
-}
-.card .btn-outline-secondary:hover, .card .btn-outline-secondary:focus {
-  background: #888;
-  color: #fff;
-}
-.card .btn-outline-danger {
-  border: 1.5px solid #A50000;
-  color: #A50000;
-  background: #fff;
-}
-.card .btn-outline-danger:hover, .card .btn-outline-danger:focus {
-  background: #A50000;
-  color: #fff;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
-/* File Input Styling */
-input[type="file"].form-control {
-  padding: 0.45rem 0.75rem;
-  background: #f9f9f9;
-  border-radius: 8px;
-  border: 1.5px solid #eee;
-}
-input[type="file"].form-control:focus {
-  border-color: #A50000;
-  background: #fff;
+.teacher-upload-title-group i {
+  font-size: 2rem;
+  color: var(--teacher-upload-maroon);
 }
 
-/* Form & Table */
-.form-label {
-  font-weight: 600;
-  color: #A50000;
-  letter-spacing: 0.2px;
-}
-.form-control:focus {
-  border-color: #A50000;
-  box-shadow: 0 0 0 0.2rem rgba(165,0,0,.08);
-}
-.table th, .table td {
-  vertical-align: middle;
-  font-size: 1rem;
-}
-.table th {
-  font-weight: 600;
-  color: #A50000;
-  background: #f9f9f9;
-  border-bottom: 2px solid #eee;
-}
-.table-borderless > :not(caption) > * > * {
-  border-bottom-width: 0;
-}
-.table a.text-maroon {
-  color: #A50000;
-  font-weight: 500;
-  text-decoration: underline;
-}
-.table a.text-maroon:hover {
-  color: #7a0000;
-}
-.table tbody tr:hover {
-  background: #fff3f3;
-  transition: background 0.15s;
-}
-
-/* Modal Styling */
-.modal-content {
-  border-radius: 18px;
-  border: none;
-  box-shadow: 0 4px 32px rgba(165,0,0,0.10);
-  overflow: hidden;
-  animation: fadeInScale 0.25s;
-}
-@keyframes fadeInScale {
-  from { opacity: 0; transform: scale(0.95);}
-  to { opacity: 1; transform: scale(1);}
-}
-.modal-header {
-  border-bottom: none;
-  background: #A50000;
-  color: #fff;
-  border-radius: 18px 18px 0 0;
-  padding-top: 1.2rem;
-  padding-bottom: 1.2rem;
-}
-.modal-title {
+.teacher-upload-title-group h2 {
+  font-size: 1.875rem;
   font-weight: 700;
-  letter-spacing: 0.2px;
+  color: var(--teacher-upload-gray-800);
+  margin: 0;
+}
+
+.teacher-upload-subtitle {
+  color: var(--teacher-upload-gray-600);
+  font-size: 0.95rem;
+  margin: 0;
+  padding-left: 2.75rem;
+}
+
+/* ============================================
+   CARD COMPONENTS
+   ============================================ */
+
+.teacher-upload-card {
+  background: var(--teacher-upload-white);
+  border-radius: var(--teacher-upload-radius-lg);
+  box-shadow: var(--teacher-upload-shadow);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--teacher-upload-gray-200);
+}
+
+.teacher-upload-form-card {
+  border: 2px solid var(--teacher-upload-gray-200);
+  box-shadow: var(--teacher-upload-shadow-md);
+}
+
+.teacher-upload-card-header {
+  background: linear-gradient(135deg, var(--teacher-upload-maroon), var(--teacher-upload-maroon-dark));
+  color: var(--teacher-upload-white);
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 3px solid var(--teacher-upload-maroon-dark);
+}
+
+.teacher-upload-card-header i {
   font-size: 1.25rem;
 }
-.btn-close {
-  filter: invert(1) grayscale(1) brightness(2);
-  opacity: 0.8;
+
+.teacher-upload-card-body {
+  padding: 1.5rem;
 }
-.modal-body {
-  background: #fff;
-  padding: 2rem 1.5rem 1.5rem 1.5rem;
+
+/* ============================================
+   FORM GRID & GROUPS
+   ============================================ */
+
+.teacher-upload-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
 }
-.modal-body .form-label {
-  color: #A50000;
+
+.teacher-upload-file-group {
+  grid-column: 1 / -1;
+}
+
+.teacher-upload-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ============================================
+   LABELS & INPUTS
+   ============================================ */
+
+.teacher-upload-label {
   font-weight: 600;
-  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--teacher-upload-gray-700);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
-.modal-body .form-control,
-.modal-body .form-select {
-  border-radius: 8px;
+
+.teacher-upload-required {
+  color: var(--teacher-upload-danger);
+  font-size: 1.1rem;
+}
+
+.teacher-upload-input,
+.teacher-upload-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--teacher-upload-gray-300);
+  border-radius: var(--teacher-upload-radius);
+  font-size: 0.95rem;
+  transition: var(--teacher-upload-transition);
+  background: var(--teacher-upload-white);
+  color: var(--teacher-upload-gray-800);
+}
+
+.teacher-upload-input:focus,
+.teacher-upload-select:focus {
+  outline: none;
+  border-color: var(--teacher-upload-maroon);
+  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
+}
+
+.teacher-upload-input::placeholder {
+  color: var(--teacher-upload-gray-400);
+}
+
+/* ============================================
+   SELECT DROPDOWN
+   ============================================ */
+
+.teacher-upload-select-wrapper {
+  position: relative;
+}
+
+.teacher-upload-select {
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.teacher-upload-select-icon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--teacher-upload-gray-500);
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   FILE INPUT
+   ============================================ */
+
+.teacher-upload-file-input-wrapper {
+  position: relative;
+}
+
+.teacher-upload-file-input {
+  position: absolute;
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.teacher-upload-file-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--teacher-upload-gray-300);
+  border-radius: var(--teacher-upload-radius);
+  background: var(--teacher-upload-gray-50);
+  cursor: pointer;
+  transition: var(--teacher-upload-transition);
+  color: var(--teacher-upload-gray-700);
+  font-weight: 500;
+}
+
+.teacher-upload-file-label i {
+  font-size: 1.25rem;
+  color: var(--teacher-upload-maroon);
+}
+
+.teacher-upload-file-label:hover {
+  background: var(--teacher-upload-white);
+  border-color: var(--teacher-upload-maroon);
+}
+
+.teacher-upload-file-input:focus + .teacher-upload-file-label {
+  outline: 2px solid var(--teacher-upload-maroon);
+  outline-offset: 2px;
+}
+
+.teacher-upload-hint {
+  color: var(--teacher-upload-gray-500);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.teacher-upload-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--teacher-upload-gray-200);
+}
+
+.teacher-upload-btn-submit {
+  background: var(--teacher-upload-maroon);
+  color: var(--teacher-upload-white);
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: var(--teacher-upload-radius);
+  font-weight: 600;
   font-size: 1rem;
-  padding: 0.7rem 1rem;
-  border: 1.5px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: var(--teacher-upload-transition);
+  box-shadow: var(--teacher-upload-shadow);
+}
+
+.teacher-upload-btn-submit:hover {
+  background: var(--teacher-upload-maroon-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--teacher-upload-shadow-md);
+}
+
+.teacher-upload-btn-submit:active {
+  transform: translateY(0);
+}
+
+.teacher-upload-btn-submit i {
+  font-size: 1.1rem;
+}
+
+.teacher-upload-btn-secondary {
+  background: var(--teacher-upload-gray-200);
+  color: var(--teacher-upload-gray-700);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--teacher-upload-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--teacher-upload-transition);
+}
+
+.teacher-upload-btn-secondary:hover {
+  background: var(--teacher-upload-gray-300);
+}
+
+/* ============================================
+   TABLE
+   ============================================ */
+
+.teacher-upload-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--teacher-upload-radius);
+  border: 1px solid var(--teacher-upload-gray-200);
+}
+
+.teacher-upload-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.teacher-upload-table thead {
+  background: var(--teacher-upload-gray-100);
+}
+
+.teacher-upload-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--teacher-upload-gray-700);
+  border-bottom: 2px solid var(--teacher-upload-gray-300);
+  white-space: nowrap;
+}
+
+.teacher-upload-table tbody tr {
+  border-bottom: 1px solid var(--teacher-upload-gray-200);
+  transition: var(--teacher-upload-transition);
+}
+
+.teacher-upload-table tbody tr:hover {
+  background: var(--teacher-upload-gray-50);
+}
+
+.teacher-upload-table td {
+  padding: 1rem;
+  color: var(--teacher-upload-gray-700);
+  vertical-align: middle;
+}
+
+.teacher-upload-table td:first-child {
+  font-weight: 600;
+  color: var(--teacher-upload-gray-800);
+}
+
+/* ============================================
+   TABLE CONTENT STYLES
+   ============================================ */
+
+.teacher-upload-file-link {
+  color: var(--teacher-upload-maroon);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--teacher-upload-transition);
+}
+
+.teacher-upload-file-link:hover {
+  color: var(--teacher-upload-maroon-dark);
+  text-decoration: underline;
+}
+
+.teacher-upload-file-link i {
+  font-size: 1.1rem;
+}
+
+.teacher-upload-na {
+  color: var(--teacher-upload-gray-400);
+  font-style: italic;
+}
+
+.teacher-upload-date {
+  display: block;
+  font-weight: 600;
+  color: var(--teacher-upload-gray-800);
+}
+
+.teacher-upload-time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--teacher-upload-gray-500);
+  margin-top: 0.125rem;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+
+.teacher-upload-action-btns {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.teacher-upload-btn-edit,
+.teacher-upload-btn-delete {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  border-radius: var(--teacher-upload-radius-sm);
+  background: transparent;
+  cursor: pointer;
+  transition: var(--teacher-upload-transition);
+  font-size: 1rem;
+}
+
+.teacher-upload-btn-edit {
+  border-color: var(--teacher-upload-info);
+  color: var(--teacher-upload-info);
+}
+
+.teacher-upload-btn-edit:hover {
+  background: var(--teacher-upload-info);
+  color: var(--teacher-upload-white);
+}
+
+.teacher-upload-btn-delete {
+  border-color: var(--teacher-upload-danger);
+  color: var(--teacher-upload-danger);
+}
+
+.teacher-upload-btn-delete:hover {
+  background: var(--teacher-upload-danger);
+  color: var(--teacher-upload-white);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.teacher-upload-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--teacher-upload-gray-500);
+}
+
+.teacher-upload-empty i {
+  font-size: 3rem;
+  color: var(--teacher-upload-gray-300);
   margin-bottom: 1rem;
 }
-.modal-footer {
-  border-top: none;
-  background: #f8f8f8;
-  border-radius: 0 0 18px 18px;
+
+.teacher-upload-empty p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ============================================
+   MODAL CUSTOMIZATION
+   ============================================ */
+
+.teacher-upload-modal .modal-content {
+  border: none;
+  border-radius: var(--teacher-upload-radius-lg);
+  box-shadow: var(--teacher-upload-shadow-lg);
+}
+
+.teacher-upload-modal-header {
+  background: linear-gradient(135deg, var(--teacher-upload-maroon), var(--teacher-upload-maroon-dark));
+  color: var(--teacher-upload-white);
+  border-bottom: none;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--teacher-upload-radius-lg) var(--teacher-upload-radius-lg) 0 0;
+}
+
+.teacher-upload-modal-header .modal-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.teacher-upload-modal-header .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+.teacher-upload-modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+.teacher-upload-modal-body {
+  padding: 1.5rem;
+}
+
+.teacher-upload-modal-body .teacher-upload-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.teacher-upload-modal-body .teacher-upload-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.teacher-upload-modal-footer {
+  background: var(--teacher-upload-gray-50);
+  border-top: 1px solid var(--teacher-upload-gray-200);
   padding: 1rem 1.5rem;
-}
-.modal .btn-maroon {
-  min-width: 120px;
-  font-size: 1.08rem;
-  border-radius: 8px;
-  padding: 0.6rem 1.2rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
 }
 
-/* SweetAlert2 Customization for Maroon Theme */
-.swal2-popup {
-  border-radius: 16px !important;
-  font-family: inherit !important;
-  animation: fadeInScale 0.25s;
-}
-.swal2-title {
-  color: #A50000 !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.2px;
-}
-.swal2-styled.swal2-confirm {
-  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%) !important;
-  color: #fff !important;
-  font-weight: 600 !important;
-  border-radius: 8px !important;
-  min-width: 100px;
-}
-.swal2-styled.swal2-cancel {
-  background: #fff !important;
-  color: #A50000 !important;
-  border: 1.5px solid #A50000 !important;
-  font-weight: 600 !important;
-  border-radius: 8px !important;
-  min-width: 100px;
-}
-.swal2-icon.swal2-warning {
-  border-color: #A50000 !important;
-  color: #A50000 !important;
-}
-.swal2-icon.swal2-success {
-  border-color: #198754 !important;
-  color: #198754 !important;
-}
-.swal2-icon.swal2-error {
-  border-color: #A50000 !important;
-  color: #A50000 !important;
-}
-.swal2-popup .swal2-actions {
-  margin-top: 1.9em !important;
-}
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
 
-/* Responsive Design */
-@media (max-width: 991px) {
-  .upload-grade-container { padding: 0 1rem; }
-  .card { margin-bottom: 1rem; }
-}
-@media (max-width: 575px) {
-  .upload-grade-container { padding: 0 0.5rem; }
-  .card { padding: 0.5rem; }
-  .card-header { font-size: 1rem; }
-  .table th, .table td { font-size: 0.95rem; }
-  .card .btn { min-width: 32px; min-height: 32px; font-size: 1rem; }
-  .modal-content { border-radius: 10px; }
-  .modal-body { padding: 1rem 0.5rem 0.5rem 0.5rem; }
-  .modal-footer { padding: 0.7rem 0.5rem; }
-}
-@media (max-width: 400px) {
-  .table th, .table td { font-size: 0.85rem; }
-}
-
-.modal-dialog {
-  margin-top: 2.5rem !important;
-  margin-bottom: 2.5rem !important;
-}
-@media (max-width: 575px) {
-  .modal-dialog {
-    margin-top: 1.2rem !important;
-    margin-bottom: 1.2rem !important;
+@media (max-width: 992px) {
+  .teacher-upload-container {
+    padding: 1.25rem;
   }
+
+  .teacher-upload-title-group h2 {
+    font-size: 1.5rem;
+  }
+
+  .teacher-upload-title-group i {
+    font-size: 1.75rem;
+  }
+
+  .teacher-upload-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-upload-table th,
+  .teacher-upload-table td {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .teacher-upload-container {
+    padding: 1rem;
+  }
+
+  .teacher-upload-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .teacher-upload-title-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .teacher-upload-subtitle {
+    padding-left: 0;
+  }
+
+  .teacher-upload-card-body {
+    padding: 1rem;
+  }
+
+  .teacher-upload-form-actions {
+    flex-direction: column;
+  }
+
+  .teacher-upload-btn-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Mobile Table - Card View */
+  .teacher-upload-table {
+    border: 0;
+  }
+
+  .teacher-upload-table thead {
+    display: none;
+  }
+
+  .teacher-upload-table tbody tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid var(--teacher-upload-gray-200);
+    border-radius: var(--teacher-upload-radius);
+    overflow: hidden;
+  }
+
+  .teacher-upload-table tbody tr:hover {
+    background: var(--teacher-upload-white);
+    box-shadow: var(--teacher-upload-shadow);
+  }
+
+  .teacher-upload-table td {
+    display: block;
+    text-align: right;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--teacher-upload-gray-100);
+  }
+
+  .teacher-upload-table td:last-child {
+    border-bottom: none;
+  }
+
+  .teacher-upload-table td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: 600;
+    color: var(--teacher-upload-gray-700);
+  }
+
+  .teacher-upload-table td:first-child {
+    background: var(--teacher-upload-maroon);
+    color: var(--teacher-upload-white);
+    font-weight: 700;
+  }
+
+  .teacher-upload-table td:first-child::before {
+    color: var(--teacher-upload-white);
+  }
+
+  .teacher-upload-action-btns {
+    justify-content: flex-end;
+  }
+
+  .teacher-upload-date,
+  .teacher-upload-time {
+    display: inline;
+  }
+
+  .teacher-upload-time::before {
+    content: " • ";
+    margin: 0 0.25rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - SMALL MOBILE
+   ============================================ */
+
+@media (max-width: 480px) {
+  .teacher-upload-title-group h2 {
+    font-size: 1.25rem;
+  }
+
+  .teacher-upload-card-header {
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+  }
+
+  .teacher-upload-input,
+  .teacher-upload-select {
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .teacher-upload-btn-submit {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .teacher-upload-table td {
+    padding: 0.625rem 0.875rem;
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  .teacher-upload-form-card,
+  .teacher-upload-action-btns,
+  .teacher-upload-btn-edit,
+  .teacher-upload-btn-delete {
+    display: none !important;
+  }
+
+  .teacher-upload-card {
+    box-shadow: none;
+    border: 1px solid var(--teacher-upload-gray-300);
+  }
+
+  .teacher-upload-table {
+    font-size: 0.85rem;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.teacher-upload-input:focus-visible,
+.teacher-upload-select:focus-visible,
+.teacher-upload-btn-submit:focus-visible,
+.teacher-upload-btn-edit:focus-visible,
+.teacher-upload-btn-delete:focus-visible {
+  outline: 3px solid var(--teacher-upload-maroon);
+  outline-offset: 2px;
+}
+
+/* Screen reader only */
+.teacher-upload-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================
+   LOADING & TRANSITIONS
+   ============================================ */
+
+.teacher-upload-loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.teacher-upload-loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 3px solid var(--teacher-upload-gray-300);
+  border-top-color: var(--teacher-upload-maroon);
+  border-radius: 50%;
+  animation: teacher-upload-spin 0.6s linear infinite;
+}
+
+@keyframes teacher-upload-spin {
+  to { transform: rotate(360deg); }
 }

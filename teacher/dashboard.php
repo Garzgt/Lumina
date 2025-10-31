@@ -38,148 +38,162 @@ $ann = $conn->query("
 ");
 ?>
 
-<div class="teacher-dashboard container-fluid py-4">
-  <div class="row mb-4">
-    <div class="col-12">
-      <div class="bg-maroon text-white rounded-4 p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between shadow-sm">
-        <div>
-          <h2 class="fw-bold mb-1">Welcome, <?= htmlspecialchars($_SESSION['full_name'] ?? 'Teacher') ?>!</h2>
-          <p class="mb-0 fs-5">This is your grade upload portal. Please upload your official grade files for the subjects you handle each semester.</p>
-        </div>
-        <div class="mt-3 mt-md-0">
-          <a href="upload.php" class="btn btn-light text-maroon fw-bold shadow-sm px-3 py-2 ajax-link" style="font-size:1.1rem;">
-            <i class="bi bi-upload me-2"></i>Upload Grade File
-          </a>
-        </div>
+<!-- Teacher Dashboard Container -->
+<div class="teach-dash-container">
+  
+  <!-- Welcome Header -->
+  <div class="teach-dash-header">
+    <div class="teach-dash-header-content">
+      <div class="teach-dash-greeting">
+        <h1 class="teach-dash-title">Welcome Back, <?= htmlspecialchars($_SESSION['full_name'] ?? 'Teacher') ?>!</h1>
+        <p class="teach-dash-subtitle">
+          <i class="bi bi-info-circle me-2"></i>
+          Upload and manage official grade files for the subjects you handle each semester.
+        </p>
+      </div>
+      <div class="teach-dash-action">
+        <a href="upload.php" class="teach-dash-upload-btn ajax-link">
+          <i class="bi bi-cloud-upload me-2"></i>
+          Upload Grade File
+        </a>
       </div>
     </div>
   </div>
 
-  <div class="row g-4">
-    <!-- Grade Files Uploaded Card -->
-    <div class="col-12 col-md-4">
-      <div class="card border-0 shadow-sm rounded-4 mb-4">
-        <div class="card-body d-flex align-items-center">
-          <div class="icon-circle bg-maroon text-white me-3 fs-3">
-            <i class="bi bi-upload"></i>
-          </div>
-          <div>
-            <div class="text-muted small">Grade Files Uploaded</div>
-            <div class="fs-2 fw-bold"><?= $gradeFilesUploaded ?></div>
-          </div>
+  <!-- Stats & Content Grid -->
+  <div class="teach-dash-grid">
+    
+    <!-- Left Column: Stats Cards -->
+    <div class="teach-dash-sidebar">
+      
+      <!-- Total Uploads Card -->
+      <div class="teach-dash-stat-card">
+        <div class="teach-dash-stat-icon">
+          <i class="bi bi-file-earmark-spreadsheet"></i>
+        </div>
+        <div class="teach-dash-stat-content">
+          <div class="teach-dash-stat-label">Grade Files Uploaded</div>
+          <div class="teach-dash-stat-value"><?= $gradeFilesUploaded ?></div>
         </div>
       </div>
+
       <!-- Last Upload Card -->
-      <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-body">
-          <div class="d-flex align-items-center mb-2">
-            <div class="icon-circle bg-maroon text-white me-2 fs-5">
-              <i class="bi bi-file-earmark-arrow-up"></i>
-            </div>
-            <div class="fw-semibold">Your Last Upload</div>
-          </div>
+      <div class="teach-dash-last-upload-card">
+        <div class="teach-dash-card-header">
+          <i class="bi bi-clock-history"></i>
+          <h3 class="teach-dash-card-title">Your Last Upload</h3>
+        </div>
+        <div class="teach-dash-card-body">
           <?php if ($lastUpload): ?>
-            <div>
-              <div class="mb-1"><span class="fw-semibold">Subject:</span> <?= htmlspecialchars($lastUpload['subject_name']) ?></div>
-              <div class="mb-1"><span class="fw-semibold">Date:</span> <?= date('M d, Y h:i A', strtotime($lastUpload['uploaded_at'])) ?></div>
-              <div>
-                <a href="../download_grade.php?id=<?= $lastUpload['grade_id'] ?>" target="_blank" class="btn btn-sm btn-outline-maroon px-3">
-                  <i class="bi bi-eye"></i> View File
-                </a>
+            <div class="teach-dash-upload-info">
+              <div class="teach-dash-info-row">
+                <span class="teach-dash-info-label">Subject:</span>
+                <span class="teach-dash-info-value"><?= htmlspecialchars($lastUpload['subject_name']) ?></span>
+              </div>
+              <div class="teach-dash-info-row">
+                <span class="teach-dash-info-label">Date:</span>
+                <span class="teach-dash-info-value"><?= date('M d, Y', strtotime($lastUpload['uploaded_at'])) ?></span>
+              </div>
+              <div class="teach-dash-info-row">
+                <span class="teach-dash-info-label">Time:</span>
+                <span class="teach-dash-info-value"><?= date('h:i A', strtotime($lastUpload['uploaded_at'])) ?></span>
               </div>
             </div>
+            <a href="../download_grade.php?id=<?= $lastUpload['grade_id'] ?>" 
+               target="_blank" 
+               class="teach-dash-view-btn">
+              <i class="bi bi-eye me-2"></i>View File
+            </a>
           <?php else: ?>
-            <div class="text-muted small">No uploads yet.</div>
+            <div class="teach-dash-empty-state">
+              <i class="bi bi-inbox"></i>
+              <p>No uploads yet</p>
+            </div>
           <?php endif; ?>
         </div>
       </div>
+
     </div>
 
-    <!-- Recent Grade Uploads -->
-    <div class="col-12 col-md-5">
-      <div class="card border-0 shadow-sm rounded-4 h-100">
-        <div class="card-header bg-white fw-semibold border-0 pb-0 fs-5">
-          <i class="bi bi-clock-history me-2 text-maroon"></i>Recent Grade Uploads
+    <!-- Middle Column: Recent Uploads -->
+    <div class="teach-dash-main-content">
+      <div class="teach-dash-recent-card">
+        <div class="teach-dash-card-header">
+          <i class="bi bi-list-ul"></i>
+          <h3 class="teach-dash-card-title">Recent Grade Uploads</h3>
         </div>
-        <div class="card-body pt-2">
+        <div class="teach-dash-card-body">
           <?php if ($recentUploads->rowCount() > 0): ?>
-            <div class="table-responsive">
-              <table class="table table-borderless align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Subject</th>
-                    <th>File</th>
-                    <th>Uploaded At</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php $i=1; while($r = $recentUploads->fetch(PDO::FETCH_ASSOC)): ?>
-                  <tr>
-                    <td><?= $i++ ?></td>
-                    <td><?= htmlspecialchars($r['subject_name']) ?></td>
-                    <td>
-                      <?php if ($r['grade_file']): ?>
-                        <a href="../download_grade.php?id=<?= $r['grade_id'] ?>" target="_blank" class="text-maroon fw-semibold">View</a>
-                      <?php else: ?>
-                        <span class="text-muted">N/A</span>
-                      <?php endif; ?>
-                    </td>
-                    <td><?= date('M d, Y h:i A', strtotime($r['uploaded_at'])) ?></td>
-                  </tr>
-                  <?php endwhile; ?>
-                </tbody>
-              </table>
+            <div class="teach-dash-upload-list">
+              <?php $i=1; while($r = $recentUploads->fetch(PDO::FETCH_ASSOC)): ?>
+                <div class="teach-dash-upload-item">
+                  <div class="teach-dash-upload-number"><?= $i++ ?></div>
+                  <div class="teach-dash-upload-details">
+                    <div class="teach-dash-upload-subject"><?= htmlspecialchars($r['subject_name']) ?></div>
+                    <div class="teach-dash-upload-date">
+                      <i class="bi bi-calendar3 me-1"></i>
+                      <?= date('M d, Y • h:i A', strtotime($r['uploaded_at'])) ?>
+                    </div>
+                  </div>
+                  <div class="teach-dash-upload-actions">
+                    <?php if ($r['grade_file']): ?>
+                      <a href="../download_grade.php?id=<?= $r['grade_id'] ?>" 
+                         target="_blank" 
+                         class="teach-dash-view-link">
+                        <i class="bi bi-eye"></i>
+                        View
+                      </a>
+                    <?php else: ?>
+                      <span class="teach-dash-na">N/A</span>
+                    <?php endif; ?>
+                  </div>
+                </div>
+              <?php endwhile; ?>
             </div>
           <?php else: ?>
-            <div class="text-muted small">No recent uploads.</div>
+            <div class="teach-dash-empty-state">
+              <i class="bi bi-folder2-open"></i>
+              <p>No recent uploads found</p>
+            </div>
           <?php endif; ?>
         </div>
       </div>
     </div>
 
-    <!-- Announcements -->
-    <div class="col-12 col-md-3">
-      <div class="card border-0 shadow-sm rounded-4 h-100">
-        <div class="card-header bg-white fw-semibold border-0 pb-0 fs-5">
-          <i class="bi bi-info-circle me-2 text-maroon"></i>Announcements
+    <!-- Right Column: Announcements -->
+    <div class="teach-dash-announcements">
+      <div class="teach-dash-ann-card">
+        <div class="teach-dash-card-header">
+          <i class="bi bi-megaphone"></i>
+          <h3 class="teach-dash-card-title">Announcements</h3>
         </div>
-        <div class="card-body pt-2">
-          <ul class="list-unstyled mb-0">
-            <?php if ($ann->rowCount() > 0): while($a = $ann->fetch(PDO::FETCH_ASSOC)): ?>
-              <li class="mb-3">
-                <i class="bi bi-megaphone-fill text-maroon"></i>
-                <?= htmlspecialchars($a['message']) ?>
-                <br>
-                <small class="text-muted">(<?= date('M d, Y', strtotime($a['sent_at'])) ?>)</small>
-              </li>
-            <?php endwhile; else: ?>
-              <li class="text-muted">No announcements available.</li>
-            <?php endif; ?>
-          </ul>
+        <div class="teach-dash-card-body">
+          <?php if ($ann->rowCount() > 0): ?>
+            <div class="teach-dash-ann-list">
+              <?php while($a = $ann->fetch(PDO::FETCH_ASSOC)): ?>
+                <div class="teach-dash-ann-item">
+                  <div class="teach-dash-ann-icon">
+                    <i class="bi bi-bell-fill"></i>
+                  </div>
+                  <div class="teach-dash-ann-content">
+                    <div class="teach-dash-ann-message"><?= nl2br(htmlspecialchars($a['message'])) ?></div>
+                    <div class="teach-dash-ann-date">
+                      <i class="bi bi-clock me-1"></i>
+                      <?= date('M d, Y', strtotime($a['sent_at'])) ?>
+                    </div>
+                  </div>
+                </div>
+              <?php endwhile; ?>
+            </div>
+          <?php else: ?>
+            <div class="teach-dash-empty-state">
+              <i class="bi bi-info-circle"></i>
+              <p>No announcements available</p>
+            </div>
+          <?php endif; ?>
         </div>
       </div>
     </div>
+
   </div>
 </div>
-
-<!-- Add this to your CSS for better visuals -->
-<style>
-.bg-maroon { background: #A50000 !important; }
-.text-maroon { color: #A50000 !important; }
-.btn-outline-maroon {
-  border: 1.5px solid #A50000;
-  color: #A50000;
-  background: #fff;
-}
-.btn-outline-maroon:hover, .btn-outline-maroon:focus {
-  background: #A50000;
-  color: #fff;
-}
-.icon-circle {
-  width: 40px; height: 40px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.2rem;
-}
-.rounded-4 { border-radius: 1.5rem !important; }
-</style>

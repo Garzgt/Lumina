@@ -1,87 +1,716 @@
-.help-header {
-  margin-top: 2.5rem;
-  margin-bottom: 2rem;
+/* ========================================
+   STUDENT HELP & FAQ STYLES
+   Unique prefix: stud-help-
+   Theme: PSU Maroon (#A50000)
+======================================== */
+
+/* Page Header */
+.stud-help-page-header {
+    background: linear-gradient(135deg, #A50000 0%, #d32f2f 100%);
+    border-radius: 20px;
+    padding: 35px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(165, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
 }
-.help-content {
-  background: #fff;
-  border-radius: 2.2rem;
-  box-shadow: 0 2px 24px 0 rgba(165,0,0,0.07);
-  padding: 2.5rem 2.5rem 2rem 2.5rem;
-  max-width: 900px;
-  margin: 0 auto 2rem auto;
+
+.stud-help-page-header::before {
+    content: '';
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
 }
-.help-content h4 {
-  margin-bottom: 0.7rem;
-  font-size: 1.18rem;
-  font-weight: 700;
+
+.stud-help-page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
 }
-.help-list {
-  margin-left: 1.2rem;
-  margin-bottom: 0.7rem;
-  font-size: 1.08rem;
+
+.stud-help-header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+    color: white;
 }
-.help-list li {
-  margin-bottom: 0.4em;
+
+.stud-help-header-icon {
+    font-size: 4rem;
+    opacity: 0.95;
+    animation: stud-help-float 3s ease-in-out infinite;
+    flex-shrink: 0;
 }
-.help-faq {
-  margin-top: 1.2rem;
+
+@keyframes stud-help-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
-.faq-item {
-  margin-bottom: 1.1rem;
-  border-radius: 1rem;
-  background: #fafbfc;
-  box-shadow: 0 1px 6px 0 rgba(165,0,0,0.03);
-  overflow: hidden;
+
+.stud-help-header-text {
+    flex: 1;
+    min-width: 0;
 }
-.faq-question {
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  outline: none;
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: #A50000;
-  padding: 1rem 1.2rem;
-  cursor: pointer;
-  transition: background 0.2s;
-  position: relative;
+
+.stud-help-page-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
-.faq-question::after {
-  content: '\f282';
-  font-family: "Bootstrap-icons";
-  font-size: 1.1rem;
-  position: absolute;
-  right: 1.2rem;
-  top: 1.1rem;
-  color: #A50000;
-  transition: transform 0.2s;
+
+.stud-help-page-subtitle {
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.95;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.5;
 }
-.faq-item.open .faq-question::after {
-  transform: rotate(90deg);
+
+/* Content Wrapper */
+.stud-help-content-wrapper {
+    max-width: 100%;
 }
-.faq-answer {
-  display: none;
-  padding: 0.7rem 1.5rem 1.1rem 1.5rem;
-  color: #333;
-  background: #fff;
-  font-size: 1.05rem;
-  border-top: 1px solid #eee;
+
+/* Section Spacing */
+.stud-help-section {
+    margin-bottom: 40px;
 }
-.faq-item.open .faq-answer {
-  display: block;
-  animation: fadeIn 0.3s;
+
+/* Section Headers */
+.stud-help-section-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f5f5f5;
 }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-8px);}
-  to { opacity: 1; transform: translateY(0);}
+
+.stud-help-header-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #A50000, transparent);
+    display: none;
 }
-@media (max-width: 900px) {
-  .help-content { padding: 1.5rem 1rem 1.5rem 1rem; border-radius: 1.2rem; }
+
+.stud-help-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #A50000;
+    margin: 0;
+    display: flex;
+    align-items: center;
 }
-@media (max-width: 600px) {
-  .help-header { margin-top: 1.2rem; }
-  .help-content { padding: 1rem 0.3rem; }
-  .faq-question { font-size: 1rem; padding: 0.7rem 0.7rem; }
-  .faq-answer { font-size: 0.98rem; padding: 0.5rem 0.7rem 0.7rem 0.7rem; }
+
+/* Info Card */
+.stud-help-info-card {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+    border: 2px solid #A50000;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(165, 0, 0, 0.15);
+}
+
+.stud-help-info-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 5px 20px rgba(165, 0, 0, 0.3);
+}
+
+.stud-help-info-content {
+    width: 100%;
+}
+
+.stud-help-info-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #A50000;
+    margin: 0 0 12px 0;
+}
+
+.stud-help-info-text {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Requirements Grid */
+.stud-help-req-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stud-help-req-box {
+    background: white;
+    border: 2px solid #e8e8e8;
+    border-radius: 15px;
+    padding: 20px 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stud-help-req-box:hover {
+    transform: translateY(-5px);
+    border-color: #A50000;
+    box-shadow: 0 8px 25px rgba(165, 0, 0, 0.15);
+}
+
+.stud-help-req-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #fff5f5, #ffe5e5);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 1.8rem;
+    color: #A50000;
+    transition: all 0.3s ease;
+}
+
+.stud-help-req-box:hover .stud-help-req-icon-wrapper {
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    color: white;
+    transform: scale(1.1);
+}
+
+.stud-help-req-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+}
+
+.stud-help-req-desc {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0 0 10px 0;
+}
+
+.stud-help-req-format {
+    display: inline-block;
+    background: #A50000;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Note Box */
+.stud-help-note-box {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-left: 4px solid #ff9800;
+    border-radius: 10px;
+    padding: 15px 18px;
+    color: #e65100;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Steps Container */
+.stud-help-steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stud-help-step-item {
+    background: white;
+    border: 2px solid #e8e8e8;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.stud-help-step-item:hover {
+    border-color: #A50000;
+    box-shadow: 0 5px 20px rgba(165, 0, 0, 0.12);
+    transform: translateX(5px);
+}
+
+.stud-help-step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(165, 0, 0, 0.3);
+}
+
+.stud-help-step-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.stud-help-step-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 8px 0;
+}
+
+.stud-help-step-desc {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* FAQ List */
+.stud-help-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stud-help-faq-item {
+    background: white;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.stud-help-faq-item:hover {
+    border-color: #ffd5d5;
+}
+
+.stud-help-faq-question {
+    width: 100%;
+    background: linear-gradient(135deg, #fafafa, #ffffff);
+    border: none;
+    padding: 18px 20px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.stud-help-faq-question:hover {
+    background: linear-gradient(135deg, #fff5f5, #ffe5e5);
+}
+
+.stud-help-faq-item.active .stud-help-faq-question {
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    color: white;
+}
+
+.stud-help-faq-q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: inherit;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.stud-help-faq-arrow {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.stud-help-faq-item.active .stud-help-faq-arrow {
+    transform: rotate(180deg);
+}
+
+.stud-help-faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    background: #fafafa;
+}
+
+.stud-help-faq-item.active .stud-help-faq-answer {
+    max-height: 500px;
+    padding: 18px 20px;
+    border-top: 2px solid #e8e8e8;
+}
+
+.stud-help-faq-answer p {
+    color: #555;
+    line-height: 1.7;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.stud-help-faq-answer a {
+    color: #A50000;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.stud-help-faq-answer a:hover {
+    text-decoration: underline;
+}
+
+/* Troubleshooting Grid */
+.stud-help-trouble-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.stud-help-trouble-card {
+    background: white;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stud-help-trouble-card:hover {
+    border-color: #A50000;
+    box-shadow: 0 5px 20px rgba(165, 0, 0, 0.12);
+    transform: translateY(-3px);
+}
+
+.stud-help-trouble-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #fff5f5, #ffe5e5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 1.8rem;
+    color: #A50000;
+}
+
+.stud-help-trouble-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 8px 0;
+}
+
+.stud-help-trouble-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Contact Card */
+.stud-help-contact-card {
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    color: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(165, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.stud-help-contact-card::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.stud-help-contact-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.stud-help-contact-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.stud-help-contact-text {
+    font-size: 1rem;
+    opacity: 0.95;
+    margin: 0 0 25px 0;
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+}
+
+.stud-help-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    background: white;
+    color: #A50000;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    font-size: 0.95rem;
+    position: relative;
+    z-index: 1;
+    word-break: break-all;
+}
+
+.stud-help-contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    color: #8b0000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .stud-help-page-header {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+
+    .stud-help-header-content {
+        gap: 15px;
+    }
+
+    .stud-help-header-icon {
+        font-size: 3rem;
+    }
+
+    .stud-help-page-title {
+        font-size: 1.6rem;
+    }
+
+    .stud-help-page-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .stud-help-section-title {
+        font-size: 1.3rem;
+    }
+
+    .stud-help-req-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stud-help-trouble-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stud-help-step-item {
+        padding: 18px 15px;
+        gap: 15px;
+    }
+
+    .stud-help-step-number {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+
+    .stud-help-step-title {
+        font-size: 1.05rem;
+    }
+
+    .stud-help-step-desc {
+        font-size: 0.9rem;
+    }
+
+    .stud-help-contact-card {
+        padding: 35px 25px;
+    }
+
+    .stud-help-contact-title {
+        font-size: 1.5rem;
+    }
+
+    .stud-help-contact-btn {
+        padding: 12px 20px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .stud-help-page-header {
+        padding: 25px 15px;
+    }
+
+    .stud-help-header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stud-help-header-icon {
+        font-size: 2.5rem;
+    }
+
+    .stud-help-page-title {
+        font-size: 1.4rem;
+    }
+
+    .stud-help-page-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .stud-help-section {
+        margin-bottom: 30px;
+    }
+
+    .stud-help-section-title {
+        font-size: 1.2rem;
+    }
+
+    .stud-help-info-card {
+        padding: 20px 15px;
+    }
+
+    .stud-help-info-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .stud-help-info-title {
+        font-size: 1.2rem;
+    }
+
+    .stud-help-info-text {
+        font-size: 0.95rem;
+    }
+
+    .stud-help-req-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stud-help-req-box {
+        padding: 18px 15px;
+    }
+
+    .stud-help-note-box {
+        padding: 12px 15px;
+        font-size: 0.85rem;
+    }
+
+    .stud-help-step-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 15px;
+    }
+
+    .stud-help-faq-question {
+        padding: 15px;
+    }
+
+    .stud-help-faq-q-text {
+        font-size: 0.95rem;
+    }
+
+    .stud-help-faq-answer {
+        padding: 15px;
+    }
+
+    .stud-help-trouble-card {
+        padding: 18px 15px;
+    }
+
+    .stud-help-contact-card {
+        padding: 30px 20px;
+    }
+
+    .stud-help-contact-icon {
+        font-size: 3rem;
+    }
+
+    .stud-help-contact-title {
+        font-size: 1.3rem;
+    }
+
+    .stud-help-contact-text {
+        font-size: 0.9rem;
+    }
+
+    .stud-help-contact-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 15px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .stud-help-page-header {
+        padding: 20px 12px;
+    }
+
+    .stud-help-page-title {
+        font-size: 1.2rem;
+    }
+
+    .stud-help-section-title {
+        font-size: 1.1rem;
+    }
+
+    .stud-help-req-icon-wrapper {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .stud-help-req-title {
+        font-size: 0.95rem;
+    }
+
+    .stud-help-step-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
 }

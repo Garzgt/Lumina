@@ -1,52 +1,489 @@
-.teacher-profile h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+/* ========================================
+   TEACHER PROFILE STYLES
+   Unique prefix: teach-profile-
+======================================== */
+
+/* Page Header */
+.teach-profile-page-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.08);
 }
-.profile-card {
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 2px 16px rgba(165,0,0,0.07);
-  border: none;
+
+.teach-profile-header-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 5px 20px rgba(165, 0, 0, 0.3);
+    flex-shrink: 0;
 }
-.profile-pic img {
-  object-fit: cover;
-  border: 4px solid #A50000;
-  background: #fff;
+
+.teach-profile-header-text {
+    flex: 1;
 }
-.profile-card .btn-maroon {
-  margin-top: 0.5rem;
+
+.teach-profile-page-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin: 0 0 8px 0;
 }
-.card .form-label {
-  color: #A50000;
-  font-weight: 600;
+
+.teach-profile-page-subtitle {
+    color: #666;
+    margin: 0;
+    font-size: 1rem;
 }
-.card .form-control:focus {
-  border-color: #A50000;
-  box-shadow: 0 0 0 0.2rem rgba(165,0,0,.08);
+
+/* Container */
+.teach-profile-container {
+    max-width: 1200px;
+    margin: 0 auto;
 }
-.card h5 {
-  font-size: 1.15rem;
+
+/* Grid Layout */
+.teach-profile-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
 }
-.btn-maroon {
-  background: linear-gradient(90deg,#A50000 0%,#8B0000 100%)!important;
-  color: #fff !important;
-  border: none;
-  font-weight: 600;
-  border-radius: 10px;
-  letter-spacing: .5px;
-  box-shadow: 0 2px 8px rgba(165,0,0,0.07);
-  transition: background 0.2s, box-shadow 0.2s;
+
+/* Card Base */
+.teach-profile-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
 }
-.btn-maroon:hover, .btn-maroon:focus {
-  background: #7a0000 !important;
-  color: #fff !important;
-  box-shadow: 0 4px 16px rgba(165,0,0,0.12);
+
+.teach-profile-card:hover {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
 }
-@media (max-width: 991px) {
-  .teacher-profile .profile-card { margin-bottom: 1.5rem; }
+
+/* Profile Picture Card */
+.teach-profile-pic-card {
+    text-align: center;
 }
-@media (max-width: 575px) {
-  .teacher-profile h2 { font-size: 1.3rem; }
-  .profile-card { padding: 1.2rem 0.5rem; }
+
+.teach-profile-pic-wrapper {
+    margin-bottom: 25px;
+}
+
+.teach-profile-pic-frame {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    padding: 5px;
+    box-shadow: 0 10px 30px rgba(165, 0, 0, 0.3);
+}
+
+.teach-profile-pic-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    display: block;
+}
+
+.teach-profile-pic-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(165, 0, 0, 0.8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+    font-size: 2rem;
+    color: white;
+}
+
+.teach-profile-pic-frame:hover .teach-profile-pic-overlay {
+    opacity: 1;
+}
+
+/* User Info */
+.teach-profile-user-info {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.teach-profile-user-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 8px 0;
+}
+
+.teach-profile-user-email {
+    color: #666;
+    font-size: 0.95rem;
+    margin: 0 0 15px 0;
+    word-break: break-word;
+}
+
+.teach-profile-role-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    color: #1565c0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* File Input */
+.teach-profile-file-input-wrapper {
+    margin-bottom: 15px;
+}
+
+.teach-profile-file-input {
+    display: none;
+}
+
+.teach-profile-file-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px dashed #d0d0d0;
+    border-radius: 12px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #666;
+    font-weight: 600;
+}
+
+.teach-profile-file-label:hover {
+    border-color: #A50000;
+    background: #fff9f9;
+    color: #A50000;
+}
+
+.teach-profile-file-input:focus + .teach-profile-file-label {
+    outline: 2px solid #A50000;
+    outline-offset: 2px;
+}
+
+/* Buttons */
+.teach-profile-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.teach-profile-btn-upload {
+    width: 100%;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    color: white;
+    box-shadow: 0 5px 15px rgba(165, 0, 0, 0.3);
+}
+
+.teach-profile-btn-upload:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(165, 0, 0, 0.4);
+    background: linear-gradient(135deg, #8b0000, #A50000);
+}
+
+.teach-profile-btn-primary {
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    color: white;
+    box-shadow: 0 5px 15px rgba(165, 0, 0, 0.3);
+}
+
+.teach-profile-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(165, 0, 0, 0.4);
+    background: linear-gradient(135deg, #8b0000, #A50000);
+}
+
+/* Form Card */
+.teach-profile-form-card {
+    margin-bottom: 30px;
+}
+
+.teach-profile-form-card:last-child {
+    margin-bottom: 0;
+}
+
+.teach-profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.teach-profile-card-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #A50000, #d32f2f);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    box-shadow: 0 5px 15px rgba(165, 0, 0, 0.3);
+}
+
+.teach-profile-icon-security {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+}
+
+.teach-profile-card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+}
+
+/* Form */
+.teach-profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.teach-profile-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.teach-profile-label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+
+.teach-profile-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.teach-profile-input:focus {
+    outline: none;
+    border-color: #A50000;
+    box-shadow: 0 0 0 4px rgba(165, 0, 0, 0.1);
+}
+
+.teach-profile-input-readonly {
+    background: #f8f9fa;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.teach-profile-hint {
+    color: #999;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Password Wrapper */
+.teach-profile-password-wrapper {
+    position: relative;
+}
+
+.teach-profile-password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 8px;
+    transition: all 0.3s ease;
+}
+
+.teach-profile-password-toggle:hover {
+    color: #A50000;
+}
+
+.teach-profile-password-toggle.active i::before {
+    content: "\f341"; /* bi-eye-slash-fill */
+}
+
+/* Form Actions */
+.teach-profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+/* Animations */
+@keyframes teach-profile-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.teach-profile-card {
+    animation: teach-profile-fade-in 0.5s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .teach-profile-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .teach-profile-sidebar {
+        order: 1;
+    }
+
+    .teach-profile-main {
+        order: 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .teach-profile-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .teach-profile-header-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.75rem;
+    }
+
+    .teach-profile-page-title {
+        font-size: 1.5rem;
+    }
+
+    .teach-profile-card {
+        padding: 20px;
+    }
+
+    .teach-profile-pic-frame {
+        width: 120px;
+        height: 120px;
+    }
+
+    .teach-profile-user-name {
+        font-size: 1.25rem;
+    }
+
+    .teach-profile-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .teach-profile-card-title {
+        font-size: 1.25rem;
+    }
+
+    .teach-profile-form-actions {
+        justify-content: stretch;
+    }
+
+    .teach-profile-btn-primary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .teach-profile-page-header {
+        padding: 15px;
+    }
+
+    .teach-profile-page-title {
+        font-size: 1.25rem;
+    }
+
+    .teach-profile-page-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .teach-profile-card {
+        padding: 15px;
+    }
+
+    .teach-profile-pic-frame {
+        width: 100px;
+        height: 100px;
+    }
+
+    .teach-profile-card-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Loading State */
+.teach-profile-loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.teach-profile-btn.teach-profile-loading::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 8px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: teach-profile-spin 0.6s linear infinite;
+}
+
+@keyframes teach-profile-spin {
+    to { transform: rotate(360deg); }
 }

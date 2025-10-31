@@ -17,55 +17,114 @@ $stmt = $conn->prepare("
 ");
 $stmt->execute(['uid' => $user_id]);
 $notifications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Count unread
+$unread_count = count(array_filter($notifications, fn($n) => !$n['is_read']));
 ?>
 
-<div class="teacher-notifications container-fluid py-4">
-  <div class="row mb-4">
-    <div class="col-12">
-      <h2 class="fw-bold text-maroon mb-3"><i class="bi bi-bell-fill me-2"></i>Notifications</h2>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <?php if (count($notifications) > 0): ?>
-        <ul class="list-group notification-list">
-          <?php foreach ($notifications as $n): ?>
-            <li class="list-group-item d-flex align-items-start justify-content-between flex-wrap notification-item <?= $n['is_read'] ? 'read' : 'unread' ?>" data-id="<?= $n['notification_id'] ?>">
-              <div class="d-flex align-items-center">
-                <span class="notif-icon me-3">
-                  <?php if ($n['type'] === 'announcement'): ?>
-                    <i class="bi bi-megaphone-fill text-maroon"></i>
-                  <?php elseif ($n['type'] === 'reminder'): ?>
-                    <i class="bi bi-calendar-event text-maroon"></i>
-                  <?php else: ?>
-                    <i class="bi bi-info-circle text-maroon"></i>
-                  <?php endif; ?>
-                </span>
-                <div>
-                  <div class="notif-message"><?= nl2br(htmlspecialchars($n['message'])) ?></div>
-                  <div class="notif-meta text-muted small">
-                    <?= date('M d, Y h:i A', strtotime($n['sent_at'])) ?>
-                    <?php if (!$n['is_read']): ?>
-                      <span class="badge bg-maroon ms-2">New</span>
-                    <?php endif; ?>
-                  </div>
-                </div>
-              </div>
-              <div class="d-flex flex-column align-items-end ms-3">
-                <?php if (!$n['is_read']): ?>
-                  <button class="btn btn-sm btn-outline-maroon mark-read-btn" title="Mark as read">
-                    <i class="bi bi-check2-circle"></i>
-                  </button>
-                <?php endif; ?>
-              </div>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-      <?php else: ?>
-        <div class="alert alert-info text-center mt-4">
-          <i class="bi bi-bell-slash"></i> No notifications yet.
-        </div>
+<!-- Notifications Page Header -->
+<div class="teach-notif-page-header">
+  <div class="teach-notif-header-left">
+    <div class="teach-notif-bell-icon">
+      <i class="bi bi-bell-fill"></i>
+      <?php if ($unread_count > 0): ?>
+        <span class="teach-notif-badge-count"><?= $unread_count ?></span>
       <?php endif; ?>
     </div>
+    <div class="teach-notif-header-text">
+      <h2 class="teach-notif-page-title">Notifications</h2>
+      <p class="teach-notif-page-subtitle">
+        Stay updated with system announcements and upload reminders
+      </p>
+    </div>
   </div>
+  <?php if ($unread_count > 0): ?>
+  <div class="teach-notif-header-right">
+    <span class="teach-notif-unread-label">
+      <i class="bi bi-circle-fill me-2"></i>
+      <?= $unread_count ?> Unread
+    </span>
+  </div>
+  <?php endif; ?>
 </div>
+
+<!-- Notifications Feed Container -->
+<div class="teach-notif-container">
+  <?php if (count($notifications) === 0): ?>
+    <!-- Empty State -->
+    <div class="teach-notif-empty-state">
+      <div class="teach-notif-empty-icon">
+        <i class="bi bi-inbox"></i>
+      </div>
+      <h4 class="teach-notif-empty-title">No Notifications Yet</h4>
+      <p class="teach-notif-empty-text">
+        You'll see updates about grade uploads and system announcements here.
+      </p>
+    </div>
+  <?php else: ?>
+    <!-- Notifications Timeline -->
+    <div class="teach-notif-timeline">
+      <?php foreach ($notifications as $index => $notif): ?>
+        <div class="teach-notif-card <?= !$notif['is_read'] ? 'teach-notif-unread' : 'teach-notif-read' ?>">
+          <!-- Timeline Dot -->
+          <div class="teach-notif-timeline-dot"></div>
+          
+          <!-- Card Content -->
+          <div class="teach-notif-card-wrapper">
+            <!-- Icon Section -->
+            <div class="teach-notif-icon-box">
+              <i class="bi bi-<?= 
+                $notif['type'] === 'announcement' ? 'megaphone-fill' : 
+                ($notif['type'] === 'reminder' ? 'clock-fill' : 'file-earmark-check-fill')
+              ?>"></i>
+            </div>
+            
+            <!-- Content Section -->
+            <div class="teach-notif-content-box">
+              <!-- Type Badge -->
+              <div class="teach-notif-type-badge teach-notif-type-<?= htmlspecialchars($notif['type']) ?>">
+                <?= ucfirst(str_replace('_', ' ', htmlspecialchars($notif['type']))) ?>
+              </div>
+              
+              <!-- Message -->
+              <div class="teach-notif-message">
+                <?= nl2br(htmlspecialchars($notif['message'])) ?>
+              </div>
+              
+              <!-- Footer -->
+              <div class="teach-notif-footer">
+                <div class="teach-notif-timestamp">
+                  <i class="bi bi-clock me-1"></i>
+                  <?= date('M d, Y • h:i A', strtotime($notif['sent_at'])) ?>
+                </div>
+                
+                <?php if (!$notif['is_read']): ?>
+                  <button class="teach-notif-mark-btn notif-mark-read" 
+                          data-id="<?= $notif['notification_id'] ?>" 
+                          title="Mark as read">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Mark as Read
+                  </button>
+                <?php else: ?>
+                  <span class="teach-notif-read-label">
+                    <i class="bi bi-check-all me-1"></i>Read
+                  </span>
+                <?php endif; ?>
+              </div>
+            </div>
+            
+            <!-- Unread Indicator -->
+            <?php if (!$notif['is_read']): ?>
+              <div class="teach-notif-unread-indicator">
+                <i class="bi bi-circle-fill"></i>
+              </div>
+            <?php endif; ?>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="script/notifications.js"></script>
