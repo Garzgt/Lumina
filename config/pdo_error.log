@@ -71,3 +71,21 @@
 [2025-10-31 16:02:10] UPDATE result: SUCCESS
 [2025-10-31 16:02:10] Rows affected: 1
 [2025-10-31 16:02:10] === TEMPLATE UPLOAD SUCCESS ===
+Student CRUD Error: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`lumina_db`.`certificates`, CONSTRAINT `certificates_ibfk_1` FOREIGN KEY (`achiever_id`) REFERENCES `achievers` (`achiever_id`))Student CRUD Error: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`lumina_db`.`certificates`, CONSTRAINT `certificates_ibfk_1` FOREIGN KEY (`achiever_id`) REFERENCES `achievers` (`achiever_id`))[2025-11-01 11:13:57] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 11:13:57] Campus ID: 20
+[2025-11-01 11:13:57] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 11:13:57] Campus logo upload error code: 4
+[2025-11-01 11:13:57] Final BLOB sizes:
+[2025-11-01 11:13:57] - Background: 471812 bytes
+[2025-11-01 11:13:57] - PSU Logo: 361441 bytes
+[2025-11-01 11:13:57] - Campus Logo: 390373 bytes
+[2025-11-01 11:13:57] UPDATING existing template ID: 1
+[2025-11-01 11:13:57] UPDATE result: SUCCESS
+[2025-11-01 11:13:57] Rows affected: 1
+[2025-11-01 11:13:57] === TEMPLATE UPLOAD SUCCESS ===

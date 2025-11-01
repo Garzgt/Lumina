@@ -24,7 +24,7 @@ function initNotifications(){
     try{
       const r=await fetch('../api/notifications/notification_crud.php',{method:'POST',body:fd});
       const msg=await r.text();
-      Swal.fire('Success',msg,'success');
+      Swal.fire('Success'," ",'success');
       bootstrap.Modal.getInstance(document.getElementById('notifModal')).hide();
       reloadNotifications();
     }catch{ Swal.fire('Error','Save failed','error'); }
@@ -57,7 +57,7 @@ function initNotifications(){
     fd.append('notification_id',id);
     const r=await fetch('../api/notifications/notification_crud.php',{method:'POST',body:fd});
     const msg=await r.text();
-    Swal.fire('Deleted',msg,'success');
+    Swal.fire('Deleted',"Notification Deleted Successfull!",'success');
     reloadNotifications();
   });
 }
