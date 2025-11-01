@@ -28,32 +28,103 @@ try {
 
   // 3. Insert/update achievers table
   $conn->beginTransaction();
-  $conn->prepare("DELETE FROM achievers WHERE semester_id=?")->execute([$semester_id]);
+  
+  // Check if certificates exist for this semester
+  $certCheck = $conn->prepare("
+    SELECT COUNT(*) FROM certificates c 
+    JOIN achievers a ON c.achiever_id = a.achiever_id 
+    WHERE a.semester_id = ?
+  ");
+  $certCheck->execute([$semester_id]);
+  $hasCertificates = $certCheck->fetchColumn() > 0;
 
-  $overallRank = 1;
-  foreach ($subs as $row) {
-    // Department rank
-    $deptList = $deptRanks[$row['department_id']];
-    $deptRank = array_search($row, $deptList) + 1;
+  if ($hasCertificates) {
+    // UPDATE existing achievers (preserve achiever_id for certificates)
+    $overallRank = 1;
+    foreach ($subs as $row) {
+      // Department rank
+      $deptList = $deptRanks[$row['department_id']];
+      $deptRank = array_search($row, $deptList) + 1;
 
-    // Top 25 flag
-    $isTop25 = ($overallRank <= 25) ? 1 : 0;
+      // Top 25 flag
+      $isTop25 = ($overallRank <= 25) ? 1 : 0;
 
-    $stmt2 = $conn->prepare("INSERT INTO achievers
-      (student_id, semester_id, gwa, rank_department, rank_overall, campus_id, department_id, course_id, is_top25)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt2->execute([
-      $row['student_id'], $semester_id, $row['gwa'],
-      $deptRank, $overallRank,
-      $row['campus_id'], $row['department_id'], $row['course_id'],
-      $isTop25
-    ]);
-    $overallRank++;
+      // Check if achiever exists
+      $checkStmt = $conn->prepare("SELECT achiever_id FROM achievers WHERE student_id = ? AND semester_id = ?");
+      $checkStmt->execute([$row['student_id'], $semester_id]);
+      $existing = $checkStmt->fetch();
+
+      if ($existing) {
+        // UPDATE existing achiever
+        $updateStmt = $conn->prepare("UPDATE achievers SET 
+          gwa = ?, 
+          rank_department = ?, 
+          rank_overall = ?, 
+          campus_id = ?, 
+          department_id = ?, 
+          course_id = ?, 
+          is_top25 = ?
+          WHERE achiever_id = ?");
+        $updateStmt->execute([
+          $row['gwa'], 
+          $deptRank, 
+          $overallRank,
+          $row['campus_id'], 
+          $row['department_id'], 
+          $row['course_id'],
+          $isTop25,
+          $existing['achiever_id']
+        ]);
+      } else {
+        // INSERT new achiever
+        $insertStmt = $conn->prepare("INSERT INTO achievers
+          (student_id, semester_id, gwa, rank_department, rank_overall, campus_id, department_id, course_id, is_top25)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $insertStmt->execute([
+          $row['student_id'], $semester_id, $row['gwa'],
+          $deptRank, $overallRank,
+          $row['campus_id'], $row['department_id'], $row['course_id'],
+          $isTop25
+        ]);
+      }
+      $overallRank++;
+    }
+    
+    $message = 'Rankings updated successfully! Existing certificates preserved.';
+    
+  } else {
+    // No certificates - safe to delete and recreate
+    $conn->prepare("DELETE FROM achievers WHERE semester_id=?")->execute([$semester_id]);
+    
+    $overallRank = 1;
+    foreach ($subs as $row) {
+      // Department rank
+      $deptList = $deptRanks[$row['department_id']];
+      $deptRank = array_search($row, $deptList) + 1;
+
+      // Top 25 flag
+      $isTop25 = ($overallRank <= 25) ? 1 : 0;
+
+      $stmt2 = $conn->prepare("INSERT INTO achievers
+        (student_id, semester_id, gwa, rank_department, rank_overall, campus_id, department_id, course_id, is_top25)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+      $stmt2->execute([
+        $row['student_id'], $semester_id, $row['gwa'],
+        $deptRank, $overallRank,
+        $row['campus_id'], $row['department_id'], $row['course_id'],
+        $isTop25
+      ]);
+      $overallRank++;
+    }
+    
+    $message = 'Rankings generated and Top 25 flagged!';
   }
+  
   $conn->commit();
 
-  echo json_encode(['success' => true, 'message' => 'Rankings generated and Top 25 flagged!']);
+  echo json_encode(['success' => true, 'message' => $message]);
 } catch (Exception $e) {
   if ($conn->inTransaction()) $conn->rollBack();
   echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
+?>
