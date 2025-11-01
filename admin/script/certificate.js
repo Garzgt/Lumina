@@ -746,7 +746,7 @@ function initCertificate() {
     const activityLog = document.getElementById('activityLog');
     
     try {
-      const res = await fetch('../api/certificate/get_activity.php?limit=5');
+      const res = await fetch('../api/certificate/get_activity.php?limit=20');
       const data = await res.json();
       
       if (data.success && data.activities.length > 0) {

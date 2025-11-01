@@ -49,7 +49,54 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
     </div>
   </div>
 
-  <!-- Filters Card -->
+ 
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- 🆕 CERTIFICATE VERIFICATION CARD -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="top25-verify-card">
+    <div class="top25-verify-header">
+      <div class="top25-verify-icon">
+        <i class="bi bi-shield-check"></i>
+      </div>
+      <div class="top25-verify-title">
+        <h3>Certificate Verification</h3>
+        <p>Verify the authenticity of academic achievement certificates</p>
+      </div>
+    </div>
+    
+    <div class="top25-verify-body">
+      <form id="verifyForm" class="top25-verify-form">
+        <div class="top25-verify-input-wrapper">
+          <i class="bi bi-key-fill"></i>
+          <input 
+            type="text" 
+            id="verifyCode" 
+            class="top25-verify-input" 
+            placeholder="Enter verification code (e.g., ABC123XYZ)"
+            maxlength="20"
+            required
+          />
+          <button type="submit" class="top25-verify-btn">
+            <i class="bi bi-search"></i>
+            Verify
+          </button>
+        </div>
+        <small class="top25-verify-hint">
+          <i class="bi bi-info-circle"></i>
+          The verification code can be found on the certificate document
+        </small>
+      </form>
+      
+      <!-- Verification Result -->
+      <div id="verifyResult" class="top25-verify-result" style="display: none;"></div>
+    </div>
+  </div>
+
+
+
+
+ <!-- Filters Card -->
   <div class="top25-filters-card">
     <div class="top25-filters-header">
       <i class="bi bi-funnel-fill"></i>
@@ -106,6 +153,19 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
 
     </div>
   </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   <!-- Top 3 Podium -->
   <div class="top25-podium">
@@ -428,6 +488,118 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
       `;
     }
   }
+  
+  // ═══════════════════════════════════════════════════════════
+  // 🆕 CERTIFICATE VERIFICATION
+  // ═══════════════════════════════════════════════════════════
+  
+  const verifyForm = document.getElementById('verifyForm');
+  const verifyCodeInput = document.getElementById('verifyCode');
+  const verifyResult = document.getElementById('verifyResult');
+  
+  verifyForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const code = verifyCodeInput.value.trim().toUpperCase();
+    
+    if (!code) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Input Required',
+        text: 'Please enter a verification code',
+        confirmButtonColor: '#A50000'
+      });
+      return;
+    }
+    
+    // Show loading
+    verifyResult.style.display = 'block';
+    verifyResult.className = 'top25-verify-result top25-verify-loading';
+    verifyResult.innerHTML = `
+      <div class="top25-verify-spinner"></div>
+      <p>Verifying certificate...</p>
+    `;
+    
+    try {
+      const res = await fetch(API_BASE + 'certificate/verify_certificate.php?code=' + encodeURIComponent(code));
+      const data = await res.json();
+      
+      if (data.valid) {
+        // Valid certificate
+        verifyResult.className = 'top25-verify-result top25-verify-valid';
+        verifyResult.innerHTML = `
+          <div class="top25-verify-icon">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+          <div class="top25-verify-details">
+            <h4>✅ Valid Certificate</h4>
+            <div class="top25-verify-info-grid">
+              <div class="top25-verify-info-item">
+                <strong>Student Name:</strong>
+                <span>${data.student_name}</span>
+              </div>
+              <div class="top25-verify-info-item">
+                <strong>Semester:</strong>
+                <span>${data.semester}</span>
+              </div>
+              <div class="top25-verify-info-item">
+                <strong>GWA:</strong>
+                <span class="top25-gwa-highlight">${data.gwa}</span>
+              </div>
+              <div class="top25-verify-info-item">
+                <strong>Department Rank:</strong>
+                <span>#${data.rank_department} in ${data.department}</span>
+              </div>
+              ${data.is_top25 ? `
+                <div class="top25-verify-info-item">
+                  <strong>Overall Rank:</strong>
+                  <span class="top25-rank-highlight">#${data.rank_overall} (Top 25)</span>
+                </div>
+              ` : ''}
+              <div class="top25-verify-info-item">
+                <strong>Issued:</strong>
+                <span>${new Date(data.generated_at).toLocaleDateString('en-US', { 
+                  year: 'numeric', 
+                  month: 'long', 
+                  day: 'numeric' 
+                })}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Invalid certificate
+        verifyResult.className = 'top25-verify-result top25-verify-invalid';
+        verifyResult.innerHTML = `
+          <div class="top25-verify-icon">
+            <i class="bi bi-x-circle-fill"></i>
+          </div>
+          <div class="top25-verify-details">
+            <h4>❌ Invalid Certificate</h4>
+            <p>${data.message || 'Certificate not found or has been revoked'}</p>
+            <small>Please check the verification code and try again.</small>
+          </div>
+        `;
+      }
+    } catch (error) {
+      console.error('Verification error:', error);
+      verifyResult.className = 'top25-verify-result top25-verify-error';
+      verifyResult.innerHTML = `
+        <div class="top25-verify-icon">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        </div>
+        <div class="top25-verify-details">
+          <h4>⚠️ Verification Failed</h4>
+          <p>Unable to verify certificate. Please try again later.</p>
+        </div>
+      `;
+    }
+  });
+  
+  // Auto-uppercase verification code input
+  verifyCodeInput.addEventListener('input', (e) => {
+    e.target.value = e.target.value.toUpperCase();
+  });
   
   // ═══════════════════════════════════════════════════════════
   // Event Listeners

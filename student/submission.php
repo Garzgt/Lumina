@@ -51,6 +51,53 @@ $withinWindow = ($today >= $sem['submission_start'] && $today <= $sem['submissio
   </div>
 </div>
 
+
+<!-- Submission Status Preview -->
+<?php if($submission): ?>
+<div class="stud-sub-status-card">
+  <div class="stud-sub-status-header">
+    <i class="bi bi-info-circle me-2"></i>
+    <h5 class="stud-sub-status-title">Your Previous Submission</h5>
+  </div>
+  <div class="stud-sub-status-body">
+    <div class="stud-sub-status-item">
+      <span class="stud-sub-status-label">Status:</span>
+      <span class="stud-sub-status-badge stud-sub-status-<?= strtolower($submission['status']) ?>">
+        <i class="bi bi-<?= 
+          strtolower($submission['status'])=='approved'?'check-circle':
+          (strtolower($submission['status'])=='rejected'?'x-circle':'clock-history')
+        ?> me-1"></i>
+        <?= htmlspecialchars(ucfirst($submission['status'])); ?>
+      </span>
+    </div>
+    <div class="stud-sub-status-item">
+      <span class="stud-sub-status-label">Submitted on:</span>
+      <span class="stud-sub-status-value"><?= date("M d, Y h:i A", strtotime($submission['created_at'])); ?></span>
+    </div>
+    <?php if (!empty($submission['remarks'])): ?>
+    <div class="stud-sub-status-item">
+      <span class="stud-sub-status-label">Admin Remarks:</span>
+      <span class="stud-sub-status-value"><?= htmlspecialchars($submission['remarks']); ?></span>
+    </div>
+    <?php endif; ?>
+  </div>
+</div>
+<?php endif; ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- Main Submission Container -->
 <div class="stud-sub-main-container">
 <?php if(!$withinWindow): ?>
@@ -268,34 +315,3 @@ $withinWindow = ($today >= $sem['submission_start'] && $today <= $sem['submissio
 <?php endif; ?>
 </div>
 
-<!-- Submission Status Preview -->
-<?php if($submission): ?>
-<div class="stud-sub-status-card">
-  <div class="stud-sub-status-header">
-    <i class="bi bi-info-circle me-2"></i>
-    <h5 class="stud-sub-status-title">Your Previous Submission</h5>
-  </div>
-  <div class="stud-sub-status-body">
-    <div class="stud-sub-status-item">
-      <span class="stud-sub-status-label">Status:</span>
-      <span class="stud-sub-status-badge stud-sub-status-<?= strtolower($submission['status']) ?>">
-        <i class="bi bi-<?= 
-          strtolower($submission['status'])=='approved'?'check-circle':
-          (strtolower($submission['status'])=='rejected'?'x-circle':'clock-history')
-        ?> me-1"></i>
-        <?= htmlspecialchars(ucfirst($submission['status'])); ?>
-      </span>
-    </div>
-    <div class="stud-sub-status-item">
-      <span class="stud-sub-status-label">Submitted on:</span>
-      <span class="stud-sub-status-value"><?= date("M d, Y h:i A", strtotime($submission['created_at'])); ?></span>
-    </div>
-    <?php if (!empty($submission['remarks'])): ?>
-    <div class="stud-sub-status-item">
-      <span class="stud-sub-status-label">Admin Remarks:</span>
-      <span class="stud-sub-status-value"><?= htmlspecialchars($submission['remarks']); ?></span>
-    </div>
-    <?php endif; ?>
-  </div>
-</div>
-<?php endif; ?>

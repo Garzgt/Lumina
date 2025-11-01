@@ -31,6 +31,7 @@ if ($_SESSION['role'] !== 'student') {
   <link rel="stylesheet" href="../student/css/profile.css">
   <link rel="stylesheet" href="../student/css/notifications.css">
   <link rel="stylesheet" href="../student/css/help.css">
+  <link rel="stylesheet" href="../student/css/certificate.css">
 </head>
 
 <body class="lumina-student-portal">
@@ -89,7 +90,7 @@ if ($_SESSION['role'] !== 'student') {
     </button>
   </div>
 
-  <ul class="nav flex-column" id="accordionSidebar">
+<ul class="nav flex-column" id="accordionSidebar">
     <li>
       <a href="dashboard.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Dashboard">
         <span class="nav-icon-wrapper">
@@ -105,6 +106,15 @@ if ($_SESSION['role'] !== 'student') {
           <i class="bi bi-upload"></i>
         </span>
         <span class="nav-text">Submission</span>
+      </a>
+    </li>
+
+    <li>
+      <a href="certificate.php" class="nav-link text-white d-flex align-items-center ajax-link" title="Certificate">
+        <span class="nav-icon-wrapper">
+          <i class="bi bi-award"></i>
+        </span>
+        <span class="nav-text">Certificate</span>
       </a>
     </li>
 
@@ -155,6 +165,8 @@ if ($_SESSION['role'] !== 'student') {
       </a>
     </li>
   </ul>
+
+
 </nav>
 
 <!-- ===== MAIN CONTENT AREA ===== -->
@@ -177,6 +189,7 @@ if ($_SESSION['role'] !== 'student') {
 <script src="../student/script/profile.js"></script>
 <script src="../student/script/notifications.js"></script>
 <script src="../student/script/help.js"></script>
+<script src="../student/script/certificate.js"></script>
 
 <script>
 // Header clock

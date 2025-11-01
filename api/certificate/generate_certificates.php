@@ -253,6 +253,8 @@ try {
         'errors' => $errors
     ]);
 
+    
+
 } catch (PDOException $e) {
     error_log("Certificate Generation Error: " . $e->getMessage());
     http_response_code(500);

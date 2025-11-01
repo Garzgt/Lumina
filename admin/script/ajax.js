@@ -178,4 +178,23 @@ document.addEventListener('content-loaded', function(e) {
 
 
 
+
+  // CERTIFICATE PAGE (auto-detect admin or student)
+if (e.detail && e.detail.includes('certificate.php')) {
+  document.querySelectorAll('script[data-certificate]').forEach(s => s.remove());
+  const script = document.createElement('script');
+  
+  if (window.location.pathname.includes('/student/')) {
+    script.src = '../student/script/certificate.js';
+  } else if (window.location.pathname.includes('/admin/')) {
+    script.src = '../admin/script/certificate.js';
+  }
+  
+  script.setAttribute('data-certificate', '1');
+  document.body.appendChild(script);
+}
+
+
+
+
 });

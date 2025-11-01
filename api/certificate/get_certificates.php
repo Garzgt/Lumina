@@ -117,6 +117,16 @@ try {
     $stmt->execute();
     $certificates = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+    // Convert fields to proper types for JavaScript
+    foreach ($certificates as &$cert) {
+        $cert['is_revoked'] = (int)$cert['is_revoked'];
+        $cert['is_top25'] = (int)$cert['is_top25'];
+        $cert['gwa'] = (float)$cert['gwa'];
+        $cert['rank_department'] = (int)$cert['rank_department'];
+        $cert['rank_overall'] = $cert['rank_overall'] ? (int)$cert['rank_overall'] : null;
+    }
+    unset($cert); // Break reference
+
     echo json_encode([
         'success' => true,
         'certificates' => $certificates,
