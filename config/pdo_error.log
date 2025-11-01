@@ -199,3 +199,187 @@ Student CRUD Error: SQLSTATE[23000]: Integrity constraint violation: 1451 Cannot
 [2025-11-01 13:03:57] INSERT result: SUCCESS
 [2025-11-01 13:03:57] Last insert ID: 5
 [2025-11-01 13:03:57] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-01 13:31:57] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 13:31:58] Campus ID: 20
+[2025-11-01 13:31:58] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 13:31:58] Background - Type: image/jpeg, Size: 1598214 bytes
+[2025-11-01 13:31:58] Background image loaded successfully
+[2025-11-01 13:31:58] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-01 13:31:58] PSU logo loaded successfully
+[2025-11-01 13:31:58] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpD827.tmp
+[2025-11-01 13:31:58] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-01 13:31:58] Final BLOB sizes:
+[2025-11-01 13:31:58] - Background: 1598214 bytes
+[2025-11-01 13:31:58] - PSU Logo: 361441 bytes
+[2025-11-01 13:31:58] - Campus Logo: 390373 bytes
+[2025-11-01 13:31:58] UPDATING existing template ID: 5
+[2025-11-01 13:31:58] UPDATE result: SUCCESS
+[2025-11-01 13:31:58] Rows affected: 1
+[2025-11-01 13:31:58] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-01 13:36:33] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 13:36:33] Campus ID: 20
+[2025-11-01 13:36:33] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 13:36:33] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-01 13:36:33] Background image loaded successfully
+[2025-11-01 13:36:33] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-01 13:36:33] PSU logo loaded successfully
+[2025-11-01 13:36:33] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpDB5.tmp
+[2025-11-01 13:36:33] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-01 13:36:33] Final BLOB sizes:
+[2025-11-01 13:36:33] - Background: 471812 bytes
+[2025-11-01 13:36:33] - PSU Logo: 361441 bytes
+[2025-11-01 13:36:33] - Campus Logo: 390373 bytes
+[2025-11-01 13:36:33] UPDATING existing template ID: 5
+[2025-11-01 13:36:33] UPDATE result: SUCCESS
+[2025-11-01 13:36:33] Rows affected: 1
+[2025-11-01 13:36:33] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-01 13:36:33] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 13:36:33] Campus ID: 20
+[2025-11-01 13:36:33] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 13:36:33] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-01 13:36:33] Background image loaded successfully
+[2025-11-01 13:36:33] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-01 13:36:33] PSU logo loaded successfully
+[2025-11-01 13:36:33] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpDB9.tmp
+[2025-11-01 13:36:33] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-01 13:36:33] Final BLOB sizes:
+[2025-11-01 13:36:33] - Background: 471812 bytes
+[2025-11-01 13:36:33] - PSU Logo: 361441 bytes
+[2025-11-01 13:36:33] - Campus Logo: 390373 bytes
+[2025-11-01 13:36:33] UPDATING existing template ID: 5
+[2025-11-01 13:36:33] UPDATE result: SUCCESS
+[2025-11-01 13:36:33] Rows affected: 0
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 13:36:34] Campus ID: 20
+[2025-11-01 13:36:34] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 13:36:34] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-01 13:36:34] Background image loaded successfully
+[2025-11-01 13:36:34] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-01 13:36:34] PSU logo loaded successfully
+[2025-11-01 13:36:34] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpDB8.tmp
+[2025-11-01 13:36:34] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-01 13:36:34] Final BLOB sizes:
+[2025-11-01 13:36:34] - Background: 471812 bytes
+[2025-11-01 13:36:34] - PSU Logo: 361441 bytes
+[2025-11-01 13:36:34] - Campus Logo: 390373 bytes
+[2025-11-01 13:36:34] UPDATING existing template ID: 5
+[2025-11-01 13:36:34] UPDATE result: SUCCESS
+[2025-11-01 13:36:34] Rows affected: 1
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 13:36:34] Campus ID: 20
+[2025-11-01 13:36:34] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 13:36:34] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-01 13:36:34] Background image loaded successfully
+[2025-11-01 13:36:34] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-01 13:36:34] PSU logo loaded successfully
+[2025-11-01 13:36:34] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpDCB.tmp
+[2025-11-01 13:36:34] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-01 13:36:34] Final BLOB sizes:
+[2025-11-01 13:36:34] - Background: 471812 bytes
+[2025-11-01 13:36:34] - PSU Logo: 361441 bytes
+[2025-11-01 13:36:34] - Campus Logo: 390373 bytes
+[2025-11-01 13:36:34] UPDATING existing template ID: 5
+[2025-11-01 13:36:34] UPDATE result: SUCCESS
+[2025-11-01 13:36:34] Rows affected: 0
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 13:36:34] Campus ID: 20
+[2025-11-01 13:36:34] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 13:36:34] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-01 13:36:34] Background image loaded successfully
+[2025-11-01 13:36:34] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-01 13:36:34] PSU logo loaded successfully
+[2025-11-01 13:36:34] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpDCC.tmp
+[2025-11-01 13:36:34] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-01 13:36:34] Final BLOB sizes:
+[2025-11-01 13:36:34] - Background: 471812 bytes
+[2025-11-01 13:36:34] - PSU Logo: 361441 bytes
+[2025-11-01 13:36:34] - Campus Logo: 390373 bytes
+[2025-11-01 13:36:34] UPDATING existing template ID: 5
+[2025-11-01 13:36:34] UPDATE result: SUCCESS
+[2025-11-01 13:36:34] Rows affected: 0
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 13:36:34] Campus ID: 20
+[2025-11-01 13:36:34] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 13:36:34] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-01 13:36:34] Background image loaded successfully
+[2025-11-01 13:36:34] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-01 13:36:34] PSU logo loaded successfully
+[2025-11-01 13:36:34] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpDCD.tmp
+[2025-11-01 13:36:34] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-01 13:36:34] Final BLOB sizes:
+[2025-11-01 13:36:34] - Background: 471812 bytes
+[2025-11-01 13:36:34] - PSU Logo: 361441 bytes
+[2025-11-01 13:36:34] - Campus Logo: 390373 bytes
+[2025-11-01 13:36:34] UPDATING existing template ID: 5
+[2025-11-01 13:36:34] UPDATE result: SUCCESS
+[2025-11-01 13:36:34] Rows affected: 0
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-01 13:36:34] Campus ID: 20
+[2025-11-01 13:36:34] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-01 13:36:34] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-01 13:36:34] Background image loaded successfully
+[2025-11-01 13:36:34] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-01 13:36:34] PSU logo loaded successfully
+[2025-11-01 13:36:34] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpE2D.tmp
+[2025-11-01 13:36:34] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-01 13:36:34] Final BLOB sizes:
+[2025-11-01 13:36:34] - Background: 471812 bytes
+[2025-11-01 13:36:34] - PSU Logo: 361441 bytes
+[2025-11-01 13:36:34] - Campus Logo: 390373 bytes
+[2025-11-01 13:36:34] UPDATING existing template ID: 5
+[2025-11-01 13:36:34] UPDATE result: SUCCESS
+[2025-11-01 13:36:34] Rows affected: 0
+[2025-11-01 13:36:34] === TEMPLATE UPLOAD SUCCESS ===

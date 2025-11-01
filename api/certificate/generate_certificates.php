@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Generate Certificates for Achievers
  * This is the CORE certificate generation engine
@@ -26,12 +27,12 @@ try {
     // ═══════════════════════════════════════════
     // GET PARAMETERS
     // ═══════════════════════════════════════════
-    
+
     $semesterId = isset($_POST['semester_id']) ? intval($_POST['semester_id']) : 0;
     $campusId = isset($_POST['campus_id']) ? intval($_POST['campus_id']) : 0;
     $departmentId = isset($_POST['department_id']) ? intval($_POST['department_id']) : 0;
     $newOnly = isset($_POST['new_only']) ? intval($_POST['new_only']) : 1;
-    $includeTop25 = isset($_POST['include_top25']) ? intval($_POST['include_top25']) : 1;
+    $includeTop25 = isset($_POST['include_top25']) ? 1 : 0;
 
     if ($semesterId <= 0) {
         echo json_encode(['success' => false, 'message' => 'Please select a semester']);
@@ -41,7 +42,7 @@ try {
     // ═══════════════════════════════════════════
     // BUILD QUERY TO GET ACHIEVERS
     // ═══════════════════════════════════════════
-    
+
     $where = ['a.semester_id = :semester_id'];
     $params = [':semester_id' => $semesterId];
 
@@ -114,10 +115,10 @@ try {
     // ═══════════════════════════════════════════
     // PREPARE CERTIFICATE GENERATION
     // ═══════════════════════════════════════════
-    
+
     $certificatesDir = '../../certificates/generated/';
     $semesterDir = $certificatesDir . $semesterId . '/';
-    
+
     // Create directories if not exist
     if (!is_dir($certificatesDir)) {
         mkdir($certificatesDir, 0755, true);
@@ -133,9 +134,9 @@ try {
     // ═══════════════════════════════════════════
     // GENERATE CERTIFICATES
     // ═══════════════════════════════════════════
-    
+
     foreach ($achievers as $achiever) {
-        
+
         try {
             // Get campus template
             $templateStmt = $conn->prepare("
@@ -155,7 +156,7 @@ try {
 
             // Generate unique verification code
             $verificationCode = generateVerificationCode($semesterId, $achiever['campus_id'], $achiever['achiever_id']);
-            
+
             // Check if code already exists (extremely rare but safety check)
             $codeCheck = $conn->prepare("SELECT certificate_id FROM certificates WHERE verification_code = :code");
             $codeCheck->execute([':code' => $verificationCode]);
@@ -170,7 +171,7 @@ try {
 
             $pdfGenerated = generateCertificatePDF(
                 $pdfPath,
-                $achiever,
+                array_merge($achiever, ['include_top25_flag' => $includeTop25]), // ← NEW LINE
                 $template,
                 $verificationCode
             );
@@ -219,7 +220,6 @@ try {
                 ':recipient_id' => $achiever['student_id'],
                 ':message' => 'Your Certificate of Recognition is ready for download!'
             ]);
-
         } catch (Exception $e) {
             error_log("Certificate generation error for achiever {$achiever['achiever_id']}: " . $e->getMessage());
             $errors[] = "Error for {$achiever['student_name']}: " . $e->getMessage();
@@ -230,7 +230,7 @@ try {
     // ═══════════════════════════════════════════
     // LOG ACTIVITY
     // ═══════════════════════════════════════════
-    
+
     $logStmt = $conn->prepare("
         INSERT INTO activity_logs (user_id, action_description) 
         VALUES (:user_id, :description)
@@ -243,28 +243,26 @@ try {
     // ═══════════════════════════════════════════
     // RETURN RESULT
     // ═══════════════════════════════════════════
-    
-// Build a more descriptive message
-$message = "Successfully generated {$generatedCount} certificate(s)";
-if ($skippedCount > 0) {
-    $message .= " ({$skippedCount} skipped)";
-}
 
-$response = [
-    'success' => true,
-    'message' => $message,
-    'generated' => $generatedCount,
-    'skipped' => $skippedCount
-];
+    // Build a more descriptive message
+    $message = "Successfully generated {$generatedCount} certificate(s)";
+    if ($skippedCount > 0) {
+        $message .= " ({$skippedCount} skipped)";
+    }
 
-// Only add errors if there are any
-if (!empty($errors)) {
-    $response['errors'] = $errors;
-}
+    $response = [
+        'success' => true,
+        'message' => $message,
+        'generated' => $generatedCount,
+        'skipped' => $skippedCount
+    ];
 
-echo json_encode($response);
-    
+    // Only add errors if there are any
+    if (!empty($errors)) {
+        $response['errors'] = $errors;
+    }
 
+    echo json_encode($response);
 } catch (PDOException $e) {
     error_log("Certificate Generation Error: " . $e->getMessage());
     http_response_code(500);
@@ -281,7 +279,8 @@ echo json_encode($response);
 /**
  * Generate unique verification code
  */
-function generateVerificationCode($semesterId, $campusId, $achieverId) {
+function generateVerificationCode($semesterId, $campusId, $achieverId)
+{
     $year = date('Y');
     $random = strtoupper(substr(md5(uniqid($achieverId, true)), 0, 6));
     return "LUMINA-{$year}-C{$campusId}-S{$semesterId}-{$random}";
@@ -293,8 +292,9 @@ function generateVerificationCode($semesterId, $campusId, $achieverId) {
 /**
  * Generate Certificate PDF using FPDF with BLOB support
  */
-function generateCertificatePDF($outputPath, $achiever, $template, $verificationCode) {
-    
+function generateCertificatePDF($outputPath, $achiever, $template, $verificationCode)
+{
+
     try {
         // Create PDF instance (A4 landscape for certificate)
         $pdf = new FPDF('L', 'mm', 'A4');
@@ -304,12 +304,12 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // BACKGROUND IMAGE FROM BLOB
         // ═══════════════════════════════════════════
-        
+
         if (!empty($template['background_image_blob'])) {
             // Create temporary file from BLOB
             $tempBg = sys_get_temp_dir() . '/cert_bg_' . uniqid() . '.jpg';
             file_put_contents($tempBg, $template['background_image_blob']);
-            
+
             if (file_exists($tempBg)) {
                 $pdf->Image($tempBg, 0, 0, 297, 210); // Full A4 landscape
                 unlink($tempBg); // Delete temp file
@@ -318,7 +318,7 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
             // Default background color if no image
             $pdf->SetFillColor(255, 255, 255);
             $pdf->Rect(0, 0, 297, 210, 'F');
-            
+
             // Add border
             $pdf->SetDrawColor(165, 0, 0); // Maroon
             $pdf->SetLineWidth(1);
@@ -328,12 +328,12 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // LOGOS FROM BLOB
         // ═══════════════════════════════════════════
-        
+
         // PSU Main Logo (left) FROM BLOB
         if (!empty($template['psu_main_logo_blob'])) {
             $tempPsu = sys_get_temp_dir() . '/cert_psu_' . uniqid() . '.png';
             file_put_contents($tempPsu, $template['psu_main_logo_blob']);
-            
+
             if (file_exists($tempPsu)) {
                 $pdf->Image($tempPsu, 40, 20, 25, 25);
                 unlink($tempPsu);
@@ -344,7 +344,7 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         if (!empty($template['campus_logo_blob'])) {
             $tempCampus = sys_get_temp_dir() . '/cert_campus_' . uniqid() . '.png';
             file_put_contents($tempCampus, $template['campus_logo_blob']);
-            
+
             if (file_exists($tempCampus)) {
                 $pdf->Image($tempCampus, 232, 20, 25, 25);
                 unlink($tempCampus);
@@ -354,7 +354,7 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // HEADER - UNIVERSITY NAME
         // ═══════════════════════════════════════════
-        
+
         $pdf->SetFont('Arial', 'B', 18);
         $pdf->SetTextColor(165, 0, 0); // Maroon
         $pdf->SetY(25);
@@ -368,7 +368,7 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // CERTIFICATE TITLE
         // ═══════════════════════════════════════════
-        
+
         $pdf->SetY(55);
         $pdf->SetFont('Arial', 'B', 24);
         $pdf->SetTextColor(165, 0, 0);
@@ -377,7 +377,7 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // RECOGNITION INTRO TEXT
         // ═══════════════════════════════════════════
-        
+
         $pdf->SetY(75);
         $pdf->SetFont('Arial', 'I', 12);
         $pdf->SetTextColor(60, 60, 60);
@@ -386,7 +386,7 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // STUDENT NAME (HIGHLIGHTED)
         // ═══════════════════════════════════════════
-        
+
         $pdf->SetY(88);
         $pdf->SetFont('Arial', 'B', 22);
         $pdf->SetTextColor(0, 0, 0);
@@ -401,44 +401,45 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // ACHIEVEMENT DETAILS
         // ═══════════════════════════════════════════
-        
+
         $pdf->SetY(107);
         $pdf->SetFont('Arial', '', 11);
         $pdf->SetTextColor(50, 50, 50);
-        
+
         $achievementText = "for being recognized as an Academic Achiever\n";
         $achievementText .= "with a General Weighted Average of {$achiever['gwa']}\n";
-        
+
         // Department rank
-        if ($achiever['rank_department']) {
+        // Department rank - ALWAYS SHOW
+        if (!empty($achiever['rank_department']) && !empty($achiever['department_name'])) {
             $achievementText .= "Ranked #{$achiever['rank_department']} in {$achiever['department_name']}\n";
         }
         
-        // Overall rank (Top 25)
-        if ($achiever['is_top25'] && $achiever['rank_overall']) {
+        // Overall rank (Top 25) - ONLY IF CHECKBOX IS CHECKED
+        if ($achiever['is_top25'] && !empty($achiever['rank_overall']) && !empty($achiever['include_top25_flag'])) {
             $achievementText .= "Overall Campus Rank: #{$achiever['rank_overall']} (Top 25)\n";
         }
-        
+
         $achievementText .= "\n{$achiever['semester_name']}";
-        
+
         $pdf->MultiCell(0, 6, $achievementText, 0, 'C');
 
         // ═══════════════════════════════════════════
         // SIGNATURE SECTION
         // ═══════════════════════════════════════════
-        
+
         $pdf->SetY(155);
-        
+
         // Campus Head Signature
         if (!empty($template['campus_head_name'])) {
             $pdf->SetFont('Arial', 'B', 12);
             $pdf->SetTextColor(0, 0, 0);
             $pdf->Cell(0, 6, strtoupper($template['campus_head_name']), 0, 1, 'C');
-            
+
             $pdf->SetFont('Arial', '', 10);
             $pdf->SetTextColor(80, 80, 80);
             $pdf->Cell(0, 5, $template['campus_head_title'], 0, 1, 'C');
-            
+
             // Signature line
             $pdf->SetY(150);
             $pdf->SetDrawColor(100, 100, 100);
@@ -449,50 +450,50 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // FOOTER - DATE AND LOCATION
         // ═══════════════════════════════════════════
-        
+
         $pdf->SetY(175);
         $pdf->SetFont('Arial', 'I', 9);
         $pdf->SetTextColor(100, 100, 100);
-        
+
         $issueDate = date('F d, Y');
         $footerText = "Issued on {$issueDate}";
-        
+
         if (!empty($template['issuance_location'])) {
             $footerText .= " at {$template['issuance_location']}";
         }
-        
+
         $pdf->Cell(0, 5, $footerText, 0, 1, 'C');
 
         // ═══════════════════════════════════════════
         // VERIFICATION CODE
         // ═══════════════════════════════════════════
-        
+
         $pdf->SetY(188);
         $pdf->SetFont('Courier', 'B', 8);
         $pdf->SetTextColor(120, 120, 120);
         $pdf->Cell(0, 4, "Verification Code: {$verificationCode}", 0, 1, 'C');
-        
+
         $pdf->SetFont('Arial', '', 7);
         $pdf->Cell(0, 3, "Verify authenticity at: lumina.psu.edu.ph/verify", 0, 1, 'C');
 
         // ═══════════════════════════════════════════
         // DECORATIVE ELEMENTS (Optional)
         // ═══════════════════════════════════════════
-        
+
         // Top left corner decoration
         $pdf->SetDrawColor(165, 0, 0);
         $pdf->SetLineWidth(0.8);
         $pdf->Line(15, 15, 30, 15);
         $pdf->Line(15, 15, 15, 30);
-        
+
         // Top right corner
         $pdf->Line(267, 15, 282, 15);
         $pdf->Line(282, 15, 282, 30);
-        
+
         // Bottom left corner
         $pdf->Line(15, 195, 30, 195);
         $pdf->Line(15, 180, 15, 195);
-        
+
         // Bottom right corner
         $pdf->Line(267, 195, 282, 195);
         $pdf->Line(282, 180, 282, 195);
@@ -500,14 +501,12 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         // ═══════════════════════════════════════════
         // OUTPUT PDF
         // ═══════════════════════════════════════════
-        
-        $pdf->Output('F', $outputPath);
-        
-        return file_exists($outputPath);
 
+        $pdf->Output('F', $outputPath);
+
+        return file_exists($outputPath);
     } catch (Exception $e) {
         error_log("PDF Generation Error: " . $e->getMessage());
         return false;
     }
 }
-?>
