@@ -244,15 +244,25 @@ try {
     // RETURN RESULT
     // ═══════════════════════════════════════════
     
-    echo json_encode([
-        'success' => true,
-        'message' => 'Certificate generation completed',
-        'generated' => $generatedCount,
-        'skipped' => $skippedCount,
-        'total' => count($achievers),
-        'errors' => $errors
-    ]);
+// Build a more descriptive message
+$message = "Successfully generated {$generatedCount} certificate(s)";
+if ($skippedCount > 0) {
+    $message .= " ({$skippedCount} skipped)";
+}
 
+$response = [
+    'success' => true,
+    'message' => $message,
+    'generated' => $generatedCount,
+    'skipped' => $skippedCount
+];
+
+// Only add errors if there are any
+if (!empty($errors)) {
+    $response['errors'] = $errors;
+}
+
+echo json_encode($response);
     
 
 } catch (PDOException $e) {
@@ -280,22 +290,29 @@ function generateVerificationCode($semesterId, $campusId, $achieverId) {
 /**
  * Generate Certificate PDF using FPDF
  */
+/**
+ * Generate Certificate PDF using FPDF with BLOB support
+ */
 function generateCertificatePDF($outputPath, $achiever, $template, $verificationCode) {
     
     try {
         // Create PDF instance (A4 landscape for certificate)
-        $pdf = new FPDF('L', 'mm', 'A4'); // Landscape, millimeters, A4 size
+        $pdf = new FPDF('L', 'mm', 'A4');
         $pdf->AddPage();
         $pdf->SetAutoPageBreak(false);
 
         // ═══════════════════════════════════════════
-        // BACKGROUND IMAGE
+        // BACKGROUND IMAGE FROM BLOB
         // ═══════════════════════════════════════════
         
-        if (!empty($template['background_image'])) {
-            $bgPath = '../../' . $template['background_image'];
-            if (file_exists($bgPath)) {
-                $pdf->Image($bgPath, 0, 0, 297, 210); // Full A4 landscape
+        if (!empty($template['background_image_blob'])) {
+            // Create temporary file from BLOB
+            $tempBg = sys_get_temp_dir() . '/cert_bg_' . uniqid() . '.jpg';
+            file_put_contents($tempBg, $template['background_image_blob']);
+            
+            if (file_exists($tempBg)) {
+                $pdf->Image($tempBg, 0, 0, 297, 210); // Full A4 landscape
+                unlink($tempBg); // Delete temp file
             }
         } else {
             // Default background color if no image
@@ -309,22 +326,28 @@ function generateCertificatePDF($outputPath, $achiever, $template, $verification
         }
 
         // ═══════════════════════════════════════════
-        // LOGOS
+        // LOGOS FROM BLOB
         // ═══════════════════════════════════════════
         
-        // PSU Main Logo (left)
-        if (!empty($template['psu_main_logo'])) {
-            $psuLogoPath = '../../' . $template['psu_main_logo'];
-            if (file_exists($psuLogoPath)) {
-                $pdf->Image($psuLogoPath, 40, 20, 25, 25);
+        // PSU Main Logo (left) FROM BLOB
+        if (!empty($template['psu_main_logo_blob'])) {
+            $tempPsu = sys_get_temp_dir() . '/cert_psu_' . uniqid() . '.png';
+            file_put_contents($tempPsu, $template['psu_main_logo_blob']);
+            
+            if (file_exists($tempPsu)) {
+                $pdf->Image($tempPsu, 40, 20, 25, 25);
+                unlink($tempPsu);
             }
         }
 
-        // Campus Logo (right)
-        if (!empty($template['campus_logo'])) {
-            $campusLogoPath = '../../' . $template['campus_logo'];
-            if (file_exists($campusLogoPath)) {
-                $pdf->Image($campusLogoPath, 232, 20, 25, 25);
+        // Campus Logo (right) FROM BLOB
+        if (!empty($template['campus_logo_blob'])) {
+            $tempCampus = sys_get_temp_dir() . '/cert_campus_' . uniqid() . '.png';
+            file_put_contents($tempCampus, $template['campus_logo_blob']);
+            
+            if (file_exists($tempCampus)) {
+                $pdf->Image($tempCampus, 232, 20, 25, 25);
+                unlink($tempCampus);
             }
         }
 

@@ -257,23 +257,37 @@ function initCertificate() {
       
       const data = await res.json();
       
-      if (data.success) {
-        Swal.fire({
-          icon: 'success',
-          title: 'Generation Complete',
-          html: `
-            <p><strong>${data.generated}</strong> certificates generated</p>
-            <p><strong>${data.skipped}</strong> already existed</p>
-          `,
-          confirmButtonText: 'OK'
-        });
-        
-        loadCertificates();
-        loadRecentActivity();
-        updateStats();
-      } else {
-        Swal.fire('Error', data.message || 'Failed to generate certificates', 'error');
+     if (data.success) {
+      // SUCCESS - Certificates generated
+      let message = `<p><strong>${data.generated}</strong> certificate(s) generated successfully</p>`;
+      
+      if (data.skipped > 0) {
+        message += `<p><strong>${data.skipped}</strong> skipped (already exist)</p>`;
       }
+      
+      // Show errors if any
+      if (data.errors && data.errors.length > 0) {
+        message += '<hr><div class="text-start"><p class="text-danger"><strong>⚠️ Errors:</strong></p><ul>';
+        data.errors.forEach(err => {
+          message += `<li class="text-danger">${err}</li>`;
+        });
+        message += '</ul></div>';
+      }
+      
+      Swal.fire({
+        icon: data.errors && data.errors.length > 0 ? 'warning' : 'success',
+        title: 'Generation Complete!',
+        html: message,
+        confirmButtonText: 'OK',
+        width: '600px'
+      });
+      
+      loadCertificates();
+      loadRecentActivity();
+      updateStats();
+    } else {
+      Swal.fire('Error', data.message || 'Failed to generate certificates', 'error');
+    }
     } catch (err) {
       console.error(err);
       Swal.fire('Error', 'Failed to generate certificates', 'error');
