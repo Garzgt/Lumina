@@ -1,45 +1,18 @@
 
-CREATE TABLE `achievers` (
-  `achiever_id` int(11) NOT NULL AUTO_INCREMENT,
-  `student_id` int(11) DEFAULT NULL,
-  `semester_id` int(11) DEFAULT NULL,
-  `gwa` decimal(4,2) DEFAULT NULL,
-  `rank_department` int(11) DEFAULT NULL,
-  `rank_overall` int(11) DEFAULT NULL,
-  `campus_id` int(11) DEFAULT NULL,
-  `department_id` int(11) DEFAULT NULL,
-  `course_id` int(11) DEFAULT NULL,
-  `is_top25` tinyint(1) DEFAULT 0,
-  `published_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`achiever_id`),
-  KEY `student_id` (`student_id`),
-  KEY `semester_id` (`semester_id`),
-  KEY `campus_id` (`campus_id`),
-  KEY `department_id` (`department_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `activity_logs` (
-  `log_id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) DEFAULT NULL,
-  `action_description` varchar(255) DEFAULT NULL,
-  `timestamp` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`log_id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `ban_emails` (
-  `ban_id` int(11) NOT NULL AUTO_INCREMENT,
-  `email` varchar(150) NOT NULL,
-  `reason` varchar(255) DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`ban_id`),
-  UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `campuses` (
   `campus_id` int(11) NOT NULL AUTO_INCREMENT,
   `campus_name` varchar(100) NOT NULL,
   PRIMARY KEY (`campus_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `departments` (
+  `department_id` int(11) NOT NULL AUTO_INCREMENT,
+  `department_name` varchar(100) NOT NULL,
+  `campus_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`department_id`),
+  KEY `campus_id` (`campus_id`),
+  FOREIGN KEY (`campus_id`) REFERENCES `campuses`(`campus_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `courses` (
@@ -48,78 +21,9 @@ CREATE TABLE `courses` (
   `course_name` varchar(100) NOT NULL,
   `department_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`course_id`),
-  UNIQUE KEY `course_code` (`course_code`),
-  KEY `department_id` (`department_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `departments` (
-  `department_id` int(11) NOT NULL AUTO_INCREMENT,
-  `department_name` varchar(100) NOT NULL,
-  `campus_id` int(11) DEFAULT NULL,
-  PRIMARY KEY (`department_id`),
-  KEY `campus_id` (`campus_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `email_verifications` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `email` varchar(150) NOT NULL,
-  `code` varchar(10) NOT NULL,
-  `created_at` datetime DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`),
-  KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `grades_parsed` (
-  `grade_id` int(11) NOT NULL AUTO_INCREMENT,
-  `submission_id` int(11) NOT NULL,
-  `course_code` varchar(50) DEFAULT NULL,
-  `descriptive_title` varchar(150) DEFAULT NULL,
-  `units` decimal(4,2) DEFAULT NULL,
-  `equivalent_grade` decimal(4,2) DEFAULT NULL,
-  `remark` varchar(20) DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`grade_id`),
-  KEY `submission_id` (`submission_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `notifications` (
-  `notification_id` int(11) NOT NULL AUTO_INCREMENT,
-  `recipient_id` int(11) DEFAULT NULL,
-  `message` text DEFAULT NULL,
-  `type` enum('submission_status','reminder','announcement') DEFAULT NULL,
-  `is_read` tinyint(1) DEFAULT 0,
-  `sent_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`notification_id`),
-  KEY `recipient_id` (`recipient_id`),
-  KEY `is_read` (`is_read`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `official_grades` (
-  `grade_id` int(11) NOT NULL AUTO_INCREMENT,
-  `teacher_id` int(11) DEFAULT NULL,
-  `semester_id` int(11) DEFAULT NULL,
-  `subject_name` varchar(100) DEFAULT NULL,
-  `section` varchar(50) DEFAULT NULL,
-  `department_id` int(11) DEFAULT NULL,
-  `campus_id` int(11) DEFAULT NULL,
-  `grade_file` varchar(255) DEFAULT NULL,
-  `grade_file_blob` longblob DEFAULT NULL,
-  `grade_file_mime` varchar(50) DEFAULT NULL,
-  `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`grade_id`),
-  KEY `teacher_id` (`teacher_id`),
-  KEY `semester_id` (`semester_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `remember_tokens` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) NOT NULL,
-  `token` varchar(255) NOT NULL,
-  `expires_at` datetime NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `token` (`token`),
-  KEY `user_id` (`user_id`)
+  KEY `department_id` (`department_id`),
+  KEY `idx_course_code` (`course_code`),
+  FOREIGN KEY (`department_id`) REFERENCES `departments`(`department_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `semesters` (
@@ -131,6 +35,84 @@ CREATE TABLE `semesters` (
   `submission_end` date DEFAULT NULL,
   `is_published` tinyint(1) DEFAULT 0,
   PRIMARY KEY (`semester_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `users` (
+  `user_id` int(11) NOT NULL AUTO_INCREMENT,
+  `full_name` varchar(150) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` enum('student','admin','teacher') NOT NULL,
+  `campus_id` int(11) DEFAULT NULL,
+  `department_id` int(11) DEFAULT NULL,
+  `course_id` int(11) DEFAULT NULL,
+  `profile_picture` varchar(255) DEFAULT NULL,
+  `profile_picture_blob` longblob DEFAULT NULL,
+  `profile_picture_mime` varchar(50) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `is_verified` tinyint(1) DEFAULT 0,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `email` (`email`),
+  KEY `campus_id` (`campus_id`),
+  KEY `department_id` (`department_id`),
+  KEY `course_id` (`course_id`),
+  KEY `role` (`role`),
+  FOREIGN KEY (`campus_id`) REFERENCES `campuses`(`campus_id`) ON DELETE SET NULL,
+  FOREIGN KEY (`department_id`) REFERENCES `departments`(`department_id`) ON DELETE SET NULL,
+  FOREIGN KEY (`course_id`) REFERENCES `courses`(`course_id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `ban_emails` (
+  `ban_id` int(11) NOT NULL AUTO_INCREMENT,
+  `email` varchar(150) NOT NULL,
+  `reason` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`ban_id`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `email_verifications` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `email` varchar(150) NOT NULL,
+  `code` varchar(10) NOT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `remember_tokens` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `token` (`token`),
+  KEY `user_id` (`user_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `activity_logs` (
+  `log_id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) DEFAULT NULL,
+  `action_description` varchar(255) DEFAULT NULL,
+  `timestamp` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`log_id`),
+  KEY `user_id` (`user_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `notifications` (
+  `notification_id` int(11) NOT NULL AUTO_INCREMENT,
+  `recipient_id` int(11) DEFAULT NULL,
+  `message` text DEFAULT NULL,
+  `type` enum('submission_status','reminder','announcement') DEFAULT NULL,
+  `is_read` tinyint(1) DEFAULT 0,
+  `sent_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`notification_id`),
+  KEY `recipient_id` (`recipient_id`),
+  KEY `is_read` (`is_read`),
+  FOREIGN KEY (`recipient_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `submissions` (
@@ -156,7 +138,23 @@ CREATE TABLE `submissions` (
   PRIMARY KEY (`submission_id`),
   KEY `student_id` (`student_id`),
   KEY `semester_id` (`semester_id`),
-  KEY `status` (`status`)
+  KEY `status` (`status`),
+  FOREIGN KEY (`student_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `grades_parsed` (
+  `grade_id` int(11) NOT NULL AUTO_INCREMENT,
+  `submission_id` int(11) NOT NULL,
+  `course_code` varchar(50) DEFAULT NULL,
+  `descriptive_title` varchar(150) DEFAULT NULL,
+  `units` decimal(4,2) DEFAULT NULL,
+  `equivalent_grade` decimal(4,2) DEFAULT NULL,
+  `remark` varchar(20) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`grade_id`),
+  KEY `submission_id` (`submission_id`),
+  FOREIGN KEY (`submission_id`) REFERENCES `submissions`(`submission_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `submitted_subjects` (
@@ -172,51 +170,67 @@ CREATE TABLE `submitted_subjects` (
   PRIMARY KEY (`subject_record_id`),
   KEY `submission_id` (`submission_id`),
   KEY `student_id` (`student_id`),
-  KEY `semester_id` (`semester_id`)
+  KEY `semester_id` (`semester_id`),
+  FOREIGN KEY (`submission_id`) REFERENCES `submissions`(`submission_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`student_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE `users` (
-  `user_id` int(11) NOT NULL AUTO_INCREMENT,
-  `full_name` varchar(150) NOT NULL,
-  `email` varchar(100) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  `role` enum('student','admin','teacher') NOT NULL,
+CREATE TABLE `official_grades` (
+  `grade_id` int(11) NOT NULL AUTO_INCREMENT,
+  `teacher_id` int(11) DEFAULT NULL,
+  `semester_id` int(11) DEFAULT NULL,
+  `subject_name` varchar(100) DEFAULT NULL,
+  `section` varchar(50) DEFAULT NULL,
+  `department_id` int(11) DEFAULT NULL,
+  `campus_id` int(11) DEFAULT NULL,
+  `grade_file` varchar(255) DEFAULT NULL,
+  `grade_file_blob` longblob DEFAULT NULL,
+  `grade_file_mime` varchar(50) DEFAULT NULL,
+  `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`grade_id`),
+  KEY `teacher_id` (`teacher_id`),
+  KEY `semester_id` (`semester_id`),
+  FOREIGN KEY (`teacher_id`) REFERENCES `users`(`user_id`) ON DELETE SET NULL,
+  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE `achievers` (
+  `achiever_id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_id` int(11) DEFAULT NULL,
+  `semester_id` int(11) DEFAULT NULL,
+  `gwa` decimal(4,2) DEFAULT NULL,
+  `rank_department` int(11) DEFAULT NULL,
+  `rank_overall` int(11) DEFAULT NULL,
   `campus_id` int(11) DEFAULT NULL,
   `department_id` int(11) DEFAULT NULL,
   `course_id` int(11) DEFAULT NULL,
-  `profile_picture` varchar(255) DEFAULT NULL,
-  `profile_picture_blob` longblob DEFAULT NULL,
-  `profile_picture_mime` varchar(50) DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `is_verified` tinyint(1) DEFAULT 0,
-  PRIMARY KEY (`user_id`),
-  UNIQUE KEY `email` (`email`),
+  `is_top25` tinyint(1) DEFAULT 0,
+  `published_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`achiever_id`),
+  KEY `student_id` (`student_id`),
+  KEY `semester_id` (`semester_id`),
   KEY `campus_id` (`campus_id`),
   KEY `department_id` (`department_id`),
-  KEY `course_id` (`course_id`),
-  KEY `role` (`role`)
+  FOREIGN KEY (`student_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`campus_id`) REFERENCES `campuses`(`campus_id`) ON DELETE SET NULL,
+  FOREIGN KEY (`department_id`) REFERENCES `departments`(`department_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-
 
 CREATE TABLE `certificate_templates` (
   `template_id` int(11) NOT NULL AUTO_INCREMENT,
   `campus_id` int(11) NOT NULL,
   `template_name` varchar(100) DEFAULT NULL,
-  
-  -- File paths (optional - can keep for backward compatibility)
   `background_image` varchar(255) DEFAULT NULL,
   `background_image_blob` LONGBLOB DEFAULT NULL,
   `background_image_mime` varchar(50) DEFAULT NULL,
-  
   `psu_main_logo` varchar(255) DEFAULT 'logos/psu-main-logo.png',
   `psu_main_logo_blob` LONGBLOB DEFAULT NULL,
   `psu_main_logo_mime` varchar(50) DEFAULT NULL,
-  
   `campus_logo` varchar(255) DEFAULT NULL,
   `campus_logo_blob` LONGBLOB DEFAULT NULL,
   `campus_logo_mime` varchar(50) DEFAULT NULL,
-  
   `university_name` varchar(150) DEFAULT 'Pampanga State University',
   `campus_display_name` varchar(100) DEFAULT NULL,
   `certificate_title` varchar(100) DEFAULT 'CERTIFICATE OF RECOGNITION',
@@ -229,9 +243,8 @@ CREATE TABLE `certificate_templates` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`template_id`),
   UNIQUE KEY `campus_id` (`campus_id`),
-  FOREIGN KEY (`campus_id`) REFERENCES `campuses`(`campus_id`)
+  FOREIGN KEY (`campus_id`) REFERENCES `campuses`(`campus_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
 
 CREATE TABLE `certificates` (
   `certificate_id` int(11) NOT NULL AUTO_INCREMENT,
@@ -250,15 +263,7 @@ CREATE TABLE `certificates` (
   KEY `achiever_id` (`achiever_id`),
   KEY `student_id` (`student_id`),
   KEY `semester_id` (`semester_id`),
-  FOREIGN KEY (`achiever_id`) REFERENCES `achievers`(`achiever_id`),
-  FOREIGN KEY (`student_id`) REFERENCES `users`(`user_id`),
-  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`)
+  FOREIGN KEY (`achiever_id`) REFERENCES `achievers`(`achiever_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`student_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-
-
-
--- ====================================================
--- Schema created successfully!
--- Total tables: 17
--- ====================================================
