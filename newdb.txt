@@ -181,9 +181,11 @@ CREATE TABLE `official_grades` (
   `teacher_id` int(11) DEFAULT NULL,
   `semester_id` int(11) DEFAULT NULL,
   `subject_name` varchar(100) DEFAULT NULL,
+  `course_code` varchar(50) DEFAULT NULL,
   `section` varchar(50) DEFAULT NULL,
   `department_id` int(11) DEFAULT NULL,
   `campus_id` int(11) DEFAULT NULL,
+  `course_id` int(11) DEFAULT NULL,
   `grade_file` varchar(255) DEFAULT NULL,
   `grade_file_blob` longblob DEFAULT NULL,
   `grade_file_mime` varchar(50) DEFAULT NULL,
@@ -191,8 +193,14 @@ CREATE TABLE `official_grades` (
   PRIMARY KEY (`grade_id`),
   KEY `teacher_id` (`teacher_id`),
   KEY `semester_id` (`semester_id`),
+  KEY `course_id` (`course_id`),
+  KEY `idx_course_code_section` (`course_code`, `section`),
+  KEY `idx_dept_campus` (`department_id`, `campus_id`),
   FOREIGN KEY (`teacher_id`) REFERENCES `users`(`user_id`) ON DELETE SET NULL,
-  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`) ON DELETE CASCADE
+  FOREIGN KEY (`semester_id`) REFERENCES `semesters`(`semester_id`) ON DELETE CASCADE,
+  FOREIGN KEY (`course_id`) REFERENCES `courses`(`course_id`) ON DELETE SET NULL,
+  FOREIGN KEY (`department_id`) REFERENCES `departments`(`department_id`) ON DELETE SET NULL,
+  FOREIGN KEY (`campus_id`) REFERENCES `campuses`(`campus_id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE `achievers` (

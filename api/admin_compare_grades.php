@@ -14,6 +14,7 @@ $qInfo = $conn->prepare("
   SELECT s.submission_id, s.student_id, s.semester_id,
          u.full_name, u.email,
          u.course_id, c.course_code,
+         u.department_id, u.campus_id,
          se.semester_name, s.status
     FROM submissions s
     JOIN users u  ON s.student_id = u.user_id
@@ -33,28 +34,31 @@ if (!empty($info['email'])) {
   $studentNum = $parts[0];
 }
 
-/* ---------- Subjects ---------- */
+/* ---------- Subjects with UPDATED JOIN LOGIC ---------- */
 $q = $conn->prepare("
   SELECT 
     ss.subject_record_id,
-    ss.course_code, ss.section, ss.units, ss.equivalent_grade AS student_grade,
-    og.grade_id, og.grade_file, t.full_name AS teacher_name,
-    og.subject_name AS teacher_course_code
+    ss.course_code, 
+    ss.section, 
+    ss.units, 
+    ss.equivalent_grade AS student_grade,
+    og.grade_id, 
+    og.grade_file, 
+    og.subject_name AS teacher_subject_name,
+    og.course_code AS teacher_course_code,
+    t.full_name AS teacher_name
   FROM submitted_subjects ss
   LEFT JOIN official_grades og
     ON og.semester_id = ss.semester_id
-    AND og.subject_name = ss.course_code
-    AND og.section = ss.section
-    AND og.department_id = (
-      SELECT department_id FROM users WHERE user_id = ss.student_id
-    )
-    AND og.campus_id = (
-      SELECT campus_id FROM users WHERE user_id = ss.student_id
-    )
+    AND UPPER(TRIM(og.course_code)) = UPPER(TRIM(ss.course_code))
+    AND UPPER(TRIM(og.section)) = UPPER(TRIM(ss.section))
+    AND og.department_id = ?
+    AND og.campus_id = ?
   LEFT JOIN users t ON t.user_id = og.teacher_id
   WHERE ss.submission_id = ?
+  ORDER BY ss.subject_record_id ASC
 ");
-$q->execute([$subId]);
+$q->execute([$info['department_id'], $info['campus_id'], $subId]);
 $rows = $q->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -214,6 +218,16 @@ $rows = $q->fetchAll(PDO::FETCH_ASSOC);
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
+.match-info {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+
+.match-info i {
+  font-size: 0.75rem;
+}
+
 @media (max-width: 768px) {
   .document-card {
     margin-bottom: 1rem;
@@ -368,16 +382,17 @@ $rows = $q->fetchAll(PDO::FETCH_ASSOC);
     <thead class="table-maroon text-white">
       <tr>
         <th>#</th>
-        <th>Course Code</th>
-        <th>Section</th>
+        <th>Student's Course Code</th>
+        <th>Year & Section</th>
         <th>Units</th>
         <th>Student Grade</th>
         <th>Official Grade</th>
         <th>Grade Status</th>
         <th>Teacher File</th>
+        <th>Teacher Subject</th>
         <th>Teacher Course Code</th>
         <th>Teacher</th>
-        <th>Status</th>
+        <th>Match Status</th>
       </tr>
     </thead>
     <tbody>
@@ -386,7 +401,8 @@ $rows = $q->fetchAll(PDO::FETCH_ASSOC);
     foreach($rows as $r){
       $hasRecord = $r['grade_file'] ? true : false;
       $clr   = $hasRecord ? 'success' : 'danger';
-      $status = $hasRecord ? 'Match' : 'No record';
+      $status = $hasRecord ? 'Found' : 'Not Found';
+      
       echo "<tr class='table-$clr' data-subject-id='{$r['subject_record_id']}'>
               <td>$i</td>
               <td>
@@ -397,30 +413,43 @@ $rows = $q->fetchAll(PDO::FETCH_ASSOC);
               </td>
               <td>{$r['section']}</td>
               <td>{$r['units']}</td>
-              <td>{$r['student_grade']}</td>
+              <td><strong>{$r['student_grade']}</strong></td>
               <td>";
+      
       if ($hasRecord && $studentNum) {
-          echo "<span class=\"official-grade\" data-grade-id=\"{$r['grade_id']}\" data-student-no=\"{$studentNum}\" data-student-grade=\"{$r['student_grade']}\">Checking...</span>";
+          echo "<span class=\"official-grade\" data-grade-id=\"{$r['grade_id']}\" data-student-no=\"{$studentNum}\" data-student-grade=\"{$r['student_grade']}\">
+                  <i class='bi bi-hourglass-split'></i> Checking...
+                </span>";
       } else {
-          echo "—";
+          echo "<span class='text-muted'>—</span>";
       }
+      
       echo "</td>
               <td>";
+      
       if ($hasRecord && $studentNum) {
-          echo "<span class=\"grade-status\" data-grade-id=\"{$r['grade_id']}\" data-student-no=\"{$studentNum}\" data-student-grade=\"{$r['student_grade']}\">Checking...</span>";
+          echo "<span class=\"grade-status\" data-grade-id=\"{$r['grade_id']}\" data-student-no=\"{$studentNum}\" data-student-grade=\"{$r['student_grade']}\">
+                  <i class='bi bi-hourglass-split'></i> Checking...
+                </span>";
       } else {
-          echo "—";
+          echo "<span class='badge bg-secondary'>N/A</span>";
       }
+      
       echo "</td>
               <td>";
+      
       if ($hasRecord) {
-          echo "<a href=\"../download_grade.php?id={$r['grade_id']}\" target=\"_blank\" class=\"text-maroon\"><i class=\"bi bi-download\"></i> View</a>";
+          echo "<a href=\"../download_grade.php?id={$r['grade_id']}\" target=\"_blank\" class=\"btn btn-sm btn-outline-primary\">
+                  <i class=\"bi bi-download\"></i> View
+                </a>";
       } else {
-          echo "—";
+          echo "<span class='text-muted'>—</span>";
       }
+      
       echo "</td>
+              <td>".htmlspecialchars($r['teacher_subject_name'] ?? '—')."</td>
               <td>".htmlspecialchars($r['teacher_course_code'] ?? '—')."</td>
-              <td>".($r['teacher_name']??'—')."</td>
+              <td>".htmlspecialchars($r['teacher_name'] ?? '—')."</td>
               <td><span class='badge bg-$clr'>".ucfirst($status)."</span></td>
             </tr>";
       $i++;
@@ -429,6 +458,13 @@ $rows = $q->fetchAll(PDO::FETCH_ASSOC);
     </tbody>
   </table>
 </div>
+
+<?php if (count($rows) === 0): ?>
+<div class="alert alert-warning">
+  <i class="bi bi-exclamation-triangle"></i>
+  No subjects found in this submission.
+</div>
+<?php endif; ?>
 
 <script>
 // ═══════════════════════════════════════════════════════════
@@ -465,8 +501,12 @@ document.querySelectorAll('.btn-save-course').forEach(btn => {
         Swal.fire({
           icon: 'success',
           title: 'Updated!',
-          text: 'Course code updated successfully.',
+          text: 'Course code updated successfully. Reloading comparison...',
+          timer: 1500,
           confirmButtonColor: '#A50000'
+        }).then(() => {
+          // Reload the modal content
+          location.reload();
         });
       } else {
         Swal.fire({
@@ -502,29 +542,34 @@ document.querySelectorAll('.official-grade').forEach(span => {
     .then(res => res.json())
     .then(data => {
       if (data.success) {
-        span.textContent = data.official_grade;
+        span.innerHTML = `<strong>${data.official_grade}</strong>`;
         
         // Update the status cell in the same row
         const statusSpan = span.closest('tr').querySelector('.grade-status');
         if (statusSpan) {
-          statusSpan.textContent = data.is_match ? 'Match' : 'Mismatch';
-          statusSpan.className = 'grade-status badge ' + (data.is_match ? 'bg-success' : 'bg-danger');
+          statusSpan.innerHTML = data.is_match 
+            ? '<span class="badge bg-success"><i class="bi bi-check-circle"></i> Match</span>' 
+            : '<span class="badge bg-danger"><i class="bi bi-x-circle"></i> Mismatch</span>';
+        }
+        
+        // Change row background based on match
+        if (!data.is_match) {
+          span.closest('tr').classList.remove('table-success');
+          span.closest('tr').classList.add('table-warning');
         }
       } else {
-        span.textContent = '—';
+        span.innerHTML = '<span class="text-muted">—</span>';
         const statusSpan = span.closest('tr').querySelector('.grade-status');
         if (statusSpan) {
-          statusSpan.textContent = 'No record';
-          statusSpan.className = 'grade-status badge bg-danger';
+          statusSpan.innerHTML = '<span class="badge bg-secondary">No Data</span>';
         }
       }
     })
     .catch(() => {
-      span.textContent = 'Error';
+      span.innerHTML = '<span class="text-danger">Error</span>';
       const statusSpan = span.closest('tr').querySelector('.grade-status');
       if (statusSpan) {
-        statusSpan.textContent = 'Error';
-        statusSpan.className = 'grade-status badge bg-danger';
+        statusSpan.innerHTML = '<span class="badge bg-danger">Error</span>';
       }
     });
 });

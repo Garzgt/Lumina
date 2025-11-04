@@ -753,3 +753,28 @@
 @keyframes teacher-upload-spin {
   to { transform: rotate(360deg); }
 }
+
+/* ============================================
+   MODAL GRID LAYOUT FOR EDIT FORM
+   ============================================ */
+
+.teacher-upload-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.teacher-upload-modal-grid .teacher-upload-form-group {
+  margin-bottom: 0;
+}
+
+/* ============================================
+   RESPONSIVE - MODAL GRID
+   ============================================ */
+
+@media (max-width: 768px) {
+  .teacher-upload-modal-grid {
+    grid-template-columns: 1fr;
+  }
+}

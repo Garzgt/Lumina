@@ -7,15 +7,28 @@ if ($_SESSION['role'] !== 'teacher') {
 }
 $user_id = $_SESSION['user_id'];
 
+// Get teacher's campus_id
+$teacherStmt = $conn->prepare("SELECT campus_id FROM users WHERE user_id = ?");
+$teacherStmt->execute([$user_id]);
+$teacher = $teacherStmt->fetch(PDO::FETCH_ASSOC);
+$teacher_campus_id = $teacher['campus_id'];
+
 // Get available semesters
 $semesters = $conn->query("SELECT semester_id, semester_name FROM semesters ORDER BY semester_id DESC");
 
+// Get departments for teacher's campus
+$departments = $conn->prepare("SELECT department_id, department_name FROM departments WHERE campus_id = ? ORDER BY department_name ASC");
+$departments->execute([$teacher_campus_id]);
+
 // Get recent uploads
 $uploads = $conn->prepare("
-  SELECT grade_id, subject_name, section, grade_file, uploaded_at, semester_id
-  FROM official_grades
-  WHERE teacher_id = ?
-  ORDER BY uploaded_at DESC
+  SELECT og.grade_id, og.subject_name, og.course_code, og.section, og.grade_file, og.uploaded_at, og.semester_id, og.department_id, og.course_id,
+         d.department_name, c.course_name, c.course_code as course_display
+  FROM official_grades og
+  LEFT JOIN departments d ON og.department_id = d.department_id
+  LEFT JOIN courses c ON og.course_id = c.course_id
+  WHERE og.teacher_id = ?
+  ORDER BY og.uploaded_at DESC
   LIMIT 10
 ");
 $uploads->execute([$user_id]);
@@ -36,6 +49,9 @@ if (isset($_GET['table_only'])) {
             <th>#</th>
             <th>Semester</th>
             <th>Subject</th>
+            <th>Course Code</th>
+            <th>Department</th>
+            <th>Course</th>
             <th>Section</th>
             <th>File</th>
             <th>Uploaded At</th>
@@ -53,6 +69,9 @@ if (isset($_GET['table_only'])) {
               ?>
             </td>
             <td data-label="Subject"><?= htmlspecialchars($r['subject_name']) ?></td>
+            <td data-label="Course Code"><?= htmlspecialchars($r['course_code']) ?></td>
+            <td data-label="Department"><?= htmlspecialchars($r['department_name'] ?? 'N/A') ?></td>
+            <td data-label="Course"><?= htmlspecialchars($r['course_display'] ?? 'N/A') ?></td>
             <td data-label="Section"><?= htmlspecialchars($r['section']) ?></td>
             <td data-label="File">
               <?php if ($r['grade_file']): ?>
@@ -141,14 +160,61 @@ if (isset($_GET['table_only'])) {
               name="subject" 
               maxlength="100" 
               required 
+              placeholder="e.g. Mobile Development"
+            >
+          </div>
+
+          <!-- Course Code -->
+          <div class="teacher-upload-form-group">
+            <label for="course_code" class="teacher-upload-label">
+              Course Code <span class="teacher-upload-required">*</span>
+            </label>
+            <input 
+              type="text" 
+              class="teacher-upload-input" 
+              id="course_code" 
+              name="course_code" 
+              maxlength="50" 
+              required 
               placeholder="e.g. MOBDEV 223"
             >
+          </div>
+
+          <!-- Department -->
+          <div class="teacher-upload-form-group">
+            <label for="department" class="teacher-upload-label">
+              Department <span class="teacher-upload-required">*</span>
+            </label>
+            <div class="teacher-upload-select-wrapper">
+              <select class="teacher-upload-select" id="department" name="department" required>
+                <option value="">Select Department</option>
+                <?php 
+                $departments->execute([$teacher_campus_id]);
+                while($dept = $departments->fetch(PDO::FETCH_ASSOC)): ?>
+                  <option value="<?= $dept['department_id'] ?>"><?= htmlspecialchars($dept['department_name']) ?></option>
+                <?php endwhile; ?>
+              </select>
+              <i class="bi bi-chevron-down teacher-upload-select-icon"></i>
+            </div>
+          </div>
+
+          <!-- Course (dynamically loaded based on department) -->
+          <div class="teacher-upload-form-group">
+            <label for="course" class="teacher-upload-label">
+              Course <span class="teacher-upload-required">*</span>
+            </label>
+            <div class="teacher-upload-select-wrapper">
+              <select class="teacher-upload-select" id="course" name="course" required disabled>
+                <option value="">Select Department First</option>
+              </select>
+              <i class="bi bi-chevron-down teacher-upload-select-icon"></i>
+            </div>
           </div>
 
           <!-- Section -->
           <div class="teacher-upload-form-group">
             <label for="section" class="teacher-upload-label">
-              Section <span class="teacher-upload-required">*</span>
+              Year And Section <span class="teacher-upload-required">*</span>
             </label>
             <input 
               type="text" 
@@ -157,7 +223,7 @@ if (isset($_GET['table_only'])) {
               name="section" 
               maxlength="50" 
               required 
-              placeholder="e.g. B"
+              placeholder="e.g. 1A, 2B, 3C"
             >
           </div>
 
@@ -211,6 +277,9 @@ if (isset($_GET['table_only'])) {
                   <th>#</th>
                   <th>Semester</th>
                   <th>Subject</th>
+                  <th>Course Code</th>
+                  <th>Department</th>
+                  <th>Course</th>
                   <th>Section</th>
                   <th>File</th>
                   <th>Uploaded At</th>
@@ -228,6 +297,9 @@ if (isset($_GET['table_only'])) {
                     ?>
                   </td>
                   <td data-label="Subject"><?= htmlspecialchars($r['subject_name']) ?></td>
+                  <td data-label="Course Code"><?= htmlspecialchars($r['course_code']) ?></td>
+                  <td data-label="Department"><?= htmlspecialchars($r['department_name'] ?? 'N/A') ?></td>
+                  <td data-label="Course"><?= htmlspecialchars($r['course_display'] ?? 'N/A') ?></td>
                   <td data-label="Section"><?= htmlspecialchars($r['section']) ?></td>
                   <td data-label="File">
                     <?php if ($r['grade_file']): ?>
@@ -271,7 +343,7 @@ if (isset($_GET['table_only'])) {
 
 <!-- Edit Modal -->
 <div class="modal fade" id="editGradeModal" tabindex="-1" aria-labelledby="editGradeModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <form id="editGradeForm" enctype="multipart/form-data">
       <div class="modal-content teacher-upload-modal">
         <div class="modal-header teacher-upload-modal-header">
@@ -283,27 +355,59 @@ if (isset($_GET['table_only'])) {
         <div class="modal-body teacher-upload-modal-body">
           <input type="hidden" name="grade_id" id="edit_grade_id">
           
-          <div class="teacher-upload-form-group">
-            <label for="edit_subject" class="teacher-upload-label">Subject Name</label>
-            <input type="text" class="teacher-upload-input" id="edit_subject" name="subject" required>
-          </div>
-          
-          <div class="teacher-upload-form-group">
-            <label for="edit_section" class="teacher-upload-label">Section</label>
-            <input type="text" class="teacher-upload-input" id="edit_section" name="section" required>
-          </div>
-          
-          <div class="teacher-upload-form-group">
-            <label for="edit_semester" class="teacher-upload-label">Semester</label>
-            <div class="teacher-upload-select-wrapper">
-              <select class="teacher-upload-select" id="edit_semester" name="semester" required>
-                <?php
-                $semesters2 = $conn->query("SELECT semester_id, semester_name FROM semesters ORDER BY semester_id DESC");
-                while($sem = $semesters2->fetch(PDO::FETCH_ASSOC)): ?>
-                  <option value="<?= $sem['semester_id'] ?>"><?= htmlspecialchars($sem['semester_name']) ?></option>
-                <?php endwhile; ?>
-              </select>
-              <i class="bi bi-chevron-down teacher-upload-select-icon"></i>
+          <div class="teacher-upload-modal-grid">
+            <div class="teacher-upload-form-group">
+              <label for="edit_semester" class="teacher-upload-label">Semester</label>
+              <div class="teacher-upload-select-wrapper">
+                <select class="teacher-upload-select" id="edit_semester" name="semester" required>
+                  <?php
+                  $semesters2 = $conn->query("SELECT semester_id, semester_name FROM semesters ORDER BY semester_id DESC");
+                  while($sem = $semesters2->fetch(PDO::FETCH_ASSOC)): ?>
+                    <option value="<?= $sem['semester_id'] ?>"><?= htmlspecialchars($sem['semester_name']) ?></option>
+                  <?php endwhile; ?>
+                </select>
+                <i class="bi bi-chevron-down teacher-upload-select-icon"></i>
+              </div>
+            </div>
+
+            <div class="teacher-upload-form-group">
+              <label for="edit_subject" class="teacher-upload-label">Subject Name</label>
+              <input type="text" class="teacher-upload-input" id="edit_subject" name="subject" required>
+            </div>
+
+            <div class="teacher-upload-form-group">
+              <label for="edit_course_code" class="teacher-upload-label">Course Code</label>
+              <input type="text" class="teacher-upload-input" id="edit_course_code" name="course_code" required>
+            </div>
+
+            <div class="teacher-upload-form-group">
+              <label for="edit_department" class="teacher-upload-label">Department</label>
+              <div class="teacher-upload-select-wrapper">
+                <select class="teacher-upload-select" id="edit_department" name="department" required>
+                  <?php 
+                  $departments2 = $conn->prepare("SELECT department_id, department_name FROM departments WHERE campus_id = ? ORDER BY department_name ASC");
+                  $departments2->execute([$teacher_campus_id]);
+                  while($dept = $departments2->fetch(PDO::FETCH_ASSOC)): ?>
+                    <option value="<?= $dept['department_id'] ?>"><?= htmlspecialchars($dept['department_name']) ?></option>
+                  <?php endwhile; ?>
+                </select>
+                <i class="bi bi-chevron-down teacher-upload-select-icon"></i>
+              </div>
+            </div>
+
+            <div class="teacher-upload-form-group">
+              <label for="edit_course" class="teacher-upload-label">Course</label>
+              <div class="teacher-upload-select-wrapper">
+                <select class="teacher-upload-select" id="edit_course" name="course" required>
+                  <option value="">Select Department First</option>
+                </select>
+                <i class="bi bi-chevron-down teacher-upload-select-icon"></i>
+              </div>
+            </div>
+
+            <div class="teacher-upload-form-group">
+              <label for="edit_section" class="teacher-upload-label">Section</label>
+              <input type="text" class="teacher-upload-input" id="edit_section" name="section" required>
             </div>
           </div>
           

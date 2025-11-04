@@ -232,7 +232,7 @@ $withinWindow = ($today >= $sem['submission_start'] && $today <= $sem['submissio
 
   <div class="stud-sub-field-group">
     <label class="stud-sub-field-label">
-      <i class="bi bi-people me-2"></i>Section
+      <i class="bi bi-people me-2"></i>Year And Section
       <span class="stud-sub-required">*</span>
     </label>
     <input type="text"
@@ -240,7 +240,7 @@ $withinWindow = ($today >= $sem['submission_start'] && $today <= $sem['submissio
            id="sectionInput"
            name="section"
            maxlength="10"
-           placeholder="e.g., A / B / C / D"
+           placeholder="e.g., 1A / 2B / 3C / 4D"
            required>
     <small class="stud-sub-field-hint">Enter your class section</small>
   </div>
