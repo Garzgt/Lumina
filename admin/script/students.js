@@ -117,8 +117,8 @@ document.addEventListener('click', async (e) => {
 
   try {
     const res = await fetch('../api/users/student_crud.php', { method: 'POST', body: formData });
-    const msg = await res.text();
-    Swal.fire('Updated', msg, 'success');
+    
+    Swal.fire('Updated', 'Student has been Updated', 'success');
     reloadStudents();
   } catch (err) {
     console.error('Update failed', err);
@@ -149,9 +149,9 @@ document.addEventListener('click', async (e) => {
 
   try {
     const res = await fetch('../api/users/student_crud.php', { method: 'POST', body: formData });
-    const msg = await res.text();
+    
 
-    Swal.fire('Deleted', msg, 'success');
+    Swal.fire('Deleted', 'Student has been Deleted!', 'success');
     reloadStudents();
   } catch (err) {
     console.error('Delete failed', err);
@@ -193,7 +193,7 @@ document.addEventListener('click', async (e) => {
 
   try {
     const res = await fetch('../api/users/student_crud.php', { method: 'POST', body: fd });
-    const msg = await res.text();
+    const msg = 'Ban Student Success!';
 
     await Swal.fire({
       icon: 'success',
@@ -235,7 +235,7 @@ document.addEventListener('click', async (e) => {
 
   try {
     const res = await fetch('../api/users/student_crud.php', { method: 'POST', body: fd });
-    const msg = await res.text();
+    const msg = '';
 
     await Swal.fire({
       icon: 'success',
@@ -327,8 +327,8 @@ document.addEventListener('click', async (e) => {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ action: 'unban', email })
     });
-    const msg = await res.text();
-    Swal.fire('Done', msg, 'success');
+    
+    Swal.fire('Done', 'Student Unban Complete', 'success');
     // reload the ban list for updated view
     document.getElementById('seeBanEmails').click();
   } catch (err) {
