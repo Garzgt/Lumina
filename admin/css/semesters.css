@@ -257,12 +257,7 @@
   border: 1px solid #5eead4;
 }
 
-/* Year Cell */
-.sem-year-cell {
-  color: #475569;
-  font-weight: 600;
-  font-family: monospace;
-}
+
 
 /* Date Cell */
 .sem-date-cell {

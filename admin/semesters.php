@@ -92,7 +92,7 @@ foreach ($semesters as $s) {
         <thead>
           <tr>
             <th class="sem-col-name">Semester Name</th>
-            <th class="sem-col-year">School Year</th>
+            
             <th class="sem-col-date">Start</th>
             <th class="sem-col-date">End</th>
             <th class="sem-col-date">Submission Start</th>
@@ -133,9 +133,7 @@ foreach ($semesters as $s) {
             <td class="sem-name-cell">
               <span class="sem-name-badge"><?= htmlspecialchars($s['semester_name']) ?></span>
             </td>
-            <td class="sem-year-cell">
-              <?= htmlspecialchars(date('Y', strtotime($s['start_date']))) ?>‑<?= htmlspecialchars(date('Y', strtotime($s['end_date']))) ?>
-            </td>
+            
             <td class="sem-date-cell"><?= date('M d, Y', strtotime($s['start_date'])) ?></td>
             <td class="sem-date-cell"><?= date('M d, Y', strtotime($s['end_date'])) ?></td>
             <td class="sem-date-cell"><?= date('M d, Y', strtotime($s['submission_start'])) ?></td>
