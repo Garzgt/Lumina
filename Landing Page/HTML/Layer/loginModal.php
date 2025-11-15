@@ -1,102 +1,193 @@
-<!-- LOGIN MODAL -->
+<!-- ========================= -->
+<!-- LUMINA LOGIN MODAL - FINAL -->
+<!-- ========================= -->
 <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content glassy-login-modal p-4">
+    <div class="modal-content login-modal">
 
-      <!-- Close Button -->
-      <div class="modal-header border-0 p-0 mb-3 justify-content-end">
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="modal-header login-modal-header border-0 pb-0">
+        <button type="button" class="btn-close login-close-btn ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
-      <!-- Brand Logo & Title -->
-      <div class="text-center mb-4">
-        <img src="Landing Page/assets/img/lumina_logo.png" alt="Lumina Logo" class="login-logo mb-2">
-        <h2 class="fw-bold text-danger m-0">Lumina</h2>
-        <p class="login-subtitle">Shining a Light on Academic Excellence</p>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="modal-body">
-        <form id="loginForm" class="login-form" method="POST">
+      <div class="modal-body login-modal-body pt-0">
+        
+        <!-- Login Form -->
+        <form id="loginForm" class="login-form">
+          
+          <!-- Brand Logo & Title (Only visible during login) -->
+          <div class="text-center mb-4">
+            <div class="login-logo-wrapper">
+              <img src="Landing Page/assets/img/lumina_logo.png" alt="Lumina Logo" class="login-logo">
+            </div>
+            <h2 class="login-title text-maroon fw-bold">Welcome to Lumina</h2>
+            <p class="login-subtitle">Sign in to continue to LUMINA</p>
+          </div>
 
           <!-- Email -->
           <div class="mb-3">
-            <input type="email" name="email" class="form-control glowing-input" placeholder="Email" required>
+            <label for="login_email" class="login-label">Email Address</label>
+            <input type="email" name="email" id="login_email" class="form-control login-input" placeholder="your.email@pampangastateu.edu.ph" required>
           </div>
 
           <!-- Password -->
-          <div class="mb-2">
-            <input type="password" name="password" id="passwordField" class="form-control glowing-input" placeholder="Password" required>
+          <div class="mb-3">
+            <label for="login_password" class="login-label">Password</label>
+            <div class="input-group login-input-group">
+              <input type="password" name="password" id="login_password" class="form-control login-input" placeholder="Enter your password" required>
+              <button class="btn btn-outline-secondary login-toggle-password" type="button" id="toggleLoginPassword">
+                <i class="bi bi-eye" id="toggleLoginPasswordIcon"></i>
+              </button>
+            </div>
           </div>
 
-          <!-- Show Password Checkbox -->
-          <div class="form-check-row d-flex justify-content-between align-items-center mb-3">
-            <div class="form-check m-0">
-              <input type="checkbox" class="form-check-input" id="showPassword">
-              <label class="form-check-label" for="showPassword">Show Password</label>
+          <!-- Remember Me & Forgot Password -->
+          <div class="login-options d-flex justify-content-between align-items-center mb-3">
+            <div class="login-checkbox-wrapper">
+              <input type="checkbox" class="form-check-input login-checkbox" name="remember_me" id="remember_me" value="on">
+              <label class="login-checkbox-label" for="remember_me">
+                Remember me
+              </label>
             </div>
-
-            <div class="form-check m-0">
-              <input type="checkbox" class="form-check-input" name="remember_me" id="remember_me" value="on">
-              <label class="form-check-label" for="remember_me">Keep me logged in</label>
-            </div>
+            <a href="#" id="showForgot" class="login-forgot-link">Forgot Password?</a>
           </div>
 
           <!-- Submit Button -->
-          <div class="d-grid">
-            <button type="submit" class="btn glowing-button">Login</button>
-          </div>
+          <button type="submit" class="btn login-submit-btn w-100">
+            <i class="bi bi-box-arrow-in-right"></i>
+            <span>Login</span>
+          </button>
 
-          <!-- Links Section -->
-          <div class="text-center mt-4">
-            <a href="#" id="showForgot" class="login-link d-block mb-1">🔒 Forgot Password?</a>
+          <!-- Register Link -->
+          <div class="login-footer text-center mt-3">
+            <p class="login-footer-text">Don't have an account?
+              <a href="#" class="login-link" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">
+                Register Here
+              </a>
+            </p>
           </div>
         </form>
 
         <!-- Forgot Password: Step 1 - Input email -->
-        <div id="forgotFormStep1" class="d-none">
-          <form id="forgotPasswordForm" method="POST">
+        <div id="forgotFormStep1" class="login-forgot-form d-none">
+          <div class="text-center mb-3">
+            <div class="login-forgot-icon">
+              <i class="bi bi-key-fill"></i>
+            </div>
+            <h4 class="login-forgot-title">Forgot Password?</h4>
+            <p class="login-forgot-text">Enter your email to receive a verification code</p>
+          </div>
+          
+          <form id="forgotPasswordForm">
             <div class="mb-3">
-              <input type="email" name="forgot_email" class="form-control glowing-input" placeholder="Enter your registered email" required>
+              <label for="forgot_email" class="login-label">Email Address</label>
+              <input type="email" name="forgot_email" id="forgot_email" class="form-control login-input" placeholder="your.email@pampangastateu.edu.ph" required>
             </div>
-            <div class="d-grid">
-              <button type="submit" class="btn glowing-button">Send Verification Code</button>
-            </div>
-            <div class="d-grid mt-2">
-              <button type="button" id="forgotBackBtn" class="btn btn-secondary back-btn">Back</button>
-            </div>
+            <button type="submit" class="btn login-submit-btn w-100 mb-2">
+              <i class="bi bi-envelope-fill"></i>
+              Send Verification Code
+            </button>
+            <button type="button" id="forgotBackBtn" class="btn login-back-btn w-100">
+              <i class="bi bi-arrow-left"></i>
+              Back to Login
+            </button>
           </form>
         </div>
 
         <!-- Forgot Password: Step 2 - Enter code -->
-        <div id="forgotFormStep2" class="d-none mt-3">
-          <form id="verifyCodeForm">
-            <input type="text" name="verification_code" placeholder="Enter the code from email" class="form-control glowing-input mb-2" required>
-            <div class="d-grid">
-              <button type="submit" class="btn glowing-button">Verify Code</button>
+        <div id="forgotFormStep2" class="login-forgot-form d-none">
+          <div class="text-center mb-3">
+            <div class="login-forgot-icon">
+              <i class="bi bi-shield-check"></i>
             </div>
+            <h4 class="login-forgot-title">Verify Code</h4>
+            <p class="login-forgot-text">Enter the 6-digit code sent to your email</p>
+          </div>
+          
+          <form id="verifyCodeForm">
+            <div class="mb-3">
+              <input type="text" name="verification_code" class="form-control login-code-input text-center" placeholder="• • • • • •" maxlength="6" required>
+            </div>
+            <button type="submit" class="btn login-submit-btn w-100">
+              <i class="bi bi-check-circle-fill"></i>
+              Verify Code
+            </button>
           </form>
         </div>
 
         <!-- Forgot Password: Step 3 - New password -->
-        <div id="forgotFormStep3" class="d-none mt-3">
-          <form id="resetPasswordForm">
-            <input type="password" name="new_password" class="form-control glowing-input mb-2" placeholder="New password" required>
-            <input type="password" name="confirm_password" class="form-control glowing-input mb-2" placeholder="Confirm password" required>
-            <div class="d-grid">
-              <button type="submit" class="btn glowing-button">Reset Password</button>
+        <div id="forgotFormStep3" class="login-forgot-form d-none">
+          <div class="text-center mb-3">
+            <div class="login-forgot-icon">
+              <i class="bi bi-lock-fill"></i>
             </div>
+            <h4 class="login-forgot-title">Reset Password</h4>
+            <p class="login-forgot-text">Create a new password for your account</p>
+          </div>
+          
+          <form id="resetPasswordForm">
+            <div class="mb-3">
+              <label for="new_password" class="login-label">New Password</label>
+              <div class="input-group login-input-group">
+                <input type="password" name="new_password" id="new_password" class="form-control login-input" placeholder="At least 6 characters" required>
+                <button class="btn btn-outline-secondary login-toggle-password" type="button" id="toggleNewPassword">
+                  <i class="bi bi-eye" id="toggleNewPasswordIcon"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="confirm_password" class="login-label">Confirm Password</label>
+              <div class="input-group login-input-group">
+                <input type="password" name="confirm_password" id="confirm_password" class="form-control login-input" placeholder="Re-enter password" required>
+                <button class="btn btn-outline-secondary login-toggle-password" type="button" id="toggleConfirmPassword">
+                  <i class="bi bi-eye" id="toggleConfirmPasswordIcon"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn login-submit-btn w-100">
+              <i class="bi bi-check2-circle"></i>
+              Reset Password
+            </button>
           </form>
         </div>
 
       </div>
-
     </div>
   </div>
 </div>
 
+<!-- ========================= -->
 <!-- LOGIN & FORGOT PASSWORD SCRIPTS -->
+<!-- ========================= -->
 <script>
+// ========================================
+// 👁️ SHOW/HIDE PASSWORD TOGGLES
+// ========================================
+function setupPasswordToggle(buttonId, inputId, iconId) {
+  const button = document.getElementById(buttonId);
+  const input = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  
+  if (button && input && icon) {
+    button.addEventListener('click', function() {
+      const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+      input.setAttribute('type', type);
+      
+      if (type === 'text') {
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+      } else {
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+      }
+    });
+  }
+}
+
+// Initialize all password toggles
+setupPasswordToggle('toggleLoginPassword', 'login_password', 'toggleLoginPasswordIcon');
+setupPasswordToggle('toggleNewPassword', 'new_password', 'toggleNewPasswordIcon');
+setupPasswordToggle('toggleConfirmPassword', 'confirm_password', 'toggleConfirmPasswordIcon');
+
 // ========================================
 // 🔐 LOGIN FORM HANDLER
 // ========================================
@@ -105,7 +196,6 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
 
   const formData = new FormData(this);
 
-  // Show loading
   Swal.fire({
     title: 'Logging in...',
     html: 'Please wait',
@@ -124,7 +214,6 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
     Swal.close();
 
     if (data.success) {
-      // ✅ SUCCESS
       Swal.fire({
         icon: 'success',
         title: 'Welcome back!',
@@ -138,7 +227,6 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
       });
 
     } else if (data.not_verified) {
-      // ⚠️ ACCOUNT NOT VERIFIED
       Swal.fire({
         icon: 'warning',
         title: 'Account Not Verified',
@@ -149,13 +237,11 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
         cancelButtonColor: '#6c757d'
       }).then((result) => {
         if (result.isConfirmed) {
-          // Call resend verification API
           resendVerification(data.email);
         }
       });
 
     } else if (data.banned) {
-      // 🚫 BANNED ACCOUNT
       Swal.fire({
         icon: 'error',
         title: 'Account Banned',
@@ -165,7 +251,6 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
       });
 
     } else if (data.invalid_credentials) {
-      // ❌ WRONG EMAIL/PASSWORD
       Swal.fire({
         icon: 'error',
         title: 'Login Failed',
@@ -174,7 +259,6 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
       });
 
     } else {
-      // ❌ GENERIC ERROR
       Swal.fire({
         icon: 'error',
         title: 'Login Failed',
@@ -192,14 +276,6 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
       confirmButtonColor: '#A50000'
     });
   });
-});
-
-// ========================================
-// 👁️ SHOW/HIDE PASSWORD
-// ========================================
-document.getElementById('showPassword').addEventListener('change', function() {
-  const passwordField = document.getElementById('passwordField');
-  passwordField.type = this.checked ? 'text' : 'password';
 });
 
 // ========================================
@@ -242,12 +318,14 @@ function resendVerification(email) {
 }
 
 // ========================================
-// 🔒 FORGOT PASSWORD - SHOW FORM
+// 🔒 FORGOT PASSWORD - NAVIGATION
 // ========================================
 document.getElementById('showForgot').addEventListener('click', function(e) {
   e.preventDefault();
   document.getElementById('loginForm').classList.add('d-none');
   document.getElementById('forgotFormStep1').classList.remove('d-none');
+  document.getElementById('forgotFormStep2').classList.add('d-none');
+  document.getElementById('forgotFormStep3').classList.add('d-none');
 });
 
 document.getElementById('forgotBackBtn').addEventListener('click', function() {
@@ -258,10 +336,20 @@ document.getElementById('forgotBackBtn').addEventListener('click', function() {
 });
 
 // ========================================
-// 📧 FORGOT PASSWORD - STEP 1: SEND CODE
+// 📧 FORGOT PASSWORD - STEP 1: SEND CODE (FIXED - Prevents Duplicate)
 // ========================================
+let isSubmittingForgot = false;
+
 document.getElementById('forgotPasswordForm').addEventListener('submit', function(e) {
   e.preventDefault();
+  
+  // Prevent duplicate submissions
+  if (isSubmittingForgot) {
+    console.log('Already submitting, please wait...');
+    return;
+  }
+  
+  isSubmittingForgot = true;
   const formData = new FormData(this);
 
   Swal.fire({
@@ -280,6 +368,8 @@ document.getElementById('forgotPasswordForm').addEventListener('submit', functio
   .then(res => res.json())
   .then(data => {
     Swal.close();
+    isSubmittingForgot = false; // Reset flag
+    
     if (data.success) {
       Swal.fire({
         icon: 'success',
@@ -299,8 +389,10 @@ document.getElementById('forgotPasswordForm').addEventListener('submit', functio
       });
     }
   })
-  .catch(() => {
+  .catch((err) => {
     Swal.close();
+    isSubmittingForgot = false; // Reset flag on error
+    
     Swal.fire({
       icon: 'error',
       title: 'Connection Error',
@@ -418,7 +510,7 @@ document.getElementById('resetPasswordForm').addEventListener('submit', function
         confirmButtonColor: '#A50000',
         allowOutsideClick: false
       }).then(() => {
-        location.reload(); // Refresh to show login form
+        location.reload();
       });
     } else {
       Swal.fire({
@@ -440,3 +532,6 @@ document.getElementById('resetPasswordForm').addEventListener('submit', function
   });
 });
 </script>
+<!-- ========================= -->
+<!-- END LOGIN MODAL -->
+<!-- ========================= -->

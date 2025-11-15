@@ -1,222 +1,595 @@
 /* ============================
    LUMINA Register Modal Styles
+   Theme: Maroon (#A50000) & White
    ============================ */
 
-/* ----- Modal shell ----- */
+/* ----- Modal Container ----- */
 .register-modal {
-  border-radius: 12px;
-  max-width: 700px;
-  margin: auto;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  padding: 0 1rem 1rem;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.modal-dialog.modal-lg {
+  max-width: 750px;
+  margin: 1.75rem auto;
+}
+
+/* ----- Modal Header ----- */
+.register-modal-header {
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  padding: 1.5rem 2rem 0.5rem;
+}
+
+.register-close-btn {
+  background: transparent;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+  border: none;
+}
+
+.register-close-btn:hover {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+.register-close-btn:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/* ----- Modal Body ----- */
+.register-modal-body {
+  padding: 1.5rem 2rem 2rem;
+  background: #fff;
+}
+
+/* ----- Logo and Title ----- */
+.register-logo {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 10px rgba(165, 0, 0, 0.2));
+  transition: transform 0.3s ease;
+}
+
+.register-logo:hover {
+  transform: scale(1.05);
+}
+
+.register-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #A50000;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.text-maroon {
+  color: #A50000 !important;
+}
+
+.register-tagline {
+  font-size: 0.95rem;
+  color: #6c757d;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+/* ----- Form Elements ----- */
+.register-label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.register-label::before {
+  content: '•';
+  color: #A50000;
+  margin-right: 0.3rem;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.register-input,
+.register-select {
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
   background-color: #fff;
 }
 
-/* Ensure the dialog widens correctly on larger screens */
-.modal-dialog.modal-lg {
-  max-width: 750px;
-  margin: auto;
+.register-input:focus,
+.register-select:focus {
+  border-color: #A50000;
+  box-shadow: 0 0 0 0.2rem rgba(165, 0, 0, 0.15);
+  outline: none;
+  transform: translateY(-2px);
 }
 
-/* ----- Header and branding ----- */
-.modal-logo {
-  width: 70px;
-  height: auto;
-  display: block;
-  margin: 0 auto 0.3rem auto;
-}
-
-.modal-title {
-  font-size: 1.5rem;
-  line-height: 1.2;
-  color: #a50000;
-  margin-bottom: 0.2rem;
-}
-
-.text-maroon,
-.link-maroon {
-  color: #a50000;
-}
-
-.tagline {
+.register-input::placeholder {
+  color: #adb5bd;
   font-size: 0.9rem;
-  color: #555;
-  margin-bottom: 1rem;
 }
 
-/* Close button cleanup */
-.modal-header .btn-close {
-  padding: 0.75rem;
+/* ----- Input Group (Email & Password) ----- */
+.register-input-group {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
-/* ----- Form elements ----- */
-.form-label {
+.register-input-group .register-input {
+  border-right: none;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.register-input-group .register-input:focus {
+  border-color: #dee2e6;
+}
+
+.register-input-addon {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1.5px solid #dee2e6;
+  border-left: none;
+  color: #6c757d;
+  font-size: 0.85rem;
+  padding: 0.65rem 0.75rem;
   font-weight: 500;
 }
 
-.form-control,
-.form-select {
-  border-radius: 6px;
-  font-size: 0.95rem;
-  padding: 9px 10px;
+.register-input-group:focus-within {
+  box-shadow: 0 0 0 0.2rem rgba(165, 0, 0, 0.15);
 }
 
-.input-group {
-  flex-wrap: nowrap;
+.register-input-group:focus-within .register-input-addon {
+  border-color: #A50000;
+  background: #A50000;
+  color: white;
 }
 
-.input-group-text {
-  border-left: 0;
-  background-color: #f9f9f9;
-  color: #555;
+/* ----- Password Toggle Button ----- */
+.register-toggle-password {
+  border: 1.5px solid #dee2e6;
+  border-left: none;
+  background: white;
+  color: #6c757d;
+  padding: 0.65rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.register-toggle-password:hover {
+  background: #A50000;
+  border-color: #A50000;
+  color: white;
+}
+
+.register-toggle-password:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+/* ----- Select Dropdown ----- */
+.register-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23A50000' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px;
+  padding-right: 2.5rem;
+}
+
+.register-select option {
+  padding: 0.5rem;
+  background: white;
+  color: #495057;
+}
+
+/* ----- Invalid Feedback ----- */
+.register-error {
+  display: none;
   font-size: 0.85rem;
-  padding: 0 8px;
-  white-space: nowrap;
+  color: #dc3545;
+  margin-top: 0.25rem;
+  animation: shake 0.3s ease-in-out;
 }
 
-small.text-muted {
+.register-input.is-invalid,
+.register-select.is-invalid {
+  border-color: #dc3545;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23dc3545'%3E%3Cpath d='M8 0a8 8 0 100 16A8 8 0 008 0zm0 12a1 1 0 110-2 1 1 0 010 2zm0-3a1 1 0 01-1-1V4a1 1 0 012 0v4a1 1 0 01-1 1z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right calc(0.375em + 0.1875rem) center;
+  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+  padding-right: calc(1.5em + 0.75rem);
+}
+
+.register-input.is-invalid ~ .register-error,
+.register-select.is-invalid ~ .register-error {
+  display: block;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ----- Small Text ----- */
+.register-hint {
   font-size: 0.8rem;
+  color: #6c757d;
+  display: block;
+  margin-top: 0.25rem;
 }
 
-/* ----- Buttons ----- */
-.btn-maroon {
-  background-color: #a50000;
-  color: #fff;
-  border-radius: 6px;
-  padding: 10px;
-  font-size: 1rem;
-  font-weight: 500;
-  border: none;
-  transition: background-color 0.3s ease;
+/* ----- Checkbox (FIXED) ----- */
+.register-checkbox-wrapper {
+  padding: 1rem;
+  background: linear-gradient(135deg, #fff8f8 0%, #fff 100%);
+  border: 1px dashed #A50000;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
 }
 
-.btn-maroon:hover {
-  background-color: #850000;
+.register-checkbox-wrapper:hover {
+  background: linear-gradient(135deg, #ffefef 0%, #fff 100%);
+  border-style: solid;
 }
 
-/* ----- Footer link ----- */
-.modal-footer p {
+.register-checkbox {
+  width: 1.2rem;
+  height: 1.2rem;
+  min-width: 1.2rem;
+  border: 2px solid #A50000;
+  margin-top: 0.1rem;
+  margin-right: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.register-checkbox:checked {
+  background-color: #A50000;
+  border-color: #A50000;
+}
+
+.register-checkbox:focus {
+  border-color: #A50000;
+  box-shadow: 0 0 0 0.2rem rgba(165, 0, 0, 0.15);
+  outline: none;
+}
+
+.register-checkbox-label {
+  cursor: pointer;
+  color: #495057;
+  line-height: 1.5;
   margin: 0;
-  font-size: 0.85rem;
+  padding: 0;
+  flex: 1;
+  user-select: none;
+}
+
+/* ----- Submit Button ----- */
+.register-submit-btn {
+  background: linear-gradient(135deg, #A50000 0%, #850000 100%);
+  border: none;
+  color: white;
+  padding: 0.75rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(165, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.register-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.register-submit-btn:hover {
+  background: linear-gradient(135deg, #850000 0%, #650000 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(165, 0, 0, 0.4);
+}
+
+.register-submit-btn:hover::before {
+  left: 100%;
+}
+
+.register-submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(165, 0, 0, 0.3);
+}
+
+/* ----- Verification Box ----- */
+.register-verification-box {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.register-code-input {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 0.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+  padding: 1rem;
+  border: 2px solid #A50000;
+}
+
+.register-resend-btn {
+  border: 2px solid #6c757d;
+  color: #6c757d;
+  background: white;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.5rem;
+  font-weight: 600;
+}
+
+.register-resend-btn:hover {
+  background: #6c757d;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ----- Modal Footer ----- */
+.register-modal-footer {
+  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+  padding: 1rem 2rem;
+}
+
+.register-footer-text {
+  margin: 0;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.register-link {
+  color: #A50000;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.register-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: #A50000;
+  transition: width 0.3s ease;
+}
+
+.register-link:hover {
+  color: #850000;
+}
+
+.register-link:hover::after {
+  width: 100%;
 }
 
 /* ============================
-   Responsive Adjustments
+   RESPONSIVE DESIGN
    ============================ */
 
-/* Medium screens (tablets, small laptops) */
+/* Tablets */
 @media (max-width: 991px) {
   .modal-dialog.modal-lg {
     max-width: 90%;
+    margin: 1rem auto;
   }
-  .modal-logo {
-    width: 60px;
+  
+  .register-modal-body {
+    padding: 1.25rem 1.5rem;
   }
-  .modal-title {
-    font-size: 1.35rem;
+  
+  .register-title {
+    font-size: 1.5rem;
+  }
+  
+  .register-input,
+  .register-select {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+  }
+  
+  .register-submit-btn {
+    font-size: 1rem;
+    padding: 0.7rem 1.5rem;
   }
 }
 
-/* Phones */
+/* Mobile Phones */
 @media (max-width: 576px) {
-  .register-modal {
-    border-radius: 10px;
-    padding: 0.5rem 1rem 1rem;
-  }
-
   .modal-dialog.modal-lg {
     max-width: 95%;
+    margin: 0.5rem auto;
   }
-
-  .modal-logo {
-    width: 50px;
+  
+  .register-modal-header {
+    padding: 1rem 1.25rem 0.25rem;
   }
-
-  .modal-title {
-    font-size: 1.25rem;
+  
+  .register-modal-body {
+    padding: 1rem 1.25rem 1.5rem;
   }
-
-  .tagline {
+  
+  .register-logo {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .register-title {
+    font-size: 1.35rem;
+  }
+  
+  .register-tagline {
     font-size: 0.85rem;
-    margin-bottom: 0.7rem;
+    margin-bottom: 1rem;
   }
-
-  .form-control,
-  .form-select {
+  
+  .register-label {
+    font-size: 0.85rem;
+  }
+  
+  .register-input,
+  .register-select {
+    padding: 0.55rem 0.85rem;
     font-size: 0.9rem;
-    padding: 8px 9px;
   }
-
-  .input-group-text {
+  
+  .register-input-addon {
     font-size: 0.75rem;
-    padding: 0 6px;
+    padding: 0.55rem 0.5rem;
   }
-
-  .btn-maroon {
+  
+  .register-checkbox-wrapper {
+    padding: 0.75rem;
+  }
+  
+  .register-checkbox-label {
+    font-size: 0.8rem;
+  }
+  
+  .register-submit-btn {
     font-size: 0.95rem;
-    padding: 9px;
+    padding: 0.65rem 1.25rem;
+  }
+  
+  .register-footer-text {
+    font-size: 0.85rem;
+  }
+  
+  /* Stack password fields on mobile */
+  .row .col-md-6 {
+    margin-bottom: 0.5rem;
   }
 }
 
 /* Very small devices */
 @media (max-width: 400px) {
-  .modal-logo {
-    width: 45px;
+  .modal-dialog.modal-lg {
+    max-width: 98%;
+    margin: 0.25rem auto;
   }
-  .modal-title {
-    font-size: 1.1rem;
+  
+  .register-logo {
+    width: 50px;
+    height: 50px;
   }
-  .input-group-text {
-    font-size: 0.7rem;
+  
+  .register-title {
+    font-size: 1.2rem;
   }
-}
-
-/* ===== Dropdown Menu Fix (Responsive & Scrollable) ===== */
-select {
-  width: 100%;
-  max-width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background-color: #fff;
-  font-size: 16px;
-  cursor: pointer;
-  box-sizing: border-box;
-}
-
-/* Allow long names to wrap and prevent overspill */
-select option {
-  white-space: normal;
-  word-wrap: break-word;
-}
-
-/* Limit visible height – enable smooth scrolling */
-select[multiple],
-select[size] {
-  overflow-y: auto;
-  max-height: 250px;
-}
-
-/* ----- Responsive dropdown tweaks ----- */
-@media (max-width: 768px) {
-  select {
-    font-size: 14px;
-    padding: 8px;
+  
+  .register-tagline {
+    font-size: 0.8rem;
   }
-  select[multiple],
-  select[size] {
-    max-height: 200px;
+  
+  .register-input-addon {
+    font-size: 0.65rem;
+    padding: 0.55rem 0.35rem;
+  }
+  
+  .register-input,
+  .register-select {
+    font-size: 0.85rem;
+  }
+  
+  .register-checkbox-wrapper {
+    padding: 0.6rem;
+  }
+  
+  .register-checkbox {
+    width: 1rem;
+    height: 1rem;
+    min-width: 1rem;
+  }
+  
+  .register-checkbox-label {
+    font-size: 0.75rem;
   }
 }
 
-@media (max-width: 480px) {
-  select {
-    font-size: 13px;
-    padding: 7px 8px;
-  }
-  select[multiple],
-  select[size] {
-    max-height: 180px;
+/* ============================
+   LOADING & ANIMATION STATES
+   ============================ */
+
+.modal.fade .modal-dialog {
+  transition: transform 0.3s ease-out;
+  transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+  transform: translate(0, 0);
+}
+
+/* Loading spinner for form submission */
+.spinner-border {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: 0.2rem;
+}
+
+/* ============================
+   SCROLLBAR CUSTOMIZATION
+   ============================ */
+
+.register-modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.register-modal-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.register-modal-body::-webkit-scrollbar-thumb {
+  background: #A50000;
+  border-radius: 10px;
+}
+
+.register-modal-body::-webkit-scrollbar-thumb:hover {
+  background: #850000;
+}
+
+/* ============================
+   PRINT STYLES
+   ============================ */
+
+@media print {
+  .modal {
+    display: none !important;
   }
 }

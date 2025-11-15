@@ -6,14 +6,31 @@ document.addEventListener('content-loaded', async e => {
   if (!e.detail || !e.detail.includes('submissions/verified.php')) return;
 
   const campusSel = document.getElementById('filterCampus');
-  const deptSel   = document.getElementById('filterDepartment');
+  const deptSel = document.getElementById('filterDepartment');
   const courseSel = document.getElementById('filterCourse');
-  const rows      = document.querySelectorAll('#verifiedTable tbody tr');
+  const searchInput = document.getElementById('searchInput');
+  const rows = Array.from(document.querySelectorAll('#verifiedTable tbody tr:not(.search-empty-state)'));
+  
+  // 📄 Pagination elements
+  const rowsPerPageSelect = document.getElementById('rowsPerPage');
+  const btnFirst = document.getElementById('btnFirst');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnLast = document.getElementById('btnLast');
+  const currentPageSpan = document.getElementById('currentPage');
+  const totalPagesSpan = document.getElementById('totalPages');
+  const showingStartSpan = document.getElementById('showingStart');
+  const showingEndSpan = document.getElementById('showingEnd');
+  const totalRowsSpan = document.getElementById('totalRows');
+  
+  let currentPage = 1;
+  let rowsPerPage = 100;
+  
   if (!campusSel || !deptSel || !courseSel) return;
 
   // ---------- Load academic structure ----------
   try {
-    const res  = await fetch('../api/get_academics.php');
+    const res = await fetch('../api/get_academics.php');
     if (!res.ok) throw new Error(res.statusText);
     const data = await res.json();
 
@@ -23,7 +40,7 @@ document.addEventListener('content-loaded', async e => {
     // Campus → Departments
     campusSel.addEventListener('change', () => {
       const campus = data.find(c => c.campus_id === campusSel.value);
-      deptSel.innerHTML   = '<option value="">All Departments</option>';
+      deptSel.innerHTML = '<option value="">All Departments</option>';
       courseSel.innerHTML = '<option value="">All Courses</option>';
       if (campus) {
         campus.departments.forEach(d =>
@@ -36,7 +53,7 @@ document.addEventListener('content-loaded', async e => {
     // Department → Courses
     deptSel.addEventListener('change', () => {
       const campus = data.find(c => c.campus_id === campusSel.value);
-      const dept   = campus?.departments.find(d => d.department_id === deptSel.value);
+      const dept = campus?.departments.find(d => d.department_id === deptSel.value);
       courseSel.innerHTML = '<option value="">All Courses</option>';
       if (dept) {
         dept.courses.forEach(k =>
@@ -52,23 +69,146 @@ document.addEventListener('content-loaded', async e => {
     console.error('Cannot load academic data:', err);
   }
 
-  // ---------- Filter Table ----------
-  function filterTable() {
-    const campusId = campusSel.value;
-    const deptId   = deptSel.value;
-    const courseId = courseSel.value;
-
-    rows.forEach(r => {
-      const show =
-        (!campusId || r.dataset.campusId === campusId) &&
-        (!deptId   || r.dataset.deptId   === deptId) &&
-        (!courseId || r.dataset.courseId === courseId);
-      r.style.display = show ? '' : 'none';
+  // 🔍 Search Input with Debounce
+  let searchTimeout;
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        currentPage = 1; // Reset to page 1 on search
+        filterTable();
+      }, 300);
     });
   }
 
+  // 📄 Pagination Controls
+  if (rowsPerPageSelect) {
+    rowsPerPageSelect.addEventListener('change', () => {
+      rowsPerPage = parseInt(rowsPerPageSelect.value);
+      currentPage = 1;
+      filterTable();
+    });
+  }
+
+  if (btnFirst) btnFirst.addEventListener('click', () => { currentPage = 1; filterTable(); });
+  if (btnPrev) btnPrev.addEventListener('click', () => { if (currentPage > 1) { currentPage--; filterTable(); } });
+  if (btnNext) btnNext.addEventListener('click', () => { 
+    const totalPages = Math.ceil(getVisibleRows().length / rowsPerPage);
+    if (currentPage < totalPages) { currentPage++; filterTable(); } 
+  });
+  if (btnLast) btnLast.addEventListener('click', () => { 
+    currentPage = Math.ceil(getVisibleRows().length / rowsPerPage);
+    filterTable(); 
+  });
+
+  // ---------- Get Visible Rows (matches filters) ----------
+  function getVisibleRows() {
+    const campusId = campusSel.value;
+    const deptId = deptSel.value;
+    const courseId = courseSel.value;
+    const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+    return rows.filter(r => {
+      const studentName = r.querySelector('.verified-student-name')?.textContent.toLowerCase() || '';
+      const courseCode = r.querySelector('.verified-course-badge')?.textContent.toLowerCase() || '';
+      const semester = r.querySelector('.verified-semester-cell')?.textContent.toLowerCase() || '';
+      const gwa = r.querySelector('.verified-gwa-badge')?.textContent.toLowerCase() || '';
+
+      const matchesSearch = !searchTerm || 
+        studentName.includes(searchTerm) || 
+        courseCode.includes(searchTerm) || 
+        semester.includes(searchTerm) ||
+        gwa.includes(searchTerm);
+
+      const matchesFilters =
+        (!campusId || r.dataset.campusId === campusId) &&
+        (!deptId || r.dataset.deptId === deptId) &&
+        (!courseId || r.dataset.courseId === courseId);
+
+      return matchesSearch && matchesFilters;
+    });
+  }
+
+  // ---------- Filter Table with Pagination ----------
+  function filterTable() {
+    const visibleRows = getVisibleRows();
+    const totalRows = visibleRows.length;
+    const totalPages = Math.ceil(totalRows / rowsPerPage) || 1;
+
+    // Clamp current page
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIndex = (currentPage - 1) * rowsPerPage;
+    const endIndex = startIndex + rowsPerPage;
+
+    // Hide all rows first
+    rows.forEach(r => r.style.display = 'none');
+
+    // Show only rows for current page
+    visibleRows.forEach((r, index) => {
+      if (index >= startIndex && index < endIndex) {
+        r.style.display = '';
+        // Update row number
+        const rowNum = r.querySelector('.verified-row-number');
+        if (rowNum) rowNum.textContent = index + 1;
+      }
+    });
+
+    // Update pagination info
+    if (totalRowsSpan) totalRowsSpan.textContent = totalRows;
+    if (currentPageSpan) currentPageSpan.textContent = currentPage;
+    if (totalPagesSpan) totalPagesSpan.textContent = totalPages;
+    if (showingStartSpan) showingStartSpan.textContent = totalRows > 0 ? startIndex + 1 : 0;
+    if (showingEndSpan) showingEndSpan.textContent = Math.min(endIndex, totalRows);
+
+    // Update verified count badge
+    const verifiedCountBadge = document.getElementById('verifiedCount');
+    if (verifiedCountBadge) verifiedCountBadge.textContent = totalRows;
+
+    // Disable/enable buttons
+    if (btnFirst) btnFirst.disabled = currentPage === 1;
+    if (btnPrev) btnPrev.disabled = currentPage === 1;
+    if (btnNext) btnNext.disabled = currentPage === totalPages;
+    if (btnLast) btnLast.disabled = currentPage === totalPages;
+
+    // Show empty state if needed
+    updateEmptyState(totalRows);
+  }
+
+  // 🔍 Show/hide empty state message
+  function updateEmptyState(visibleCount) {
+    const tbody = document.querySelector('#verifiedTable tbody');
+    let emptyRow = tbody.querySelector('.search-empty-state');
+
+    if (visibleCount === 0) {
+      if (!emptyRow) {
+        emptyRow = document.createElement('tr');
+        emptyRow.className = 'search-empty-state';
+        emptyRow.innerHTML = `
+          <td colspan="8" class="verified-empty-state">
+            <div class="verified-empty-content">
+              <div class="verified-empty-icon">
+                <i class="bi bi-search"></i>
+              </div>
+              <h4>No Results Found</h4>
+              <p>Try adjusting your search or filters</p>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(emptyRow);
+      }
+      emptyRow.style.display = '';
+    } else if (emptyRow) {
+      emptyRow.style.display = 'none';
+    }
+  }
+
+  // Initial render
+  filterTable();
+
   // ---------- View Details Modal ----------
-  const modalEl   = document.getElementById('viewModal');
+  const modalEl = document.getElementById('viewModal');
   const modalBody = document.getElementById('viewBody');
 
   document.querySelectorAll('.view-btn').forEach(btn => {

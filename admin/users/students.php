@@ -36,7 +36,22 @@ $rows = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 
   <!-- Filters & Search -->
   <div class="stu-filters-card">
-    <div class="stu-filters-grid">
+    <div class="stu-filters-horizontal">
+      
+      <!-- 🔍 Search Bar -->
+      <div class="stu-filter-item">
+        <label class="stu-filter-label">
+          <i class="bi bi-search"></i> Search
+        </label>
+        <input 
+          type="text" 
+          id="searchStudent" 
+          class="stu-filter-select stu-search-input" 
+          placeholder="Search name or email..."
+        >
+      </div>
+      
+      <!-- Campus Filter -->
       <div class="stu-filter-item">
         <label class="stu-filter-label">
           <i class="bi bi-building"></i> Campus
@@ -49,6 +64,7 @@ $rows = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         </select>
       </div>
       
+      <!-- Department Filter -->
       <div class="stu-filter-item">
         <label class="stu-filter-label">
           <i class="bi bi-diagram-3"></i> Department
@@ -58,6 +74,7 @@ $rows = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         </select>
       </div>
       
+      <!-- Course Filter -->
       <div class="stu-filter-item">
         <label class="stu-filter-label">
           <i class="bi bi-journal-bookmark"></i> Course
@@ -67,18 +84,6 @@ $rows = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         </select>
       </div>
       
-      <div class="stu-filter-item stu-search-item">
-        <label class="stu-filter-label">
-          <i class="bi bi-search"></i> Search
-        </label>
-        <div class="stu-search-wrapper">
-          <input type="text" id="searchStudent" class="stu-search-input"
-                 placeholder="Search name or email...">
-          <button class="stu-refresh-btn" id="refreshStudents">
-            <i class="bi bi-arrow-clockwise"></i>
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -122,13 +127,17 @@ $rows = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
               </td>
               <td class="stu-email-cell">
                 <i class="bi bi-envelope"></i>
-                <?= htmlspecialchars($r['email']) ?>
+                <span class="stu-email-text"><?= htmlspecialchars($r['email']) ?></span>
               </td>
               <td class="stu-course-cell">
                 <span class="stu-course-badge"><?= htmlspecialchars($r['course_name']) ?></span>
               </td>
-              <td class="stu-department-cell"><?= htmlspecialchars($r['department_name']) ?></td>
-              <td class="stu-campus-cell"><?= htmlspecialchars($r['campus_name']) ?></td>
+              <td class="stu-department-cell">
+                <span class="stu-department-text"><?= htmlspecialchars($r['department_name']) ?></span>
+              </td>
+              <td class="stu-campus-cell">
+                <span class="stu-campus-text"><?= htmlspecialchars($r['campus_name']) ?></span>
+              </td>
               <td class="stu-status-cell">
                 <?php if ($isActive): ?>
                   <span class="stu-status-badge stu-status-active">
@@ -168,6 +177,40 @@ $rows = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         </tbody>
       </table>
     </div>
+    
+    <!-- 📄 Pagination Controls -->
+    <div class="stu-pagination">
+      <div class="stu-pagination-info">
+        Showing <span id="showingStart">0</span> to <span id="showingEnd">0</span> of <span id="totalRows">0</span> entries
+      </div>
+      <div class="stu-pagination-controls">
+        <button id="btnFirst" class="stu-page-btn" title="First Page">
+          <i class="bi bi-chevron-double-left"></i>
+        </button>
+        <button id="btnPrev" class="stu-page-btn" title="Previous">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <span class="stu-page-number">
+          Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+        </span>
+        <button id="btnNext" class="stu-page-btn" title="Next">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+        <button id="btnLast" class="stu-page-btn" title="Last Page">
+          <i class="bi bi-chevron-double-right"></i>
+        </button>
+      </div>
+      <div class="stu-pagination-size">
+        <label>Rows per page:</label>
+        <select id="rowsPerPage" class="stu-page-select">
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100" selected>100</option>
+          <option value="200">200</option>
+        </select>
+      </div>
+    </div>
+    
   </div>
 
   <!-- Ban Emails Button -->

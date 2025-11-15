@@ -1,21 +1,35 @@
 // =============================================================
-// Students Module – campus→department→course dependent filters
+// Students Module – campus→department→course dependent filters + PAGINATION
 // =============================================================
 
 document.addEventListener('content-loaded', (e) => {
   if (!e.detail.includes('users/students.php')) return;
-  initStudentsFilters();   // initialize when page first loads
+  initStudentsFilters();
 });
 
 // =============================================================
 // Main filter initialization logic
 // =============================================================
+let currentPage = 1;
+let rowsPerPage = 100;
+
 function initStudentsFilters() {
   const campusF = document.getElementById('campusFilter');
   const deptF   = document.getElementById('departmentFilter');
   const courseF = document.getElementById('courseFilter');
   const search  = document.getElementById('searchStudent');
-  const refresh = document.getElementById('refreshStudents');
+  
+  // Pagination elements
+  const rowsPerPageSelect = document.getElementById('rowsPerPage');
+  const btnFirst = document.getElementById('btnFirst');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnLast = document.getElementById('btnLast');
+  const currentPageSpan = document.getElementById('currentPage');
+  const totalPagesSpan = document.getElementById('totalPages');
+  const showingStartSpan = document.getElementById('showingStart');
+  const showingEndSpan = document.getElementById('showingEnd');
+  const totalRowsSpan = document.getElementById('totalRows');
 
   if (!campusF || !deptF || !courseF || !search) return;
 
@@ -31,6 +45,7 @@ function initStudentsFilters() {
       console.error('Failed to load departments');
     }
     courseF.innerHTML = '<option value="all">All Courses</option>';
+    currentPage = 1;
     applyFilters();
   });
 
@@ -44,87 +59,151 @@ function initStudentsFilters() {
     } catch {
       console.error('Failed to load courses');
     }
+    currentPage = 1;
     applyFilters();
   });
 
-  // ---------- Filtering ----------
-  function applyFilters() {
-    // Always query current rows after reload
-    const rows = document.querySelectorAll('#studentsBody tr');
+  // Search with debounce
+  let searchTimeout;
+  search.addEventListener('input', () => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      currentPage = 1;
+      applyFilters();
+    }, 300);
+  });
 
-    const term   = search.value.toLowerCase();
-    const campus = campusF.options[campusF.selectedIndex]?.text;
-    const dept   = deptF.options[deptF.selectedIndex]?.text;
-    const course = courseF.options[courseF.selectedIndex]?.text;
+  courseF.addEventListener('change', () => {
+    currentPage = 1;
+    applyFilters();
+  });
 
-    rows.forEach(row => {
-      const txt = row.textContent.toLowerCase();
-      const rc  = row.dataset.campus;
-      const rd  = row.dataset.department;
-      const rco = row.dataset.course;
-
-      const matchSearch  = txt.includes(term);
-      const matchCampus  = campus === 'All Campuses' || rc === campus;
-      const matchDept    = dept === 'All Departments' || rd === dept;
-      const matchCourse  = course === 'All Courses' || rco === course;
-
-      row.style.display = (matchSearch && matchCampus && matchDept && matchCourse) ? '' : 'none';
+  // Pagination controls
+  if (rowsPerPageSelect) {
+    rowsPerPageSelect.addEventListener('change', () => {
+      rowsPerPage = parseInt(rowsPerPageSelect.value);
+      currentPage = 1;
+      applyFilters();
     });
   }
 
-  [search, campusF, deptF, courseF].forEach(el => {
-    el.addEventListener('input', applyFilters);
-    el.addEventListener('change', applyFilters);
+  if (btnFirst) btnFirst.addEventListener('click', () => { currentPage = 1; applyFilters(); });
+  if (btnPrev) btnPrev.addEventListener('click', () => { if (currentPage > 1) { currentPage--; applyFilters(); } });
+  if (btnNext) btnNext.addEventListener('click', () => {
+    const totalPages = Math.ceil(getVisibleRows().length / rowsPerPage);
+    if (currentPage < totalPages) { currentPage++; applyFilters(); }
+  });
+  if (btnLast) btnLast.addEventListener('click', () => {
+    currentPage = Math.ceil(getVisibleRows().length / rowsPerPage);
+    applyFilters();
   });
 
-  refresh.addEventListener('click', reloadStudents);
+  // Get visible rows based on filters
+  function getVisibleRows() {
+    const rows = Array.from(document.querySelectorAll('#studentsBody tr:not(.search-empty-state)'));
+    const term = search.value.toLowerCase();
+    const campus = campusF.options[campusF.selectedIndex]?.text;
+    const dept = deptF.options[deptF.selectedIndex]?.text;
+    const course = courseF.options[courseF.selectedIndex]?.text;
+
+    return rows.filter(row => {
+      const name = row.querySelector('.stu-student-name')?.textContent.toLowerCase() || '';
+      const email = row.querySelector('.stu-email-text')?.textContent.toLowerCase() || '';
+      const rc = row.dataset.campus;
+      const rd = row.dataset.department;
+      const rco = row.dataset.course;
+
+      const matchSearch = !term || name.includes(term) || email.includes(term);
+      const matchCampus = campus === 'All Campuses' || rc === campus;
+      const matchDept = dept === 'All Departments' || rd === dept;
+      const matchCourse = course === 'All Courses' || rco === course;
+
+      return matchSearch && matchCampus && matchDept && matchCourse;
+    });
+  }
+
+  // Apply filters with pagination
+  function applyFilters() {
+    const allRows = Array.from(document.querySelectorAll('#studentsBody tr:not(.search-empty-state)'));
+    const visibleRows = getVisibleRows();
+    const totalRows = visibleRows.length;
+    const totalPages = Math.ceil(totalRows / rowsPerPage) || 1;
+
+    // Clamp current page
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIndex = (currentPage - 1) * rowsPerPage;
+    const endIndex = startIndex + rowsPerPage;
+
+    // Hide all rows first
+    allRows.forEach(r => r.style.display = 'none');
+
+    // Show only rows for current page
+    visibleRows.forEach((r, index) => {
+      if (index >= startIndex && index < endIndex) {
+        r.style.display = '';
+        // Update row number
+        const rowNum = r.querySelector('.stu-row-number');
+        if (rowNum) rowNum.textContent = index + 1;
+      }
+    });
+
+    // Update pagination info
+    if (totalRowsSpan) totalRowsSpan.textContent = totalRows;
+    if (currentPageSpan) currentPageSpan.textContent = currentPage;
+    if (totalPagesSpan) totalPagesSpan.textContent = totalPages;
+    if (showingStartSpan) showingStartSpan.textContent = totalRows > 0 ? startIndex + 1 : 0;
+    if (showingEndSpan) showingEndSpan.textContent = Math.min(endIndex, totalRows);
+
+    // Update count badge
+    const countBadge = document.getElementById('studentCount');
+    if (countBadge) countBadge.textContent = totalRows;
+
+    // Disable/enable buttons
+    if (btnFirst) btnFirst.disabled = currentPage === 1;
+    if (btnPrev) btnPrev.disabled = currentPage === 1;
+    if (btnNext) btnNext.disabled = currentPage === totalPages;
+    if (btnLast) btnLast.disabled = currentPage === totalPages;
+
+    // Show empty state if needed
+    updateEmptyState(totalRows);
+  }
+
+  function updateEmptyState(visibleCount) {
+    const tbody = document.getElementById('studentsBody');
+    let emptyRow = tbody.querySelector('.search-empty-state');
+
+    if (visibleCount === 0) {
+      if (!emptyRow) {
+        emptyRow = document.createElement('tr');
+        emptyRow.className = 'search-empty-state';
+        emptyRow.innerHTML = `
+          <td colspan="8" class="stu-empty-state">
+            <div class="stu-empty-content">
+              <div class="stu-empty-icon">
+                <i class="bi bi-search"></i>
+              </div>
+              <h4>No Students Found</h4>
+              <p>Try adjusting your search or filters</p>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(emptyRow);
+      }
+      emptyRow.style.display = '';
+    } else if (emptyRow) {
+      emptyRow.style.display = 'none';
+    }
+  }
+
+  // Initial render
+  applyFilters();
 }
 
 // =============================================================
 // Delegated Event Listeners (stay alive after reload)
 // =============================================================
-
-// ---------- Delegated Edit ----------
-document.addEventListener('click', async (e) => {
-  if (!e.target.closest('.editStudentBtn')) return;
-  const btn = e.target.closest('.editStudentBtn');
-
-  const id    = btn.dataset.id;
-  const name  = btn.dataset.name;
-  const email = btn.dataset.email;
-
-  const { value: formValues } = await Swal.fire({
-    title: 'Edit Student',
-    html:
-      `<input id="swal-name" class="swal2-input" placeholder="Full Name" value="${name}">` +
-      `<input id="swal-email" class="swal2-input" placeholder="Email" value="${email}">`,
-    focusConfirm: false,
-    preConfirm: () => ({
-      name: document.getElementById('swal-name').value.trim(),
-      email: document.getElementById('swal-email').value.trim()
-    }),
-    confirmButtonText: 'Save',
-    showCancelButton: true,
-  });
-
-  if (!formValues) return;
-
-  const formData = new FormData();
-  formData.append('action', 'update');
-  formData.append('user_id', id);
-  formData.append('full_name', formValues.name);
-  formData.append('email', formValues.email);
-
-  try {
-    const res = await fetch('../api/users/student_crud.php', { method: 'POST', body: formData });
-    
-    Swal.fire('Updated', 'Student has been Updated', 'success');
-    reloadStudents();
-  } catch (err) {
-    console.error('Update failed', err);
-    Swal.fire('Error', 'Failed to update student.', 'error');
-  }
-});
 
 // ---------- Delegated Delete ----------
 document.addEventListener('click', async (e) => {
@@ -149,8 +228,6 @@ document.addEventListener('click', async (e) => {
 
   try {
     const res = await fetch('../api/users/student_crud.php', { method: 'POST', body: formData });
-    
-
     Swal.fire('Deleted', 'Student has been Deleted!', 'success');
     reloadStudents();
   } catch (err) {
@@ -158,11 +235,6 @@ document.addEventListener('click', async (e) => {
     Swal.fire('Error', 'Failed to delete student.', 'error');
   }
 });
-
-
-
-
-
 
 // ---------- Delegated Ban ----------
 document.addEventListener('click', async (e) => {
@@ -184,7 +256,7 @@ document.addEventListener('click', async (e) => {
 
   if (!confirmBan.isConfirmed) return;
 
-  const reason = 'Violation of university policies'; // or later add an input
+  const reason = 'Violation of university policies';
 
   const fd = new FormData();
   fd.append('action', 'ban');
@@ -193,15 +265,12 @@ document.addEventListener('click', async (e) => {
 
   try {
     const res = await fetch('../api/users/student_crud.php', { method: 'POST', body: fd });
-    const msg = 'Ban Student Success!';
-
     await Swal.fire({
       icon: 'success',
       title: 'Banned',
-      text: msg,
+      text: 'Ban Student Success!',
       confirmButtonColor: '#A50000',
     });
-
     reloadStudents();
   } catch (err) {
     console.error('Ban failed', err);
@@ -235,15 +304,11 @@ document.addEventListener('click', async (e) => {
 
   try {
     const res = await fetch('../api/users/student_crud.php', { method: 'POST', body: fd });
-    const msg = '';
-
     await Swal.fire({
       icon: 'success',
       title: 'Status Updated',
-      text: msg,
       confirmButtonColor: '#A50000'
     });
-
     reloadStudents();
   } catch (err) {
     console.error('Toggle failed', err);
@@ -266,32 +331,31 @@ document.addEventListener('click', async (e) => {
       return;
     }
 
-    // --- Build HTML table for the modal (no reason column) ---
-let html = `
-  <div style="max-height:300px; overflow-y:auto;">
-  <table class="table table-bordered text-start">
-    <thead>
-      <tr class="table-light text-center">
-        <th style="width:10%">#</th>
-        <th>Email</th>
-        <th style="width:20%">Action</th>
-      </tr>
-    </thead>
-    <tbody>
-`;
-bans.forEach((b, i) => {
-  html += `
-    <tr>
-      <td class="text-center">${i + 1}</td>
-      <td>${b.email}</td>
-      <td class="text-center">
-        <button class="btn btn-sm btn-success unbanBtn" data-email="${b.email}">
-          Unban
-        </button>
-      </td>
-    </tr>`;
-});
-html += '</tbody></table></div>';
+    let html = `
+      <div style="max-height:300px; overflow-y:auto;">
+      <table class="table table-bordered text-start">
+        <thead>
+          <tr class="table-light text-center">
+            <th style="width:10%">#</th>
+            <th>Email</th>
+            <th style="width:20%">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    bans.forEach((b, i) => {
+      html += `
+        <tr>
+          <td class="text-center">${i + 1}</td>
+          <td>${b.email}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-success unbanBtn" data-email="${b.email}">
+              Unban
+            </button>
+          </td>
+        </tr>`;
+    });
+    html += '</tbody></table></div>';
 
     await Swal.fire({
       title: 'Banned Emails',
@@ -329,14 +393,12 @@ document.addEventListener('click', async (e) => {
     });
     
     Swal.fire('Done', 'Student Unban Complete', 'success');
-    // reload the ban list for updated view
     document.getElementById('seeBanEmails').click();
   } catch (err) {
     console.error(err);
     Swal.fire('Error', 'Failed to unban email.', 'error');
   }
 });
-
 
 // =============================================================
 // Reload Helper
@@ -348,6 +410,7 @@ function reloadStudents() {
     .then(r => r.text())
     .then(html => {
       main.innerHTML = html;
-      initStudentsFilters();  // reinitialize filters after reload
+      const event = new CustomEvent('content-loaded', { detail: 'users/students.php' });
+      document.dispatchEvent(event);
     });
 }

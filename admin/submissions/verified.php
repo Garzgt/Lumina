@@ -47,7 +47,22 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
   <!-- Filters -->
   <div class="verified-filters-card">
-    <div class="verified-filters-grid">
+    <div class="verified-filters-horizontal">
+      
+      <!-- 🔍 Search Bar -->
+      <div class="verified-filter-item">
+        <label class="verified-filter-label">
+          <i class="bi bi-search"></i> Search
+        </label>
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="verified-filter-select verified-search-input" 
+          placeholder="Search by name, course, or semester..."
+        >
+      </div>
+      
+      <!-- Campus Filter -->
       <div class="verified-filter-item">
         <label class="verified-filter-label">
           <i class="bi bi-building"></i> Campus
@@ -56,6 +71,8 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
           <option value="">All Campuses</option>
         </select>
       </div>
+      
+      <!-- Department Filter -->
       <div class="verified-filter-item">
         <label class="verified-filter-label">
           <i class="bi bi-diagram-3"></i> Department
@@ -64,6 +81,8 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
           <option value="">All Departments</option>
         </select>
       </div>
+      
+      <!-- Course Filter -->
       <div class="verified-filter-item">
         <label class="verified-filter-label">
           <i class="bi bi-journal-bookmark"></i> Course
@@ -72,6 +91,7 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
           <option value="">All Courses</option>
         </select>
       </div>
+      
     </div>
   </div>
 
@@ -115,7 +135,7 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </td>
                 <td class="verified-semester-cell"><?= htmlspecialchars($r['semester_name']) ?></td>
                 <td class="verified-gwa-cell">
-                  <span class="verified-gwa-badge"><?= htmlspecialchars($r['gwa']) ?></span>
+                  <span class="verified-gwa-badge"><?= number_format($r['gwa'], 2) ?></span>
                 </td>
                 <td class="verified-date-cell">
                   <i class="bi bi-calendar-check"></i>
@@ -152,6 +172,40 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </tbody>
       </table>
     </div>
+    
+    <!-- 📄 Pagination Controls -->
+    <div class="verified-pagination">
+      <div class="verified-pagination-info">
+        Showing <span id="showingStart">0</span> to <span id="showingEnd">0</span> of <span id="totalRows">0</span> entries
+      </div>
+      <div class="verified-pagination-controls">
+        <button id="btnFirst" class="verified-page-btn" title="First Page">
+          <i class="bi bi-chevron-double-left"></i>
+        </button>
+        <button id="btnPrev" class="verified-page-btn" title="Previous">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <span class="verified-page-number">
+          Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+        </span>
+        <button id="btnNext" class="verified-page-btn" title="Next">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+        <button id="btnLast" class="verified-page-btn" title="Last Page">
+          <i class="bi bi-chevron-double-right"></i>
+        </button>
+      </div>
+      <div class="verified-pagination-size">
+        <label>Rows per page:</label>
+        <select id="rowsPerPage" class="verified-page-select">
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100" selected>100</option>
+          <option value="200">200</option>
+        </select>
+      </div>
+    </div>
+    
   </div>
 </div>
 
