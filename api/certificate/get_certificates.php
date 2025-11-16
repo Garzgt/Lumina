@@ -17,11 +17,11 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 }
 
 try {
-    // Pagination settings
-    $perPage = 15;
-    $page = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;
-    $offset = ($page - 1) * $perPage;
-
+    
+  // Pagination settings (dynamic)
+$perPage = isset($_GET['perPage']) ? max(15, min(500, intval($_GET['perPage']))) : 100;
+$page = isset($_GET['page']) ? max(1, intval($_GET['page'])) : 1;
+$offset = ($page - 1) * $perPage;
     // Get filters
     $search = isset($_GET['search']) ? trim($_GET['search']) : '';
     $semesterId = isset($_GET['semester']) ? intval($_GET['semester']) : 0;

@@ -287,8 +287,39 @@ $departments = $conn->query("SELECT department_id, department_name, campus_id FR
             </table>
           </div>
 
-          <!-- Pagination -->
-          <div class="cert-pagination" id="certPagination"></div>
+       <!-- 📄 Enhanced Pagination Controls -->
+<div class="cert-pagination-wrapper">
+  <div class="cert-pagination-info">
+    Showing <span id="showingStart">0</span> to <span id="showingEnd">0</span> of <span id="totalCerts">0</span> entries
+  </div>
+  <div class="cert-pagination-controls">
+    <button id="btnFirst" class="cert-page-btn" title="First Page">
+      <i class="bi bi-chevron-double-left"></i>
+    </button>
+    <button id="btnPrev" class="cert-page-btn" title="Previous">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+    <span class="cert-page-number">
+      Page <span id="currentPageSpan">1</span> of <span id="totalPagesSpan">1</span>
+    </span>
+    <button id="btnNext" class="cert-page-btn" title="Next">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+    <button id="btnLast" class="cert-page-btn" title="Last Page">
+      <i class="bi bi-chevron-double-right"></i>
+    </button>
+  </div>
+  <div class="cert-pagination-size">
+    <label>Rows per page:</label>
+    <select id="rowsPerPage" class="cert-page-select">
+      <option value="15">15</option>
+      <option value="25">25</option>
+      <option value="50">50</option>
+      <option value="100" selected>100</option>
+      <option value="200">200</option>
+    </select>
+  </div>
+</div>
 
         </div>
       </div>

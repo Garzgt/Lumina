@@ -8,12 +8,13 @@ function initCertificate() {
   // ══════════════════════════════════════════
   // INITIALIZATION
   // ══════════════════════════════════════════
-  
-  let currentPage = 1;
-  let selectedCerts = new Set();
-  
-  loadCertificates();
-  loadRecentActivity();
+let currentPage = 1;
+let rowsPerPage = 100;      // ✅ ADDED
+let totalRecords = 0;       // ✅ ADDED
+let selectedCerts = new Set();
+
+loadCertificates();
+loadRecentActivity();
   
   // ══════════════════════════════════════════
   // TEMPLATE MANAGEMENT
@@ -362,55 +363,64 @@ function initCertificate() {
   // ══════════════════════════════════════════
   
   async function loadCertificates(page = 1) {
-    currentPage = page;
-    const tbody = document.getElementById('certificatesBody');
+  currentPage = page;
+  const tbody = document.getElementById('certificatesBody');
+  
+  const filters = {
+    search: document.getElementById('searchCert')?.value || '',
+    semester: document.getElementById('filterSemester')?.value || '',
+    campus: document.getElementById('filterCampus')?.value || '',
+    status: document.getElementById('filterStatus')?.value || '',
+    page: page,
+    perPage: rowsPerPage  // ✅ ADDED THIS LINE
+  };
+  
+  tbody.innerHTML = `
+    <tr>
+      <td colspan="8" class="cert-table-loading">
+        <div class="cert-spinner"></div>
+        Loading certificates...
+      </td>
+    </tr>
+  `;
+  
+  try {
+    const params = new URLSearchParams(filters);
+    const res = await fetch(`../api/certificate/get_certificates.php?${params}`);
+    const data = await res.json();
     
-    const filters = {
-      search: document.getElementById('searchCert')?.value || '',
-      semester: document.getElementById('filterSemester')?.value || '',
-      campus: document.getElementById('filterCampus')?.value || '',
-      status: document.getElementById('filterStatus')?.value || '',
-      page: page
-    };
-    
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="8" class="cert-table-loading">
-          <div class="cert-spinner"></div>
-          Loading certificates...
-        </td>
-      </tr>
-    `;
-    
-    try {
-      const params = new URLSearchParams(filters);
-      const res = await fetch(`../api/certificate/get_certificates.php?${params}`);
-      const data = await res.json();
-      
-      if (data.success) {
-        renderCertificatesTable(data.certificates);
-        renderPagination(data.total, data.perPage, page);
-      } else {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="cert-table-loading">
-              No certificates found
-            </td>
-          </tr>
-        `;
-      }
-    } catch (err) {
-      console.error(err);
+    if (data.success) {
+      totalRecords = data.total;  // ✅ ADDED THIS LINE
+      renderCertificatesTable(data.certificates);
+      updatePaginationInfo(data.total, data.perPage || rowsPerPage, page);  // ✅ CHANGED THIS LINE
+    } else {
       tbody.innerHTML = `
         <tr>
           <td colspan="8" class="cert-table-loading">
-            Error loading certificates
+            <div style="padding: 2rem; text-align: center; color: #64748b;">
+              <i class="bi bi-inbox" style="font-size: 3rem; opacity: 0.3;"></i>
+              <p style="margin-top: 1rem;">No certificates found</p>
+            </div>
           </td>
         </tr>
       `;
+      updatePaginationInfo(0, rowsPerPage, 1);  // ✅ ADDED THIS LINE
     }
+  } catch (err) {
+    console.error(err);
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="8" class="cert-table-loading">
+          <div style="padding: 2rem; text-align: center; color: #ef4444;">
+            <i class="bi bi-exclamation-triangle" style="font-size: 3rem;"></i>
+            <p style="margin-top: 1rem;">Error loading certificates</p>
+          </div>
+        </td>
+      </tr>
+    `;
+    updatePaginationInfo(0, rowsPerPage, 1);  // ✅ ADDED THIS LINE
   }
-  
+}
   function renderCertificatesTable(certificates) {
     const tbody = document.getElementById('certificatesBody');
     
@@ -486,46 +496,62 @@ function initCertificate() {
     attachCheckboxListeners();
   }
   
-  function renderPagination(total, perPage, current) {
-    const totalPages = Math.ceil(total / perPage);
-    const pagination = document.getElementById('certPagination');
-    
-    if (totalPages <= 1) {
-      pagination.innerHTML = '';
-      return;
-    }
-    
-    let html = `
-      <button class="cert-page-btn" 
-              ${current === 1 ? 'disabled' : ''} 
-              onclick="certChangePage(${current - 1})">
-        <i class="bi bi-chevron-left"></i>
-      </button>
-    `;
-    
-    for (let i = 1; i <= totalPages; i++) {
-      if (i === 1 || i === totalPages || (i >= current - 1 && i <= current + 1)) {
-        html += `
-          <button class="cert-page-btn ${i === current ? 'active' : ''}" 
-                  onclick="certChangePage(${i})">
-            ${i}
-          </button>
-        `;
-      } else if (i === current - 2 || i === current + 2) {
-        html += `<span style="padding:0 0.5rem;color:#94a3b8;">...</span>`;
-      }
-    }
-    
-    html += `
-      <button class="cert-page-btn" 
-              ${current === totalPages ? 'disabled' : ''} 
-              onclick="certChangePage(${current + 1})">
-        <i class="bi bi-chevron-right"></i>
-      </button>
-    `;
-    
-    pagination.innerHTML = html;
+  function updatePaginationInfo(total, perPage, current) {
+  const startIndex = total > 0 ? (current - 1) * perPage + 1 : 0;
+  const endIndex = Math.min(current * perPage, total);
+  
+  document.getElementById('showingStart').textContent = startIndex;
+  document.getElementById('showingEnd').textContent = endIndex;
+  document.getElementById('totalCerts').textContent = total;
+  document.getElementById('currentPageSpan').textContent = current;
+  
+  const totalPages = Math.ceil(total / perPage) || 1;
+  document.getElementById('totalPagesSpan').textContent = totalPages;
+  
+  const btnFirst = document.getElementById('btnFirst');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnLast = document.getElementById('btnLast');
+  
+  if (btnFirst) btnFirst.disabled = current === 1;
+  if (btnPrev) btnPrev.disabled = current === 1;
+  if (btnNext) btnNext.disabled = current === totalPages || total === 0;
+  if (btnLast) btnLast.disabled = current === totalPages || total === 0;
+}
+
+// Pagination button event listeners
+document.getElementById('btnFirst')?.addEventListener('click', () => {
+  if (currentPage !== 1) {
+    loadCertificates(1);
   }
+});
+
+document.getElementById('btnPrev')?.addEventListener('click', () => {
+  if (currentPage > 1) {
+    loadCertificates(currentPage - 1);
+  }
+});
+
+document.getElementById('btnNext')?.addEventListener('click', () => {
+  const totalPages = Math.ceil(totalRecords / rowsPerPage);
+  if (currentPage < totalPages) {
+    loadCertificates(currentPage + 1);
+  }
+});
+
+document.getElementById('btnLast')?.addEventListener('click', () => {
+  const totalPages = Math.ceil(totalRecords / rowsPerPage);
+  if (currentPage !== totalPages && totalPages > 0) {
+    loadCertificates(totalPages);
+  }
+});
+
+// Rows per page selector
+document.getElementById('rowsPerPage')?.addEventListener('change', function() {
+  rowsPerPage = parseInt(this.value);
+  currentPage = 1;
+  loadCertificates(1);
+});
   
   window.certChangePage = function(page) {
     loadCertificates(page);
@@ -817,16 +843,30 @@ function initCertificate() {
   // FILTERS
   // ══════════════════════════════════════════
   
-  let searchTimeout;
-  
-  document.getElementById('searchCert')?.addEventListener('input', () => {
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => loadCertificates(1), 500);
-  });
-  
-  document.getElementById('filterSemester')?.addEventListener('change', () => loadCertificates(1));
-  document.getElementById('filterCampus')?.addEventListener('change', () => loadCertificates(1));
-  document.getElementById('filterStatus')?.addEventListener('change', () => loadCertificates(1));
+ let searchTimeout;
+
+document.getElementById('searchCert')?.addEventListener('input', () => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    currentPage = 1;  // ✅ ADDED
+    loadCertificates(1);
+  }, 500);
+});
+
+document.getElementById('filterSemester')?.addEventListener('change', () => {
+  currentPage = 1;  // ✅ ADDED
+  loadCertificates(1);
+});
+
+document.getElementById('filterCampus')?.addEventListener('change', () => {
+  currentPage = 1;  // ✅ ADDED
+  loadCertificates(1);
+});
+
+document.getElementById('filterStatus')?.addEventListener('change', () => {
+  currentPage = 1;  // ✅ ADDED
+  loadCertificates(1);
+});
   
   // ══════════════════════════════════════════
   // HELPER FUNCTIONS
