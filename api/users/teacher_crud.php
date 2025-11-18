@@ -30,7 +30,7 @@ try {
     exit;
   }
 
-if ($isTeacher && $action === 'update_picture') {
+  if ($isTeacher && $action === 'update_picture') {
     if (!isset($_FILES['profile_picture']) || $_FILES['profile_picture']['error'] !== UPLOAD_ERR_OK)
       throw new Exception('No file uploaded.');
     $file = $_FILES['profile_picture'];
@@ -41,9 +41,9 @@ if ($isTeacher && $action === 'update_picture') {
     $mime = $file['type'];
     $stmt = $conn->prepare("UPDATE users SET profile_picture_blob=?, profile_picture_mime=? WHERE user_id=?");
     $stmt->execute([$blob, $mime, $self_id]);
-    echo json_encode(['success'=>true, 'message'=>'Profile picture updated  .']);
+    echo json_encode(['success'=>true, 'message'=>'Profile picture updated.']);
     exit;
-}
+  }
 
   // --- Change own password
   if ($isTeacher && $action === 'change_password') {
@@ -62,7 +62,7 @@ if ($isTeacher && $action === 'update_picture') {
     exit;
   }
 
-  // ========== ADMIN CRUD (NO CHANGES) ==========
+  // ========== ADMIN CRUD ==========
 
   if (!$action) {
     echo json_encode(['success' => false, 'message' => 'No action provided.']);
@@ -70,7 +70,7 @@ if ($isTeacher && $action === 'update_picture') {
   }
 
   /* ==========================================================
-     1. ADD NEW TEACHER
+     1. ADD NEW TEACHER - WITH ENHANCED EMAIL
      ========================================================== */
   if ($action === 'add') {
     $full_name     = trim($_POST['full_name'] ?? '');
@@ -103,33 +103,182 @@ if ($isTeacher && $action === 'update_picture') {
     ");
     $insert->execute([$full_name, $email, $passwordHash, $campus_id, $department_id]);
 
-    // ============  Send credentials email ============
+    // ============  Send credentials email with PROFESSIONAL DESIGN ============
     try {
       $sendgridApiKey = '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';
       $sendgrid = new \SendGrid($sendgridApiKey);
 
       $mail = new \SendGrid\Mail\Mail();
-      $mail->setFrom("2023309289@pampangastateu.edu.ph", "LUMINA – Pampanga State University");
-      $mail->setSubject("Your LUMINA Teacher Account Credentials");
+      $mail->setFrom("2023309289@pampangastateu.edu.ph", "LUMINA - Pampanga State University");
+      $mail->setSubject("🎓 Your LUMINA Teacher Account Credentials");
       $mail->addTo($email, $full_name);
-      $mail->addContent(
-        "text/plain",
-        "Hi {$full_name},
 
-Your PSU LUMINA teacher account has been created.
+      // ✅ ENHANCED HTML EMAIL TEMPLATE
+      $htmlContent = "
+      <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f9f9f9; padding: 20px;'>
+        <!-- Header -->
+        <div style='background: linear-gradient(135deg, #A50000 0%, #8B0000 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;'>
+          <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: bold;'>🎓 Welcome to LUMINA</h1>
+          <p style='color: #ffe6e6; margin: 10px 0 0 0; font-size: 14px;'>Teacher Portal Access</p>
+        </div>
 
-Login Email:  {$email}
-Temporary Password: {$rawPassword}
+        <!-- Body -->
+        <div style='background-color: #ffffff; padding: 40px 30px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);'>
+          <p style='font-size: 16px; color: #333; margin: 0 0 20px 0;'>
+            Hello <strong>" . htmlspecialchars($full_name) . "</strong>,
+          </p>
+          
+          <p style='font-size: 14px; color: #666; line-height: 1.6; margin: 0 0 20px 0;'>
+            Your teacher account for <strong>LUMINA – Academic Achiever Recognition and Ranking System</strong> has been successfully created by the system administrator.
+          </p>
 
-Please change your password after logging in.
+          <p style='font-size: 14px; color: #666; line-height: 1.6; margin: 0 0 30px 0;'>
+            You can now access the teacher portal to upload official grade files, validate student submissions, and contribute to the academic achiever recognition process.
+          </p>
 
-– LUMINA Team"
-      );
+          <!-- Credentials Box -->
+          <div style='background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%); 
+                      border: 2px solid #A50000; 
+                      border-radius: 10px; 
+                      padding: 25px; 
+                      margin: 30px 0;'>
+            <p style='margin: 0 0 15px 0; font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 1px; text-align: center;'>
+              🔐 Your Login Credentials
+            </p>
+            
+            <table style='width: 100%; border-collapse: collapse;'>
+              <tr>
+                <td style='padding: 10px 0; border-bottom: 1px solid #ddd;'>
+                  <strong style='color: #A50000; font-size: 13px;'>📧 Email:</strong>
+                </td>
+                <td style='padding: 10px 0; border-bottom: 1px solid #ddd; text-align: right;'>
+                  <code style='background: #ffffff; padding: 5px 10px; border-radius: 5px; font-size: 14px; color: #333;'>" . htmlspecialchars($email) . "</code>
+                </td>
+              </tr>
+              <tr>
+                <td style='padding: 10px 0;'>
+                  <strong style='color: #A50000; font-size: 13px;'>🔑 Temporary Password:</strong>
+                </td>
+                <td style='padding: 10px 0; text-align: right;'>
+                  <code style='background: #ffffff; padding: 5px 10px; border-radius: 5px; font-size: 14px; color: #333; font-weight: bold;'>" . htmlspecialchars($rawPassword) . "</code>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Login Instructions -->
+          <div style='background-color: #f8f9fa; 
+                      border-left: 4px solid #A50000; 
+                      padding: 15px 20px; 
+                      margin: 20px 0; 
+                      border-radius: 5px;'>
+            <p style='margin: 0 0 10px 0; font-size: 14px; color: #333;'>
+              <strong>📝 First Login Steps:</strong>
+            </p>
+            <ol style='margin: 0; padding-left: 20px; font-size: 14px; color: #666; line-height: 1.8;'>
+              <li>Visit the LUMINA portal and click <strong>Login</strong></li>
+              <li>Enter your email and temporary password</li>
+              <li>Navigate to <strong>Profile → Change Password</strong></li>
+              <li>Create a strong, unique password</li>
+              <li>Begin uploading official grade files for your subjects</li>
+            </ol>
+          </div>
+
+          <!-- Security Tips -->
+          <div style='background-color: #fff3cd; 
+                      border: 1px solid #ffc107; 
+                      border-radius: 5px; 
+                      padding: 15px; 
+                      margin: 20px 0;'>
+            <p style='margin: 0; font-size: 13px; color: #856404; line-height: 1.6;'>
+              <strong>🔒 Security Reminder:</strong><br>
+              • Change your password immediately after first login<br>
+              • Do not share your credentials with anyone<br>
+              • Always log out when using shared computers<br>
+              • Report any suspicious activity to the system administrator
+            </p>
+          </div>
+
+          <!-- Call to Action -->
+          <div style='text-align: center; margin: 30px 0 20px 0;'>
+            <a href='#' style='display: inline-block; 
+                               background: linear-gradient(135deg, #A50000 0%, #8B0000 100%); 
+                               color: #ffffff; 
+                               padding: 12px 30px; 
+                               text-decoration: none; 
+                               border-radius: 5px; 
+                               font-weight: bold; 
+                               font-size: 14px;'>
+              Login to LUMINA Teacher Portal
+            </a>
+          </div>
+
+          <p style='font-size: 14px; color: #666; line-height: 1.6; margin: 20px 0 0 0;'>
+            If you have any questions or need assistance, please contact the system administrator or the LUMINA support team.
+          </p>
+        </div>
+
+        <!-- Footer -->
+        <div style='text-align: center; padding: 20px; color: #999; font-size: 12px;'>
+          <p style='margin: 0 0 10px 0;'>
+            This is an automated message from <strong style='color: #A50000;'>LUMINA</strong>
+          </p>
+          <p style='margin: 0 0 5px 0;'>
+            Academic Achiever Recognition and Ranking System
+          </p>
+          <p style='margin: 0 0 5px 0;'>
+            Pampanga State University
+          </p>
+          <p style='margin: 0; color: #ccc;'>
+            © " . date('Y') . " LUMINA. All rights reserved.
+          </p>
+        </div>
+      </div>
+      ";
+
+      // Plain text version
+      $plainContent = "
+Hello {$full_name},
+
+Your teacher account for LUMINA - Academic Achiever Recognition and Ranking System has been successfully created.
+
+YOUR LOGIN CREDENTIALS
+━━━━━━━━━━━━━━━━━━━━━━━━
+📧 Email: {$email}
+🔑 Temporary Password: {$rawPassword}
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+FIRST LOGIN STEPS:
+1. Visit the LUMINA portal and click Login
+2. Enter your email and temporary password
+3. Navigate to Profile → Change Password
+4. Create a strong, unique password
+5. Begin uploading official grade files for your subjects
+
+SECURITY REMINDER:
+• Change your password immediately after first login
+• Do not share your credentials with anyone
+• Always log out when using shared computers
+• Report any suspicious activity to the system administrator
+
+If you have any questions or need assistance, please contact the system administrator.
+
+– LUMINA Team
+Pampanga State University
+      ";
+
+      $mail->addContent("text/plain", trim($plainContent));
+      $mail->addContent("text/html", $htmlContent);
 
       $response = $sendgrid->send($mail);
-      // optional:  check statusCode or log result
+      
+      // Log success
+      if ($response->statusCode() >= 200 && $response->statusCode() < 300) {
+        error_log('Teacher credentials email sent successfully to: ' . $email, 3, '../../config/pdo_error.log');
+      }
+      
     } catch (Exception $e) {
-      error_log('SendGrid Teacher Email Error: ' . $e->getMessage(), 3, '../../config/pdo_error.log');
+      error_log('SendGrid Teacher Email Error: ' . $e->getMessage(), 3, '../../config/pdo_error.log');
     }
 
     echo json_encode(['success' => true, 'message' => 'New teacher added successfully and credentials emailed.']);
@@ -203,8 +352,9 @@ Please change your password after logging in.
 
   echo json_encode(['success' => false, 'message' => 'Invalid action requested.']);
   exit;
+  
 } catch (Exception $e) {
-  error_log("Teacher CRUD Error: " . $e->getMessage(), 3, "../../config/pdo_error.log");
+  error_log("Teacher CRUD Error: " . $e->getMessage(), 3, "../../config/pdo_error.log");
   http_response_code(500);
   echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
