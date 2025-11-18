@@ -1,12 +1,12 @@
 <!-- ========================= -->
 <!-- LUMINA REGISTER MODAL -->
 <!-- ========================= -->
-<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content register-modal">
 
       <div class="modal-header register-modal-header border-0 pb-0">
-        <button type="button" class="btn-close register-close-btn ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close register-close-btn ms-auto" data-bs-dismiss="modal" aria-label="Close" id="registerModalCloseBtn"></button>
       </div>
 
       <div class="modal-body register-modal-body pt-0">
@@ -17,7 +17,8 @@
           <p class="register-tagline mb-4">Shining a Light on Academic Excellence</p>
         </div>
 
-        <form id="registerForm" class="register-form" action="verifyAccount/register_process.php" method="POST" novalidate>
+        <!-- REGISTRATION FORM -->
+        <form id="registerForm" class="register-form" novalidate>
           
           <!-- First Name, Middle Name, Last Name -->
           <div class="row">
@@ -53,29 +54,29 @@
           </div>
 
           <!-- Password with Show/Hide -->
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <label for="password" class="register-label">Password</label>
-              <div class="input-group register-input-group">
-                <input type="password" name="password" class="form-control register-input" id="password"
-                       minlength="6" required>
-                <button class="btn btn-outline-secondary register-toggle-password" type="button" id="togglePassword">
-                  <i class="bi bi-eye" id="togglePasswordIcon"></i>
-                </button>
-              </div>
-              <div class="register-error invalid-feedback">Password must be at least 6 characters long.</div>
-            </div>
-            <div class="col-md-6 mb-3">
-              <label for="confirm_password" class="register-label">Confirm Password</label>
-              <div class="input-group register-input-group">
-                <input type="password" name="confirm_password" class="form-control register-input" id="confirm_password" required>
-                <button class="btn btn-outline-secondary register-toggle-password" type="button" id="toggleConfirmPassword">
-                  <i class="bi bi-eye" id="toggleConfirmPasswordIcon"></i>
-                </button>
-              </div>
-              <div class="register-error invalid-feedback">Passwords do not match.</div>
-            </div>
-          </div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <label for="register_password" class="register-label">Password</label>
+    <div class="input-group register-input-group">
+      <input type="password" name="password" class="form-control register-input" id="register_password"
+             minlength="6" required>
+      <button class="btn btn-outline-secondary register-toggle-password" type="button" id="toggleRegisterPassword">
+        <i class="bi bi-eye" id="toggleRegisterPasswordIcon"></i>
+      </button>
+    </div>
+    <div class="register-error invalid-feedback">Password must be at least 6 characters long.</div>
+  </div>
+  <div class="col-md-6 mb-3">
+    <label for="register_confirm_password" class="register-label">Confirm Password</label>
+    <div class="input-group register-input-group">
+      <input type="password" name="confirm_password" class="form-control register-input" id="register_confirm_password" required>
+      <button class="btn btn-outline-secondary register-toggle-password" type="button" id="toggleRegisterConfirmPassword">
+        <i class="bi bi-eye" id="toggleRegisterConfirmPasswordIcon"></i>
+      </button>
+    </div>
+    <div class="register-error invalid-feedback">Passwords do not match.</div>
+  </div>
+</div>
 
           <div class="mb-3">
             <label for="campus" class="register-label">Campus</label>
@@ -112,59 +113,111 @@
           <button type="submit" class="btn register-submit-btn w-100 fw-semibold">Register Account</button>
         </form>
 
+        <!-- VERIFICATION BOX (initially hidden) -->
         <div id="verificationBox" class="register-verification-box d-none"></div>
 
-        <script>
-  // ===== SHOW/HIDE PASSWORD TOGGLE =====
-  const togglePassword = document.getElementById('togglePassword');
-  const password = document.getElementById('password');
-  const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+      </div>
 
-  togglePassword.addEventListener('click', function () {
-    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-    password.setAttribute('type', type);
+      <div class="modal-footer register-modal-footer border-0 justify-content-center">
+        <p class="register-footer-text small">Already have an account?
+          <a href="#" class="register-link link-maroon" data-bs-toggle="modal"
+             data-bs-target="#loginModal" data-bs-dismiss="modal">Login Here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===============================
+// 🔧 LUMINA REGISTER MODAL SCRIPT
+// ===============================
+(function() {
+  'use strict';
+
+  console.log('🚀 Register Modal Script Loaded');
+
+ // ===== SHOW/HIDE PASSWORD TOGGLE =====
+const toggleRegisterPassword = document.getElementById('toggleRegisterPassword');
+const registerPassword = document.getElementById('register_password');
+const toggleRegisterPasswordIcon = document.getElementById('toggleRegisterPasswordIcon');
+
+if (toggleRegisterPassword && registerPassword && toggleRegisterPasswordIcon) {
+  toggleRegisterPassword.addEventListener('click', function () {
+    const type = registerPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+    registerPassword.setAttribute('type', type);
     
-    // Toggle icon
     if (type === 'text') {
-      togglePasswordIcon.classList.remove('bi-eye');
-      togglePasswordIcon.classList.add('bi-eye-slash');
+      toggleRegisterPasswordIcon.classList.remove('bi-eye');
+      toggleRegisterPasswordIcon.classList.add('bi-eye-slash');
     } else {
-      togglePasswordIcon.classList.remove('bi-eye-slash');
-      togglePasswordIcon.classList.add('bi-eye');
+      toggleRegisterPasswordIcon.classList.remove('bi-eye-slash');
+      toggleRegisterPasswordIcon.classList.add('bi-eye');
     }
   });
+}
 
-  const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
-  const confirmPassword = document.getElementById('confirm_password');
-  const toggleConfirmPasswordIcon = document.getElementById('toggleConfirmPasswordIcon');
+const toggleRegisterConfirmPassword = document.getElementById('toggleRegisterConfirmPassword');
+const registerConfirmPassword = document.getElementById('register_confirm_password');
+const toggleRegisterConfirmPasswordIcon = document.getElementById('toggleRegisterConfirmPasswordIcon');
 
-  toggleConfirmPassword.addEventListener('click', function () {
-    const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
-    confirmPassword.setAttribute('type', type);
+if (toggleRegisterConfirmPassword && registerConfirmPassword && toggleRegisterConfirmPasswordIcon) {
+  toggleRegisterConfirmPassword.addEventListener('click', function () {
+    const type = registerConfirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+    registerConfirmPassword.setAttribute('type', type);
     
-    // Toggle icon
     if (type === 'text') {
-      toggleConfirmPasswordIcon.classList.remove('bi-eye');
-      toggleConfirmPasswordIcon.classList.add('bi-eye-slash');
+      toggleRegisterConfirmPasswordIcon.classList.remove('bi-eye');
+      toggleRegisterConfirmPasswordIcon.classList.add('bi-eye-slash');
     } else {
-      toggleConfirmPasswordIcon.classList.remove('bi-eye-slash');
-      toggleConfirmPasswordIcon.classList.add('bi-eye');
+      toggleRegisterConfirmPasswordIcon.classList.remove('bi-eye-slash');
+      toggleRegisterConfirmPasswordIcon.classList.add('bi-eye');
     }
   });
+}
 
-  // ===== FORM VALIDATION (ORIGINAL) =====
+  // ===== FORM VALIDATION AND SUBMISSION =====
   const form = document.getElementById('registerForm');
+  const verificationBox = document.getElementById('verificationBox');
+  const registerModal = document.getElementById('registerModal');
+  const modalCloseBtn = document.getElementById('registerModalCloseBtn');
 
-  form.addEventListener('submit', function (e) {
+  let isVerificationMode = false; // ✅ Track if we're in verification mode
+
+  // ✅ Prevent modal from closing during verification
+  if (registerModal && modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', function(e) {
+      if (isVerificationMode) {
+        e.preventDefault();
+        e.stopPropagation();
+        Swal.fire({
+          icon: 'warning',
+          title: 'Verification in Progress',
+          text: 'Please complete the verification process or refresh the page to cancel.',
+          confirmButtonColor: '#A50000'
+        });
+      }
+    });
+  }
+
+  if (!form) {
+    console.error('❌ registerForm not found!');
+    return;
+  }
+
+form.addEventListener('submit', function (e) {
     e.preventDefault();
+    console.log('📝 Form submitted');
 
-    const firstName = document.getElementById('first_name');
-    const lastName  = document.getElementById('last_name');
-    const campus    = document.getElementById('campus');
-    const dept      = document.getElementById('department');
-    const course    = document.getElementById('course');
-    const agree     = document.getElementById('agree');
-    const minLen    = 6;
+    const firstName       = document.getElementById('first_name');
+    const lastName        = document.getElementById('last_name');
+   const password        = document.getElementById('register_password');
+const confirmPassword = document.getElementById('register_confirm_password');
+    const campus          = document.getElementById('campus');
+    const dept            = document.getElementById('department');
+    const course          = document.getElementById('course');
+    const agree           = document.getElementById('agree');
+    const minLen          = 6;
 
     let valid = true;
 
@@ -172,6 +225,7 @@
     if (!firstName.value.trim()) {
       firstName.classList.add('is-invalid');
       valid = false;
+      console.log('❌ First name invalid');
     } else {
       firstName.classList.remove('is-invalid');
     }
@@ -180,6 +234,7 @@
     if (!lastName.value.trim()) {
       lastName.classList.add('is-invalid');
       valid = false;
+      console.log('❌ Last name invalid');
     } else {
       lastName.classList.remove('is-invalid');
     }
@@ -188,6 +243,7 @@
     if (password.value.trim().length < minLen) {
       password.classList.add('is-invalid');
       valid = false;
+      console.log('❌ Password too short');
     } else {
       password.classList.remove('is-invalid');
     }
@@ -196,6 +252,7 @@
     if (password.value.trim() !== confirmPassword.value.trim()) {
       confirmPassword.classList.add('is-invalid');
       valid = false;
+      console.log('❌ Passwords do not match');
     } else {
       confirmPassword.classList.remove('is-invalid');
     }
@@ -204,6 +261,7 @@
     if (!campus.value) {
       campus.classList.add('is-invalid');
       valid = false;
+      console.log('❌ Campus not selected');
     } else {
       campus.classList.remove('is-invalid');
     }
@@ -212,6 +270,7 @@
     if (!dept.value) {
       dept.classList.add('is-invalid');
       valid = false;
+      console.log('❌ Department not selected');
     } else {
       dept.classList.remove('is-invalid');
     }
@@ -220,6 +279,7 @@
     if (!course.value) {
       course.classList.add('is-invalid');
       valid = false;
+      console.log('❌ Course not selected');
     } else {
       course.classList.remove('is-invalid');
     }
@@ -234,10 +294,16 @@
       });
       agree.focus();
       valid = false;
+      console.log('❌ Agreement checkbox not checked');
       return;
     }
 
-    if (!valid) return;
+    if (!valid) {
+      console.log('❌ Form validation failed');
+      return;
+    }
+
+    console.log('✅ Form validation passed');
 
     // --- Submit form via fetch ---
     const formData = new FormData(form);
@@ -251,26 +317,46 @@
       }
     });
 
+    console.log('🌐 Sending registration request...');
+
     fetch('verifyAccount/register_process.php', {
       method: 'POST',
       body: formData
     })
-      .then(res => res.json())
+      .then(res => {
+        console.log('📡 Response received:', res.status);
+        return res.json();
+      })
       .then(data => {
+        console.log('📦 Response data:', data);
         Swal.close();
         
         if (data.success) {
+          console.log('✅ Registration successful!');
+          console.log('📧 Email:', data.email);
+          
+          // ✅ HIDE FORM
+          form.classList.add('d-none');
+          console.log('🙈 Form hidden');
+
+          // ✅ SHOW VERIFICATION BOX
+          showVerificationBox(data.email);
+          
+          // ✅ SET VERIFICATION MODE
+          isVerificationMode = true;
+
+          // ✅ Show success message
           Swal.fire({
             icon: 'success',
             title: 'Registration Successful!',
-            html: `A verification code has been sent to<br><strong>${data.email}</strong>`,
-            confirmButtonText: 'Enter Code',
-            confirmButtonColor: '#A50000'
-          }).then(() => {
-            form.classList.add('d-none');
-            showVerificationBox(data.email);
+            html: `A verification code has been sent to<br><strong>${data.email}</strong><br><br>Please check your email and enter the code below.`,
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#A50000',
+            allowOutsideClick: false
           });
+
         } else {
+          console.log('❌ Registration failed:', data.message);
           Swal.fire({
             icon: 'error',
             title: 'Registration Failed',
@@ -280,6 +366,7 @@
         }
       })
       .catch(err => {
+        console.error('❌ Fetch error:', err);
         Swal.close();
         Swal.fire({
           icon: 'error',
@@ -290,14 +377,26 @@
       });
   });
 
+  // ===== SHOW VERIFICATION BOX =====
   function showVerificationBox(email) {
+    console.log('📧 showVerificationBox called');
+    console.log('📧 Email:', email);
+
     const box = document.getElementById('verificationBox');
+    
+    if (!box) {
+      console.error('❌ verificationBox element not found!');
+      return;
+    }
+
+    console.log('📦 Verification box found:', box);
+
     box.innerHTML = `
       <div class="text-center">
-        <h5 class="text-maroon fw-bold">📧 Email Verification</h5>
+        <h5 class="text-maroon fw-bold mb-3">📧 Email Verification</h5>
         <p class="small mb-3">A 6‑digit code was sent to<br><strong>${email}</strong></p>
         <input type="text" id="codeInput" class="form-control register-code-input mb-3 text-center" 
-               placeholder="Enter 6-digit code" maxlength="6">
+               placeholder="Enter 6-digit code" maxlength="6" autocomplete="off">
         <button class="btn register-submit-btn w-100 mb-2" onclick="verifyCode('${email}')">
           <i class="bi bi-check-circle"></i> Verify Code
         </button>
@@ -305,10 +404,24 @@
           <i class="bi bi-arrow-clockwise"></i> Resend Code
         </button>
       </div>`;
+
     box.classList.remove('d-none');
+    console.log('✅ Verification box displayed');
+    console.log('✅ d-none class removed');
+
+    // ✅ Focus on code input
+    setTimeout(() => {
+      const codeInput = document.getElementById('codeInput');
+      if (codeInput) {
+        codeInput.focus();
+        console.log('✅ Code input focused');
+      }
+    }, 300);
   }
 
-  function verifyCode(email) {
+  // ===== VERIFY CODE =====
+  window.verifyCode = function(email) {
+    console.log('🔍 verifyCode called');
     const code = document.getElementById('codeInput').value.trim();
     
     if (!code || code.length !== 6) {
@@ -318,8 +431,11 @@
         text: 'Please enter the 6-digit verification code.',
         confirmButtonColor: '#A50000'
       });
+      console.log('❌ Invalid code format');
       return;
     }
+
+    console.log('🔍 Verifying code:', code);
 
     Swal.fire({
       title: 'Verifying...',
@@ -335,11 +451,16 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, code })
     })
-      .then(res => res.json())
+      .then(res => {
+        console.log('📡 Verify response received:', res.status);
+        return res.json();
+      })
       .then(data => {
+        console.log('📦 Verify response data:', data);
         Swal.close();
         
         if (data.success) {
+          console.log('✅ Verification successful!');
           Swal.fire({
             icon: 'success',
             title: '✅ Account Verified!',
@@ -348,9 +469,11 @@
             confirmButtonColor: '#A50000',
             allowOutsideClick: false
           }).then(() => {
+            console.log('🔄 Reloading page...');
             location.reload();
           });
         } else {
+          console.log('❌ Verification failed:', data.message);
           Swal.fire({
             icon: 'error',
             title: 'Verification Failed',
@@ -360,6 +483,7 @@
         }
       })
       .catch(err => {
+        console.error('❌ Verify fetch error:', err);
         Swal.close();
         Swal.fire({
           icon: 'error',
@@ -368,9 +492,11 @@
           confirmButtonColor: '#A50000'
         });
       });
-  }
+  };
 
-  function resendCode(email) {
+  // ===== RESEND CODE =====
+  window.resendCode = function(email) {
+    console.log('🔄 resendCode called');
     Swal.fire({
       title: 'Resend Verification Code?',
       text: 'A new code will be sent to your email.',
@@ -382,6 +508,7 @@
       cancelButtonText: 'Cancel'
     }).then((result) => {
       if (result.isConfirmed) {
+        console.log('📤 Resending code...');
         Swal.fire({
           title: 'Sending...',
           html: 'Please wait',
@@ -396,10 +523,15 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email })
         })
-          .then(res => res.json())
+          .then(res => {
+            console.log('📡 Resend response received:', res.status);
+            return res.json();
+          })
           .then(data => {
+            console.log('📦 Resend response data:', data);
             Swal.close();
             if (data.success) {
+              console.log('✅ Code resent successfully');
               Swal.fire({
                 icon: 'success',
                 title: 'Code Sent!',
@@ -407,6 +539,7 @@
                 confirmButtonColor: '#A50000'
               });
             } else {
+              console.log('❌ Resend failed:', data.message);
               Swal.fire({
                 icon: 'error',
                 title: 'Failed',
@@ -414,22 +547,26 @@
                 confirmButtonColor: '#A50000'
               });
             }
+          })
+          .catch(err => {
+            console.error('❌ Resend fetch error:', err);
+            Swal.close();
+            Swal.fire({
+              icon: 'error',
+              title: 'Connection Error',
+              text: 'Unable to resend code. Please try again.',
+              confirmButtonColor: '#A50000'
+            });
           });
       }
     });
-  }
-</script>
-      </div>
+  };
 
-      <div class="modal-footer register-modal-footer border-0 justify-content-center">
-        <p class="register-footer-text small">Already have an account?
-          <a href="#" class="register-link link-maroon" data-bs-toggle="modal"
-             data-bs-target="#loginModal" data-bs-dismiss="modal">Login Here</a>
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
+  console.log('✅ Register Modal Script Initialized');
+
+})();
+</script>
+
 <!-- ========================= -->
 <!-- END REGISTER MODAL -->
 <!-- ========================= -->
