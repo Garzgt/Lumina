@@ -20,24 +20,63 @@
 .register-modal-header {
   background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
   padding: 1.5rem 2rem 0.5rem;
+  position: relative;
 }
 
+/* ✅ FIXED: Red X Close Button */
 .register-close-btn {
-  background: transparent;
-  opacity: 0.5;
-  transition: all 0.3s ease;
+  background: transparent !important;
+  border: none !important;
+  opacity: 1 !important;
   padding: 0.5rem;
-  border: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+  filter: none !important; /* Remove Bootstrap's default filter */
 }
 
+/* ✅ Override Bootstrap's btn-close background image */
+.register-close-btn::before {
+  content: '×';
+  color: #A50000;
+  font-size: 2.5rem;
+  font-weight: bold;
+  line-height: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+/* ✅ Hide Bootstrap's default X */
+#registerModal .btn-close.register-close-btn {
+  background-image: none !important;
+}
+
+/* ✅ Hover effect */
 .register-close-btn:hover {
-  opacity: 1;
-  transform: rotate(90deg);
+  background: rgba(165, 0, 0, 0.1) !important;
+  border-radius: 50%;
 }
 
+.register-close-btn:hover::before {
+  color: #8B0000;
+  transform: translate(-50%, -50%) rotate(90deg) scale(1.1);
+}
+
+/* ✅ Focus state (for accessibility) */
 .register-close-btn:focus {
-  box-shadow: none;
-  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(165, 0, 0, 0.25) !important;
+  outline: none !important;
+}
+
+.register-close-btn:focus::before {
+  color: #A50000;
 }
 
 /* ----- Modal Body ----- */
@@ -495,6 +534,16 @@
   .row .col-md-6 {
     margin-bottom: 0.5rem;
   }
+
+  /* ✅ Adjust close button for mobile */
+  .register-close-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .register-close-btn::before {
+    font-size: 2rem;
+  }
 }
 
 /* Very small devices */
@@ -539,6 +588,16 @@
   
   .register-checkbox-label {
     font-size: 0.75rem;
+  }
+
+  /* ✅ Adjust close button for very small devices */
+  .register-close-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .register-close-btn::before {
+    font-size: 1.75rem;
   }
 }
 
