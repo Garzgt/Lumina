@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
-   VERIFIED ACHIEVERS PAGE
+   VERIFIED ACHIEVERS PAGE - COMPLETE CSS
    Prefix: .verified-
-   Mobile-Optimized with Persistent Styles
+   Mobile-Optimized with Clear Button Support
    ═══════════════════════════════════════════════════════════ */
 
 /* Container */
@@ -83,7 +83,10 @@
   font-size: 1.5rem;
 }
 
-/* Filters Card */
+/* ═══════════════════════════════════════════════════════════
+   FILTERS CARD WITH CLEAR BUTTON
+   ═══════════════════════════════════════════════════════════ */
+
 .verified-filters-card {
   background: white;
   border-radius: 16px;
@@ -93,16 +96,24 @@
   border: 1px solid #e2e8f0;
 }
 
-.verified-filters-grid {
+/* Horizontal Filter Layout with Clear Button */
+.verified-filters-horizontal {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
 }
 
 .verified-filter-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-width: 0;
+}
+
+.verified-filter-item:has(#clearFilters) {
+  align-self: end;
+  margin-bottom: 2px;
 }
 
 .verified-filter-label {
@@ -114,6 +125,7 @@
   color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 
 .verified-filter-label i {
@@ -121,7 +133,8 @@
   font-size: 1rem;
 }
 
-.verified-filter-select {
+.verified-filter-select,
+.verified-search-input {
   padding: 0.75rem 1rem;
   border: 2px solid #e2e8f0;
   border-radius: 10px;
@@ -142,10 +155,64 @@
 }
 
 .verified-filter-select:focus,
-.verified-filter-select:active {
+.verified-filter-select:active,
+.verified-search-input:focus {
   outline: none;
   border-color: #A50000;
   box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
+}
+
+.verified-filter-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f7f7f7;
+}
+
+.verified-search-input {
+  padding-left: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23666' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.75rem center;
+  background-size: 16px;
+}
+
+/* Clear Button */
+#clearFilters {
+  padding: 0.75rem 1rem;
+  background: white;
+  color: #6c757d;
+  border: 2px solid #6c757d;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 44px;
+}
+
+#clearFilters:hover {
+  background: #6c757d;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.2);
+}
+
+#clearFilters:active {
+  transform: translateY(0);
+}
+
+#clearFilters i {
+  font-size: 1rem;
+}
+
+#clearFilters.success {
+  background: #28a745;
+  border-color: #28a745;
+  color: white;
 }
 
 /* Table Card */
@@ -155,10 +222,27 @@
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
   border: 1px solid #e2e8f0;
+  position: relative;
 }
 
 .verified-table-wrapper {
   overflow-x: auto;
+  position: relative;
+  min-height: 400px;
+}
+
+/* Loading Overlay */
+.verified-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
 }
 
 /* Table */
@@ -180,6 +264,25 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   white-space: nowrap;
+  position: relative;
+}
+
+/* Sort Icons */
+.sort-icon {
+  cursor: pointer;
+  font-size: 0.8rem;
+  opacity: 0.5;
+  margin-left: 5px;
+  transition: opacity 0.2s;
+}
+
+.sort-icon:hover {
+  opacity: 1;
+}
+
+.sort-icon.active {
+  opacity: 1;
+  color: #FFD700;
 }
 
 .verified-col-num {
@@ -216,6 +319,10 @@
 
 .verified-table-row:hover {
   background: #f8f9fa;
+}
+
+.verified-table-row.hiding {
+  opacity: 0;
 }
 
 .verified-data-table tbody td {
@@ -316,6 +423,12 @@
   color: #10b981;
 }
 
+.verified-date-cell small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+}
+
 /* Status Badge */
 .verified-status-badge {
   display: inline-flex;
@@ -406,516 +519,7 @@
   font-size: 0.95rem;
 }
 
-/* Modal Styles */
-.verified-modal-content {
-  border-radius: 16px;
-  border: none;
-  overflow: hidden;
-}
-
-.verified-modal-header {
-  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
-  color: white;
-  padding: 1.5rem;
-  border: none;
-}
-
-.verified-modal-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  font-size: 1.25rem;
-  margin: 0;
-}
-
-.verified-modal-close {
-  filter: brightness(0) invert(1);
-  opacity: 1;
-}
-
-.verified-modal-close:hover {
-  transform: rotate(90deg);
-}
-
-.verified-modal-body {
-  padding: 2rem;
-}
-
-/* Loading State */
-.verified-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 2rem;
-  gap: 1rem;
-}
-
-.verified-spinner {
-  width: 50px;
-  height: 50px;
-  border: 4px solid #f3f4f6;
-  border-top-color: #A50000;
-  border-radius: 50%;
-  animation: verified-spin 0.8s linear infinite;
-}
-
-@keyframes verified-spin {
-  to { transform: rotate(360deg); }
-}
-
-.verified-loading p {
-  margin: 0;
-  color: #718096;
-  font-weight: 500;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   RESPONSIVE DESIGN - MOBILE OPTIMIZED WITH PERSISTENT STYLES
-   ═══════════════════════════════════════════════════════════ */
-
-@media (max-width: 1024px) {
-  .verified-container {
-    padding: 1rem;
-  }
-  
-  .verified-table-wrapper {
-    overflow-x: auto;
-  }
-  
-  .verified-data-table {
-    min-width: 1000px;
-  }
-}
-
-/* Tablet Optimization */
-@media (max-width: 768px) {
-  .verified-container {
-    padding: 0.75rem !important;
-  }
-  
-  .verified-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem !important;
-    margin-bottom: 1rem !important;
-    padding-bottom: 1rem !important;
-  }
-  
-  .verified-title-section {
-    justify-content: flex-start;
-  }
-  
-  .verified-icon {
-    width: 50px !important;
-    height: 50px !important;
-    font-size: 1.5rem !important;
-  }
-  
-  .verified-main-title {
-    font-size: 1.4rem !important;
-  }
-  
-  .verified-subtitle {
-    font-size: 0.875rem !important;
-  }
-  
-  .verified-count-badge {
-    justify-content: center;
-    padding: 0.6rem 1rem !important;
-    font-size: 0.9rem !important;
-  }
-  
-  .verified-count-badge span {
-    font-size: 1.25rem !important;
-  }
-  
-  /* Compact Filters - Persistent */
-  .verified-filters-card {
-    padding: 1rem !important;
-    margin-bottom: 1rem !important;
-    border-radius: 12px !important;
-  }
-  
-  .verified-filters-grid {
-    grid-template-columns: 1fr !important;
-    gap: 0.875rem !important;
-  }
-  
-  .verified-filter-item {
-    gap: 0.375rem !important;
-  }
-  
-  .verified-filter-label {
-    font-size: 0.8rem !important;
-    margin-bottom: 0 !important;
-  }
-  
-  .verified-filter-select,
-  select.verified-filter-select,
-  .verified-filter-select:hover,
-  .verified-filter-select:focus,
-  .verified-filter-select:active {
-    padding: 0.625rem 0.875rem !important;
-    font-size: 0.875rem !important;
-    border-radius: 8px !important;
-    width: 100% !important;
-  }
-  
-  /* Table Adjustments */
-  .verified-table-card {
-    border-radius: 12px !important;
-  }
-  
-  .verified-data-table thead th,
-  .verified-data-table tbody td {
-    padding: 0.75rem 0.5rem !important;
-    font-size: 0.8rem !important;
-  }
-  
-  .verified-view-btn {
-    padding: 0.5rem 0.75rem !important;
-    font-size: 0.8rem !important;
-  }
-}
-
-/* Mobile Phone Optimization (480px and below) - ULTRA PERSISTENT */
-@media (max-width: 480px) {
-  .verified-container {
-    padding: 0.5rem !important;
-  }
-  
-  /* Ultra-Compact Header */
-  .verified-header {
-    gap: 0.75rem !important;
-    margin-bottom: 0.75rem !important;
-    padding-bottom: 0.75rem !important;
-  }
-  
-  .verified-title-section {
-    gap: 0.75rem !important;
-  }
-  
-  .verified-icon {
-    width: 44px !important;
-    height: 44px !important;
-    font-size: 1.25rem !important;
-    border-radius: 10px !important;
-  }
-  
-  .verified-main-title {
-    font-size: 1.2rem !important;
-  }
-  
-  .verified-subtitle {
-    font-size: 0.8rem !important;
-  }
-  
-  .verified-count-badge {
-    padding: 0.5rem 0.875rem !important;
-    font-size: 0.85rem !important;
-    border-radius: 10px !important;
-  }
-  
-  .verified-count-badge i {
-    font-size: 1rem !important;
-  }
-  
-  .verified-count-badge span {
-    font-size: 1.1rem !important;
-  }
-  
-  /* Ultra-Compact Filters - MAXIMUM SPECIFICITY */
-  .verified-filters-card {
-    padding: 0.75rem !important;
-    margin-bottom: 0.75rem !important;
-    border-radius: 10px !important;
-  }
-  
-  .verified-filters-grid {
-    gap: 0.625rem !important;
-  }
-  
-  .verified-filter-item {
-    gap: 0.25rem !important;
-  }
-  
-  .verified-filter-label {
-    font-size: 0.75rem !important;
-    gap: 0.375rem !important;
-  }
-  
-  .verified-filter-label i {
-    font-size: 0.875rem !important;
-  }
-  
-  /* FORCE COMPACT STYLES ON ALL STATES */
-  .verified-filter-select,
-  select.verified-filter-select,
-  .verified-filter-select:hover,
-  .verified-filter-select:focus,
-  .verified-filter-select:active,
-  .verified-filter-select:focus-visible,
-  .verified-filter-select[aria-expanded="true"] {
-    padding: 0.5rem 0.75rem !important;
-    font-size: 0.8rem !important;
-    border-radius: 6px !important;
-    border-width: 1.5px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    min-height: 38px !important;
-  }
-  
-  /* Table Compact */
-  .verified-table-card {
-    border-radius: 10px !important;
-    margin-bottom: 0.75rem !important;
-  }
-  
-  .verified-data-table {
-    min-width: 800px !important;
-  }
-  
-  .verified-data-table thead th {
-    padding: 0.625rem 0.375rem !important;
-    font-size: 0.7rem !important;
-  }
-  
-  .verified-data-table tbody td {
-    padding: 0.625rem 0.375rem !important;
-    font-size: 0.75rem !important;
-  }
-  
-  .verified-row-number {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 0.75rem !important;
-  }
-  
-  .verified-student-avatar {
-    width: 34px !important;
-    height: 34px !important;
-    font-size: 0.85rem !important;
-  }
-  
-  .verified-student-info {
-    gap: 0.5rem !important;
-  }
-  
-  .verified-student-name {
-    font-size: 0.8rem !important;
-  }
-  
-  .verified-course-badge {
-    padding: 0.3rem 0.6rem !important;
-    font-size: 0.75rem !important;
-    border-radius: 6px !important;
-  }
-  
-  .verified-gwa-badge {
-    padding: 0.3rem 0.6rem !important;
-    font-size: 0.8rem !important;
-    border-radius: 6px !important;
-  }
-  
-  .verified-date-cell {
-    font-size: 0.75rem !important;
-  }
-  
-  .verified-status-badge {
-    padding: 0.375rem 0.625rem !important;
-    font-size: 0.75rem !important;
-    gap: 0.25rem !important;
-    border-radius: 12px !important;
-  }
-  
-  .verified-status-badge i {
-    font-size: 0.8rem !important;
-  }
-  
-  /* Compact View Button */
-  .verified-view-btn,
-  button.verified-view-btn,
-  .verified-view-btn:hover,
-  .verified-view-btn:active {
-    padding: 0.4rem 0.7rem !important;
-    font-size: 0.75rem !important;
-    border-radius: 6px !important;
-    border-width: 1.5px !important;
-    gap: 0.25rem !important;
-  }
-  
-  .verified-view-btn i {
-    font-size: 0.85rem !important;
-  }
-  
-  /* Modal Adjustments */
-  .verified-modal-header {
-    padding: 1rem !important;
-  }
-  
-  .verified-modal-title {
-    font-size: 1.1rem !important;
-  }
-  
-  .verified-modal-body {
-    padding: 1rem !important;
-  }
-  
-  /* Empty State */
-  .verified-empty-content {
-    padding: 2.5rem 1rem !important;
-  }
-  
-  .verified-empty-icon {
-    width: 60px !important;
-    height: 60px !important;
-    margin-bottom: 1rem !important;
-  }
-  
-  .verified-empty-icon i {
-    font-size: 2rem !important;
-  }
-  
-  .verified-empty-content h4 {
-    font-size: 1.1rem !important;
-  }
-  
-  .verified-empty-content p {
-    font-size: 0.85rem !important;
-  }
-  
-  /* Loading State */
-  .verified-loading {
-    padding: 2.5rem 1rem !important;
-  }
-  
-  .verified-spinner {
-    width: 40px !important;
-    height: 40px !important;
-    border-width: 3px !important;
-  }
-  
-  .verified-loading p {
-    font-size: 0.85rem !important;
-  }
-}
-
-/* Extra Small Devices (360px and below) */
-@media (max-width: 360px) {
-  .verified-container {
-    padding: 0.375rem !important;
-  }
-  
-  .verified-icon {
-    width: 40px !important;
-    height: 40px !important;
-    font-size: 1.1rem !important;
-  }
-  
-  .verified-main-title {
-    font-size: 1.1rem !important;
-  }
-  
-  .verified-filters-card {
-    padding: 0.625rem !important;
-  }
-  
-  .verified-filter-select,
-  select.verified-filter-select,
-  .verified-filter-select:hover,
-  .verified-filter-select:focus,
-  .verified-filter-select:active {
-    padding: 0.45rem 0.625rem !important;
-    font-size: 0.75rem !important;
-  }
-  
-  .verified-data-table thead th,
-  .verified-data-table tbody td {
-    padding: 0.5rem 0.25rem !important;
-    font-size: 0.7rem !important;
-  }
-  
-  .verified-view-btn,
-  button.verified-view-btn {
-    padding: 0.35rem 0.6rem !important;
-    font-size: 0.7rem !important;
-  }
-}
-
-/* Override any Bootstrap or other framework defaults */
-@media (max-width: 480px) {
-  .verified-container *,
-  .verified-container *:hover,
-  .verified-container *:focus,
-  .verified-container *:active {
-    box-sizing: border-box !important;
-  }
-  
-  /* Prevent any dynamic size changes */
-  .verified-filter-select option {
-    padding: 0.5rem !important;
-    font-size: 0.8rem !important;
-  }
-}
-
-/* ========== Horizontal Filter Layout ========== */
-.verified-filters-horizontal {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  align-items: end;
-}
-
-.verified-filter-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.verified-filter-label {
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: #333;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-}
-
-.verified-filter-label i {
-  color: #A50000;
-}
-
-.verified-filter-select,
-.verified-search-input {
-  width: 100%;
-  padding: 0.6rem 1rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  transition: border-color 0.2s;
-}
-
-.verified-filter-select:focus,
-.verified-search-input:focus {
-  outline: none;
-  border-color: #A50000;
-  box-shadow: 0 0 0 3px rgba(165, 0, 0, 0.1);
-}
-
-/* Search input with icon */
-.verified-search-input {
-  padding-left: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23666' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 0.75rem center;
-  background-size: 16px;
-}
-
-/* ========== Pagination Styles ========== */
+/* Pagination */
 .verified-pagination {
   display: flex;
   justify-content: space-between;
@@ -923,7 +527,6 @@
   padding: 1rem 1.5rem;
   background: #f8f9fa;
   border-top: 1px solid #dee2e6;
-  border-radius: 0 0 10px 10px;
   gap: 1rem;
   flex-wrap: wrap;
 }
@@ -992,18 +595,226 @@
   border-color: #A50000;
 }
 
-/* ========== Responsive ========== */
+/* Export Section */
+.verified-export-section {
+  display: flex;
+  gap: 10px;
+  padding: 0 15px;
+}
+
+/* Modal Styles */
+.verified-modal-content {
+  border-radius: 16px;
+  border: none;
+  overflow: hidden;
+}
+
+.verified-modal-header {
+  background: linear-gradient(135deg, #A50000 0%, #7a0000 100%);
+  color: white;
+  padding: 1.5rem;
+  border: none;
+}
+
+.verified-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.verified-modal-close {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
+.verified-modal-close:hover {
+  transform: rotate(90deg);
+}
+
+.verified-modal-body {
+  padding: 2rem;
+}
+
+/* Loading State */
+.verified-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+}
+
+.verified-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f4f6;
+  border-top-color: #A50000;
+  border-radius: 50%;
+  animation: verified-spin 0.8s linear infinite;
+}
+
+@keyframes verified-spin {
+  to { transform: rotate(360deg); }
+}
+
+.verified-loading p {
+  margin: 0;
+  color: #718096;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN - MOBILE OPTIMIZED
+   ═══════════════════════════════════════════════════════════ */
+
+/* Large Tablets */
 @media (max-width: 1200px) {
+  .verified-container {
+    padding: 1rem;
+  }
+  
   .verified-filters-horizontal {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .verified-filter-item:has(#clearFilters) {
+    grid-column: span 3;
+  }
+  
+  #clearFilters {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .verified-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .verified-data-table {
+    min-width: 1000px;
   }
 }
 
-@media (max-width: 768px) {
+/* Small Tablets */
+@media (max-width: 992px) {
   .verified-filters-horizontal {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   
+  .verified-filter-item:first-child {
+    grid-column: span 2;
+  }
+  
+  .verified-filter-item:has(#clearFilters) {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .verified-container {
+    padding: 0.75rem !important;
+  }
+  
+  .verified-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+  
+  .verified-title-section {
+    justify-content: flex-start;
+  }
+  
+  .verified-icon {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.5rem !important;
+  }
+  
+  .verified-main-title {
+    font-size: 1.4rem !important;
+  }
+  
+  .verified-subtitle {
+    font-size: 0.875rem !important;
+  }
+  
+  .verified-count-badge {
+    justify-content: center;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+  
+  .verified-count-badge span {
+    font-size: 1.25rem !important;
+  }
+  
+  /* Filters */
+  .verified-filters-card {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 12px !important;
+  }
+  
+  .verified-filters-horizontal {
+    grid-template-columns: 1fr !important;
+    gap: 0.875rem !important;
+  }
+  
+  .verified-filter-item {
+    gap: 0.375rem !important;
+  }
+  
+  .verified-filter-item:has(#clearFilters) {
+    grid-column: 1;
+    margin-top: 0.5rem;
+  }
+  
+  .verified-filter-label {
+    font-size: 0.8rem !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .verified-filter-select,
+  .verified-search-input {
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+  }
+  
+  #clearFilters {
+    width: 100% !important;
+    justify-content: center;
+    padding: 0.625rem 0.875rem !important;
+    font-size: 0.875rem !important;
+    height: 40px !important;
+  }
+  
+  /* Table */
+  .verified-table-card {
+    border-radius: 12px !important;
+  }
+  
+  .verified-data-table thead th,
+  .verified-data-table tbody td {
+    padding: 0.75rem 0.5rem !important;
+    font-size: 0.8rem !important;
+  }
+  
+  .verified-view-btn {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+  
+  /* Pagination */
   .verified-pagination {
     flex-direction: column;
     align-items: stretch;
@@ -1016,5 +827,278 @@
   
   .verified-pagination-size {
     justify-content: center;
+  }
+  
+  .verified-export-section {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+  .verified-container {
+    padding: 0.5rem !important;
+  }
+  
+  .verified-header {
+    gap: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+  
+  .verified-title-section {
+    gap: 0.75rem !important;
+  }
+  
+  .verified-icon {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.25rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .verified-main-title {
+    font-size: 1.2rem !important;
+  }
+  
+  .verified-subtitle {
+    font-size: 0.8rem !important;
+  }
+  
+  .verified-count-badge {
+    padding: 0.5rem 0.875rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .verified-count-badge i {
+    font-size: 1rem !important;
+  }
+  
+  .verified-count-badge span {
+    font-size: 1.1rem !important;
+  }
+  
+  /* Filters */
+  .verified-filters-card {
+    padding: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+    border-radius: 10px !important;
+  }
+  
+  .verified-filters-horizontal {
+    gap: 0.625rem !important;
+  }
+  
+  .verified-filter-item {
+    gap: 0.25rem !important;
+  }
+  
+  .verified-filter-label {
+    font-size: 0.75rem !important;
+    gap: 0.375rem !important;
+  }
+  
+  .verified-filter-label i {
+    font-size: 0.875rem !important;
+  }
+  
+  .verified-filter-select,
+  .verified-search-input,
+  #clearFilters {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    min-height: 38px !important;
+  }
+  
+  #clearFilters {
+    height: 38px !important;
+  }
+  
+  /* Table */
+  .verified-table-card {
+    border-radius: 10px !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .verified-data-table {
+    min-width: 800px !important;
+  }
+  
+  .verified-data-table thead th {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .verified-data-table tbody td {
+    padding: 0.625rem 0.375rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .verified-row-number {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .verified-student-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.85rem !important;
+  }
+  
+  .verified-student-info {
+    gap: 0.5rem !important;
+  }
+  
+  .verified-student-name {
+    font-size: 0.8rem !important;
+  }
+  
+  .verified-course-badge {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+  }
+  
+  .verified-gwa-badge {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+  }
+  
+  .verified-date-cell {
+    font-size: 0.75rem !important;
+  }
+  
+  .verified-status-badge {
+    padding: 0.375rem 0.625rem !important;
+    font-size: 0.75rem !important;
+    gap: 0.25rem !important;
+    border-radius: 12px !important;
+  }
+  
+  .verified-status-badge i {
+    font-size: 0.8rem !important;
+  }
+  
+  .verified-view-btn {
+    padding: 0.4rem 0.7rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+    border-width: 1.5px !important;
+    gap: 0.25rem !important;
+  }
+  
+  .verified-view-btn i {
+    font-size: 0.85rem !important;
+  }
+  
+  /* Modal */
+  .verified-modal-header {
+    padding: 1rem !important;
+  }
+  
+  .verified-modal-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .verified-modal-body {
+    padding: 1rem !important;
+  }
+  
+  /* Empty State */
+  .verified-empty-content {
+    padding: 2.5rem 1rem !important;
+  }
+  
+  .verified-empty-icon {
+    width: 60px !important;
+    height: 60px !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .verified-empty-icon i {
+    font-size: 2rem !important;
+  }
+  
+  .verified-empty-content h4 {
+    font-size: 1.1rem !important;
+  }
+  
+  .verified-empty-content p {
+    font-size: 0.85rem !important;
+  }
+  
+  /* Loading */
+  .verified-loading {
+    padding: 2.5rem 1rem !important;
+  }
+  
+  .verified-spinner {
+    width: 40px !important;
+    height: 40px !important;
+    border-width: 3px !important;
+  }
+  
+  .verified-loading p {
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Ultra Small Devices */
+@media (max-width: 360px) {
+  .verified-container {
+    padding: 0.375rem !important;
+  }
+  
+  .verified-icon {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.1rem !important;
+  }
+  
+  .verified-main-title {
+    font-size: 1.1rem !important;
+  }
+  
+  .verified-filters-card {
+    padding: 0.625rem !important;
+  }
+  
+  .verified-filter-select,
+  .verified-search-input,
+  #clearFilters {
+    padding: 0.45rem 0.625rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .verified-data-table thead th,
+  .verified-data-table tbody td {
+    padding: 0.5rem 0.25rem !important;
+    font-size: 0.7rem !important;
+  }
+  
+  .verified-view-btn {
+    padding: 0.35rem 0.6rem !important;
+    font-size: 0.7rem !important;
+  }
+}
+
+/* Override Bootstrap defaults */
+@media (max-width: 480px) {
+  .verified-container *,
+  .verified-container *:hover,
+  .verified-container *:focus,
+  .verified-container *:active {
+    box-sizing: border-box !important;
+  }
+  
+  .verified-filter-select option {
+    padding: 0.5rem !important;
+    font-size: 0.8rem !important;
   }
 }
