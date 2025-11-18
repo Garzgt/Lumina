@@ -1,6 +1,6 @@
 /* ==========================================================
-   LUMINA – Admin Pending Filters & Comparison (FULLY OPTIMIZED)
-   COMPLETE VERSION WITH ALL FIXES
+   LUMINA – Admin Pending Submissions (COMPLETE FINAL VERSION)
+   Fixed: Modal opening multiple times issue
    ========================================================== */
 
 document.addEventListener('content-loaded', async e => {
@@ -26,10 +26,10 @@ document.addEventListener('content-loaded', async e => {
   const totalRowsSpan = document.getElementById('totalRows');
   
   let currentPage = 1;
-  let rowsPerPage = 25; // ✅ Changed default to 25 for better performance
-  let academicData = null; // ✅ Store academic data globally
-  let allRows = []; // ✅ Store all rows data in memory
-  let filteredRows = []; // ✅ Store filtered results
+  let rowsPerPage = 25;
+  let academicData = null;
+  let allRows = [];
+  let filteredRows = [];
   
   if (!campusSel || !deptSel || !courseSel) return;
 
@@ -83,7 +83,6 @@ document.addEventListener('content-loaded', async e => {
 
   } catch (err) {
     console.error('Cannot load academic data:', err);
-    // ✅ Fallback: Enable filtering without cascade
     campusSel.addEventListener('change', filterTable);
     deptSel.addEventListener('change', filterTable);
     courseSel.addEventListener('change', filterTable);
@@ -93,7 +92,6 @@ document.addEventListener('content-loaded', async e => {
   function handleCampusChange() {
     const campusId = campusSel.value;
     
-    // Reset department and course
     deptSel.innerHTML = '<option value="">All Departments</option>';
     courseSel.innerHTML = '<option value="">All Courses</option>';
     
@@ -104,22 +102,16 @@ document.addEventListener('content-loaded', async e => {
           const option = new Option(d.department_name, d.department_id);
           deptSel.add(option);
         });
-        // ✅ ENABLE department dropdown when campus has departments
         deptSel.disabled = false;
       } else {
-        // ✅ DISABLE if no departments
         deptSel.disabled = true;
       }
     } else {
-      // ✅ DISABLE both if no campus selected
       deptSel.disabled = true;
       courseSel.disabled = true;
     }
     
-    // ✅ ALWAYS disable course when campus changes (reset cascade)
     courseSel.disabled = true;
-    
-    // Apply filter after change
     filterTable();
   }
 
@@ -128,7 +120,6 @@ document.addEventListener('content-loaded', async e => {
     const campusId = campusSel.value;
     const deptId = deptSel.value;
     
-    // Reset course
     courseSel.innerHTML = '<option value="">All Courses</option>';
     
     if (campusId && deptId && academicData) {
@@ -140,14 +131,11 @@ document.addEventListener('content-loaded', async e => {
           const option = new Option(`${k.course_code} – ${k.course_name}`, k.course_id);
           courseSel.add(option);
         });
-        // ✅ ENABLE course dropdown when department has courses
         courseSel.disabled = false;
       } else {
-        // ✅ DISABLE if no courses
         courseSel.disabled = true;
       }
     } else {
-      // ✅ DISABLE if no department selected
       courseSel.disabled = true;
     }
     
@@ -174,7 +162,6 @@ document.addEventListener('content-loaded', async e => {
   // ✅ Clear All Filters Button
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
-      // Reset all filter inputs
       if (searchInput) searchInput.value = '';
       if (campusSel) {
         campusSel.value = '';
@@ -182,24 +169,18 @@ document.addEventListener('content-loaded', async e => {
       if (deptSel) {
         deptSel.value = '';
         deptSel.innerHTML = '<option value="">All Departments</option>';
-        deptSel.disabled = true; // ✅ Disable when cleared
+        deptSel.disabled = true;
       }
       if (courseSel) {
         courseSel.value = '';
         courseSel.innerHTML = '<option value="">All Courses</option>';
-        courseSel.disabled = true; // ✅ Disable when cleared
+        courseSel.disabled = true;
       }
       
-      // Reset pagination to first page
       currentPage = 1;
-      
-      // Show all rows
       filteredRows = [...allRows];
-      
-      // Re-render table
       filterTable();
       
-      // Visual feedback
       clearBtn.innerHTML = '<i class="bi bi-check-circle"></i> Cleared!';
       clearBtn.classList.add('success');
       setTimeout(() => {
@@ -211,7 +192,7 @@ document.addEventListener('content-loaded', async e => {
 
   // 📄 Pagination Controls
   if (rowsPerPageSelect) {
-    rowsPerPageSelect.value = '25'; // ✅ Set default
+    rowsPerPageSelect.value = '25';
     rowsPerPageSelect.addEventListener('change', () => {
       rowsPerPage = parseInt(rowsPerPageSelect.value);
       currentPage = 1;
@@ -251,7 +232,6 @@ document.addEventListener('content-loaded', async e => {
     const courseId = courseSel.value;
     const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
-    // Filter in memory
     filteredRows = allRows.filter(row => {
       const matchesSearch = !searchTerm || 
         row.studentName.includes(searchTerm) || 
@@ -274,34 +254,26 @@ document.addEventListener('content-loaded', async e => {
     const totalRows = filteredRows.length;
     const totalPages = Math.ceil(totalRows / rowsPerPage) || 1;
 
-    // Clamp current page
     if (currentPage > totalPages) currentPage = totalPages;
     if (currentPage < 1) currentPage = 1;
 
     const startIndex = (currentPage - 1) * rowsPerPage;
     const endIndex = startIndex + rowsPerPage;
 
-    // ✅ Use requestAnimationFrame for smooth rendering
     requestAnimationFrame(() => {
-      // Hide all rows first
       allRows.forEach(row => {
         row.element.style.display = 'none';
       });
 
-      // Show only filtered rows for current page
       filteredRows.forEach((row, index) => {
         if (index >= startIndex && index < endIndex) {
           row.element.style.display = '';
-          // Update row number
           const rowNum = row.element.querySelector('.pending-row-number');
           if (rowNum) rowNum.textContent = index + 1;
         }
       });
 
-      // Update pagination info
       updatePaginationInfo(totalRows, totalPages, startIndex, endIndex);
-      
-      // Show empty state if needed
       updateEmptyState(totalRows);
     });
   }
@@ -314,11 +286,9 @@ document.addEventListener('content-loaded', async e => {
     if (showingStartSpan) showingStartSpan.textContent = totalRows > 0 ? startIndex + 1 : 0;
     if (showingEndSpan) showingEndSpan.textContent = Math.min(endIndex, totalRows);
 
-    // Update pending count badge
     const pendingCountBadge = document.getElementById('pendingCount');
     if (pendingCountBadge) pendingCountBadge.textContent = totalRows;
 
-    // Disable/enable pagination buttons
     if (btnFirst) btnFirst.disabled = currentPage === 1;
     if (btnPrev) btnPrev.disabled = currentPage === 1;
     if (btnNext) btnNext.disabled = currentPage === totalPages;
@@ -355,12 +325,10 @@ document.addEventListener('content-loaded', async e => {
 
   // ✅ Export functionality
   const exportCSV = document.getElementById('exportCSV');
-  const exportPDF = document.getElementById('exportPDF');
   const printTable = document.getElementById('printTable');
 
   if (exportCSV) {
     exportCSV.addEventListener('click', () => {
-      // Implement CSV export
       const csvData = filteredRows.map(row => {
         return [
           row.element.querySelector('.pending-student-name')?.textContent || '',
@@ -393,11 +361,9 @@ document.addEventListener('content-loaded', async e => {
       let sortOrder = this.dataset.order === 'asc' ? 'desc' : 'asc';
       this.dataset.order = sortOrder;
 
-      // Remove active class from all sort icons
       document.querySelectorAll('.sort-icon').forEach(icon => icon.classList.remove('active'));
       this.classList.add('active');
 
-      // Sort filtered rows
       filteredRows.sort((a, b) => {
         let aVal, bVal;
         
@@ -434,157 +400,200 @@ document.addEventListener('content-loaded', async e => {
     });
   });
 
-  // Initial render with optimized defaults
+  // Initial render
   filterTable();
 
-  // ---------- Grade Comparison Modal ----------
+}); // end content‑loaded listener
+
+// ═══════════════════════════════════════════════════════════
+// ✅ FIXED: GRADE COMPARISON MODAL (OUTSIDE EVENT LISTENER)
+// Prevents duplicate modal opens
+// ═══════════════════════════════════════════════════════════
+
+let isModalProcessing = false; // ✅ Flag to prevent multiple opens
+
+document.addEventListener('click', async (e) => {
+  // Only proceed if compare button was clicked
+  if (!e.target.closest('.compare-btn')) return;
+  
+  // Only proceed if we're on pending page
+  if (!document.getElementById('pendingTable')) return;
+  
+  // ✅ Prevent multiple simultaneous opens
+  if (isModalProcessing) {
+    console.log('Modal is already processing');
+    return;
+  }
+  
+  e.stopPropagation();
+  e.preventDefault();
+  
+  const btn = e.target.closest('.compare-btn');
+  const id = btn.dataset.id;
   const modalEl = document.getElementById('compareModal');
   const modalBody = document.getElementById('compareBody');
-
-  // ✅ Use event delegation for compare buttons
-  document.addEventListener('click', async (e) => {
-    if (!e.target.closest('.compare-btn')) return;
+  
+  if (!modalEl || !modalBody) return;
+  
+  // ✅ Check if modal is already open
+  if (modalEl.classList.contains('show')) {
+    console.log('Modal already open');
+    return;
+  }
+  
+  // ✅ Set processing flag
+  isModalProcessing = true;
+  
+  const modal = new bootstrap.Modal(modalEl);
+  modal.show();
+  
+  modalBody.innerHTML = `
+    <div class="text-center p-5">
+      <div class="spinner-border text-maroon"></div>
+      <p>Loading comparison...</p>
+    </div>`;
     
-    const btn = e.target.closest('.compare-btn');
-    const id = btn.dataset.id;
-    const modal = new bootstrap.Modal(modalEl);
-    modal.show();
-    
-    modalBody.innerHTML = `
-      <div class="text-center p-5">
-        <div class="spinner-border text-maroon"></div>
-        <p>Loading comparison...</p>
-      </div>`;
-      
-    try {
-      const res = await fetch(`../api/admin_compare_grades.php?submission_id=${id}`);
-      modalBody.innerHTML = await res.text();
+  try {
+    const res = await fetch(`../api/admin_compare_grades.php?submission_id=${id}`);
+    modalBody.innerHTML = await res.text();
 
-      // Execute any inline scripts
-      modalBody.querySelectorAll('script').forEach(script => {
-        const newScript = document.createElement('script');
-        if (script.src) {
-          newScript.src = script.src;
-        } else {
-          newScript.textContent = script.textContent;
-        }
-        document.body.appendChild(newScript);
-        setTimeout(() => newScript.remove(), 1000);
-      });
+    // Execute any inline scripts
+    modalBody.querySelectorAll('script').forEach(script => {
+      const newScript = document.createElement('script');
+      if (script.src) {
+        newScript.src = script.src;
+      } else {
+        newScript.textContent = script.textContent;
+      }
+      document.body.appendChild(newScript);
+      setTimeout(() => newScript.remove(), 1000);
+    });
 
-      // Attach button handlers
-      const btnApprove = modalBody.querySelector('#btnApprove');
-      const btnReject = modalBody.querySelector('#btnReject');
-      const btnResubmit = modalBody.querySelector('#btnResubmit');
+    // Attach button handlers
+    const btnApprove = modalBody.querySelector('#btnApprove');
+    const btnReject = modalBody.querySelector('#btnReject');
+    const btnResubmit = modalBody.querySelector('#btnResubmit');
 
-      if (btnApprove) btnApprove.onclick = () => updateStatus('approved', id);
-      if (btnReject) btnReject.onclick = () => updateStatus('rejected', id);
-      if (btnResubmit) btnResubmit.onclick = () => {
-        const modalInstance = bootstrap.Modal.getInstance(modalEl);
-        if (modalInstance) modalInstance.hide();
-        setTimeout(() => resubmitSubmission(id), 300);
-      };
+    if (btnApprove) btnApprove.onclick = () => updateStatus('approved', id, modalEl);
+    if (btnReject) btnReject.onclick = () => updateStatus('rejected', id, modalEl);
+    if (btnResubmit) btnResubmit.onclick = () => {
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) modalInstance.hide();
+      setTimeout(() => resubmitSubmission(id, modalEl), 300);
+    };
 
-    } catch (err) {
-      modalBody.innerHTML =
-        `<div class="alert alert-danger">Error loading comparison: ${err.message}</div>`;
-    }
+  } catch (err) {
+    modalBody.innerHTML =
+      `<div class="alert alert-danger">Error loading comparison: ${err.message}</div>`;
+  } finally {
+    // ✅ Reset processing flag after 1 second
+    setTimeout(() => {
+      isModalProcessing = false;
+    }, 1000);
+  }
+});
+
+// ✅ Reset flag when modal is closed
+document.addEventListener('hidden.bs.modal', (e) => {
+  if (e.target.id === 'compareModal') {
+    isModalProcessing = false;
+  }
+});
+
+// ═══════════════════════════════════════════════════════════
+// HELPER FUNCTIONS FOR MODAL ACTIONS
+// ═══════════════════════════════════════════════════════════
+
+async function updateStatus(newStatus, submissionId, modalEl) {
+  const confirm = await Swal.fire({
+    title: (newStatus === 'approved' ? 'Accept' : 'Decline') + ' Submission?',
+    icon: 'question', 
+    showCancelButton: true,
+    confirmButtonColor: (newStatus === 'approved' ? '#198754' : '#dc3545'),
+    confirmButtonText: 'Yes, continue'
   });
-
-  // ✅ Update submission status
-  async function updateStatus(newStatus, submissionId) {
-    const confirm = await Swal.fire({
-      title: (newStatus === 'approved' ? 'Accept' : 'Decline') + ' Submission?',
-      icon: 'question', 
-      showCancelButton: true,
-      confirmButtonColor: (newStatus === 'approved' ? '#198754' : '#dc3545'),
-      confirmButtonText: 'Yes, continue'
+  
+  if (!confirm.isConfirmed) return;
+  
+  try {
+    const res = await fetch('../api/update_submission_status.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        submission_id: submissionId,
+        status: newStatus
+      })
     });
     
-    if (!confirm.isConfirmed) return;
+    const data = await res.json();
     
-    try {
-      const res = await fetch('../api/update_submission_status.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          submission_id: submissionId,
-          status: newStatus
-        })
-      });
+    if (data.success) {
+      Swal.fire('Success!', data.message, 'success');
       
-      const data = await res.json();
-      
-      if (data.success) {
-        Swal.fire('Success!', data.message, 'success');
-        
-        // Remove from data arrays
-        const rowIndex = allRows.findIndex(r => r.id == submissionId);
-        if (rowIndex > -1) {
-          allRows[rowIndex].element.remove();
-          allRows.splice(rowIndex, 1);
-        }
-        
-        const modalInstance = bootstrap.Modal.getInstance(modalEl);
-        if (modalInstance) modalInstance.hide();
-        
-        filterTable();
-      } else {
-        Swal.fire('Error', data.message, 'error');
+      // Remove row from table
+      const row = document.querySelector(`#pendingTable tbody tr[data-id="${submissionId}"]`);
+      if (row) {
+        row.remove();
       }
-    } catch (err) {
-      Swal.fire('Error', err.message, 'error');
+      
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) modalInstance.hide();
+      
+      // Trigger re-filter to update counts
+      const event = new CustomEvent('content-loaded', { detail: 'submissions/pending.php' });
+      document.dispatchEvent(event);
+    } else {
+      Swal.fire('Error', data.message, 'error');
     }
+  } catch (err) {
+    Swal.fire('Error', err.message, 'error');
   }
+}
 
-  // ✅ Resubmit submission
-  async function resubmitSubmission(submissionId) {
-    const { value: reason } = await Swal.fire({
-      title: 'Request Resubmission',
-      input: 'textarea',
-      inputLabel: 'Reason for resubmission',
-      inputPlaceholder: 'Enter your reason here...',
-      inputAttributes: { 'aria-label': 'Reason' },
-      showCancelButton: true,
-      confirmButtonText: 'Send & Delete Submission',
-      confirmButtonColor: '#0d6efd'
+async function resubmitSubmission(submissionId, modalEl) {
+  const { value: reason } = await Swal.fire({
+    title: 'Request Resubmission',
+    input: 'textarea',
+    inputLabel: 'Reason for resubmission',
+    inputPlaceholder: 'Enter your reason here...',
+    inputAttributes: { 'aria-label': 'Reason' },
+    showCancelButton: true,
+    confirmButtonText: 'Send & Delete Submission',
+    confirmButtonColor: '#0d6efd'
+  });
+  
+  if (!reason) return;
+  
+  try {
+    const res = await fetch('../api/update_submission_status.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        submission_id: submissionId,
+        status: 'resubmit',
+        reason: reason
+      })
     });
     
-    if (!reason) return;
+    const data = await res.json();
     
-    try {
-      const res = await fetch('../api/update_submission_status.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          submission_id: submissionId,
-          status: 'resubmit',
-          reason: reason
-        })
-      });
+    if (data.success) {
+      Swal.fire('Success!', data.message, 'success');
       
-      const data = await res.json();
-      
-      if (data.success) {
-        Swal.fire('Success!', data.message, 'success');
-        
-        // Remove from data arrays
-        const rowIndex = allRows.findIndex(r => r.id == submissionId);
-        if (rowIndex > -1) {
-          allRows[rowIndex].element.remove();
-          allRows.splice(rowIndex, 1);
-        }
-        
-        const modalInstance = bootstrap.Modal.getInstance(modalEl);
-        if (modalInstance) modalInstance.hide();
-        
-        filterTable();
-      } else {
-        Swal.fire('Error', data.message, 'error');
+      const row = document.querySelector(`#pendingTable tbody tr[data-id="${submissionId}"]`);
+      if (row) {
+        row.remove();
       }
-    } catch (err) {
-      Swal.fire('Error', err.message, 'error');
+      
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) modalInstance.hide();
+      
+      const event = new CustomEvent('content-loaded', { detail: 'submissions/pending.php' });
+      document.dispatchEvent(event);
+    } else {
+      Swal.fire('Error', data.message, 'error');
     }
+  } catch (err) {
+    Swal.fire('Error', err.message, 'error');
   }
-
-}); // end content‑loaded listener
+}

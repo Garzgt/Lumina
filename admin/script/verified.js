@@ -1,6 +1,6 @@
 /* ==========================================================
-   LUMINA – Admin Verified Achievers (FULLY OPTIMIZED)
-   COMPLETE VERSION WITH ALL FIXES
+   LUMINA – Admin Verified Achievers (COMPLETE FINAL VERSION)
+   Fixed: Modal opening multiple times issue
    ========================================================== */
 
 document.addEventListener('content-loaded', async e => {
@@ -26,10 +26,10 @@ document.addEventListener('content-loaded', async e => {
   const totalRowsSpan = document.getElementById('totalRows');
   
   let currentPage = 1;
-  let rowsPerPage = 25; // ✅ Changed default to 25 for better performance
-  let academicData = null; // ✅ Store academic data globally
-  let allRows = []; // ✅ Store all rows data in memory
-  let filteredRows = []; // ✅ Store filtered results
+  let rowsPerPage = 25;
+  let academicData = null;
+  let allRows = [];
+  let filteredRows = [];
   
   if (!campusSel || !deptSel || !courseSel) return;
 
@@ -84,7 +84,6 @@ document.addEventListener('content-loaded', async e => {
 
   } catch (err) {
     console.error('Cannot load academic data:', err);
-    // ✅ Fallback: Enable filtering without cascade
     campusSel.addEventListener('change', filterTable);
     deptSel.addEventListener('change', filterTable);
     courseSel.addEventListener('change', filterTable);
@@ -94,7 +93,6 @@ document.addEventListener('content-loaded', async e => {
   function handleCampusChange() {
     const campusId = campusSel.value;
     
-    // Reset department and course
     deptSel.innerHTML = '<option value="">All Departments</option>';
     courseSel.innerHTML = '<option value="">All Courses</option>';
     
@@ -105,20 +103,16 @@ document.addEventListener('content-loaded', async e => {
           const option = new Option(d.department_name, d.department_id);
           deptSel.add(option);
         });
-        // ✅ ENABLE department dropdown
         deptSel.disabled = false;
       } else {
         deptSel.disabled = true;
       }
     } else {
-      // ✅ DISABLE both if no campus selected
       deptSel.disabled = true;
       courseSel.disabled = true;
     }
     
-    // ✅ ALWAYS disable course when campus changes
     courseSel.disabled = true;
-    
     filterTable();
   }
 
@@ -127,7 +121,6 @@ document.addEventListener('content-loaded', async e => {
     const campusId = campusSel.value;
     const deptId = deptSel.value;
     
-    // Reset course
     courseSel.innerHTML = '<option value="">All Courses</option>';
     
     if (campusId && deptId && academicData) {
@@ -139,7 +132,6 @@ document.addEventListener('content-loaded', async e => {
           const option = new Option(`${k.course_code} – ${k.course_name}`, k.course_id);
           courseSel.add(option);
         });
-        // ✅ ENABLE course dropdown
         courseSel.disabled = false;
       } else {
         courseSel.disabled = true;
@@ -171,7 +163,6 @@ document.addEventListener('content-loaded', async e => {
   // ✅ Clear All Filters Button
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
-      // Reset all filter inputs
       if (searchInput) searchInput.value = '';
       if (campusSel) {
         campusSel.value = '';
@@ -187,16 +178,10 @@ document.addEventListener('content-loaded', async e => {
         courseSel.disabled = true;
       }
       
-      // Reset pagination
       currentPage = 1;
-      
-      // Show all rows
       filteredRows = [...allRows];
-      
-      // Re-render table
       filterTable();
       
-      // Visual feedback
       clearBtn.innerHTML = '<i class="bi bi-check-circle"></i> Cleared!';
       clearBtn.classList.add('success');
       setTimeout(() => {
@@ -208,7 +193,7 @@ document.addEventListener('content-loaded', async e => {
 
   // 📄 Pagination Controls
   if (rowsPerPageSelect) {
-    rowsPerPageSelect.value = '25'; // ✅ Set default
+    rowsPerPageSelect.value = '25';
     rowsPerPageSelect.addEventListener('change', () => {
       rowsPerPage = parseInt(rowsPerPageSelect.value);
       currentPage = 1;
@@ -248,7 +233,6 @@ document.addEventListener('content-loaded', async e => {
     const courseId = courseSel.value;
     const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
-    // Filter in memory
     filteredRows = allRows.filter(row => {
       const matchesSearch = !searchTerm || 
         row.studentName.includes(searchTerm) || 
@@ -272,34 +256,26 @@ document.addEventListener('content-loaded', async e => {
     const totalRows = filteredRows.length;
     const totalPages = Math.ceil(totalRows / rowsPerPage) || 1;
 
-    // Clamp current page
     if (currentPage > totalPages) currentPage = totalPages;
     if (currentPage < 1) currentPage = 1;
 
     const startIndex = (currentPage - 1) * rowsPerPage;
     const endIndex = startIndex + rowsPerPage;
 
-    // ✅ Use requestAnimationFrame for smooth rendering
     requestAnimationFrame(() => {
-      // Hide all rows first
       allRows.forEach(row => {
         row.element.style.display = 'none';
       });
 
-      // Show only filtered rows for current page
       filteredRows.forEach((row, index) => {
         if (index >= startIndex && index < endIndex) {
           row.element.style.display = '';
-          // Update row number
           const rowNum = row.element.querySelector('.verified-row-number');
           if (rowNum) rowNum.textContent = index + 1;
         }
       });
 
-      // Update pagination info
       updatePaginationInfo(totalRows, totalPages, startIndex, endIndex);
-      
-      // Show empty state if needed
       updateEmptyState(totalRows);
     });
   }
@@ -312,11 +288,9 @@ document.addEventListener('content-loaded', async e => {
     if (showingStartSpan) showingStartSpan.textContent = totalRows > 0 ? startIndex + 1 : 0;
     if (showingEndSpan) showingEndSpan.textContent = Math.min(endIndex, totalRows);
 
-    // Update verified count badge
     const verifiedCountBadge = document.getElementById('verifiedCount');
     if (verifiedCountBadge) verifiedCountBadge.textContent = totalRows;
 
-    // Disable/enable pagination buttons
     if (btnFirst) btnFirst.disabled = currentPage === 1;
     if (btnPrev) btnPrev.disabled = currentPage === 1;
     if (btnNext) btnNext.disabled = currentPage === totalPages;
@@ -353,7 +327,6 @@ document.addEventListener('content-loaded', async e => {
 
   // ✅ Export functionality
   const exportCSV = document.getElementById('exportCSV');
-  const exportPDF = document.getElementById('exportPDF');
   const printTable = document.getElementById('printTable');
 
   if (exportCSV) {
@@ -391,11 +364,9 @@ document.addEventListener('content-loaded', async e => {
       let sortOrder = this.dataset.order === 'asc' ? 'desc' : 'asc';
       this.dataset.order = sortOrder;
 
-      // Remove active class from all sort icons
       document.querySelectorAll('.sort-icon').forEach(icon => icon.classList.remove('active'));
       this.classList.add('active');
 
-      // Sort filtered rows
       filteredRows.sort((a, b) => {
         let aVal, bVal;
         
@@ -439,45 +410,86 @@ document.addEventListener('content-loaded', async e => {
   // Initial render
   filterTable();
 
-  // ---------- View Details Modal ----------
+}); // end content‑loaded listener
+
+// ═══════════════════════════════════════════════════════════
+// ✅ FIXED: VIEW DETAILS MODAL (OUTSIDE EVENT LISTENER)
+// Prevents duplicate modal opens
+// ═══════════════════════════════════════════════════════════
+
+let isViewModalProcessing = false; // ✅ Flag to prevent multiple opens
+
+document.addEventListener('click', async (e) => {
+  // Only proceed if view button was clicked
+  if (!e.target.closest('.view-btn')) return;
+  
+  // Only proceed if we're on verified page
+  if (!document.getElementById('verifiedTable')) return;
+  
+  // ✅ Prevent multiple simultaneous opens
+  if (isViewModalProcessing) {
+    console.log('Modal is already processing');
+    return;
+  }
+  
+  e.stopPropagation();
+  e.preventDefault();
+  
+  const btn = e.target.closest('.view-btn');
+  const id = btn.dataset.id;
   const modalEl = document.getElementById('viewModal');
   const modalBody = document.getElementById('viewBody');
-
-  // ✅ Use event delegation for view buttons
-  document.addEventListener('click', async (e) => {
-    if (!e.target.closest('.view-btn')) return;
+  
+  if (!modalEl || !modalBody) return;
+  
+  // ✅ Check if modal is already open
+  if (modalEl.classList.contains('show')) {
+    console.log('Modal already open');
+    return;
+  }
+  
+  // ✅ Set processing flag
+  isViewModalProcessing = true;
+  
+  const modal = new bootstrap.Modal(modalEl);
+  modal.show();
+  
+  modalBody.innerHTML = `
+    <div class="text-center p-5">
+      <div class="spinner-border text-success"></div>
+      <p>Loading details...</p>
+    </div>`;
     
-    const btn = e.target.closest('.view-btn');
-    const id = btn.dataset.id;
-    const modal = new bootstrap.Modal(modalEl);
-    modal.show();
-    
-    modalBody.innerHTML = `
-      <div class="text-center p-5">
-        <div class="spinner-border text-success"></div>
-        <p>Loading details...</p>
-      </div>`;
-      
-    try {
-      const res = await fetch(`../api/admin_compare_grades.php?submission_id=${id}&view=1`);
-      modalBody.innerHTML = await res.text();
+  try {
+    const res = await fetch(`../api/admin_compare_grades.php?submission_id=${id}&view=1`);
+    modalBody.innerHTML = await res.text();
 
-      // Execute any inline scripts
-      modalBody.querySelectorAll('script').forEach(script => {
-        const newScript = document.createElement('script');
-        if (script.src) {
-          newScript.src = script.src;
-        } else {
-          newScript.textContent = script.textContent;
-        }
-        document.body.appendChild(newScript);
-        setTimeout(() => newScript.remove(), 1000);
-      });
+    // Execute any inline scripts
+    modalBody.querySelectorAll('script').forEach(script => {
+      const newScript = document.createElement('script');
+      if (script.src) {
+        newScript.src = script.src;
+      } else {
+        newScript.textContent = script.textContent;
+      }
+      document.body.appendChild(newScript);
+      setTimeout(() => newScript.remove(), 1000);
+    });
 
-    } catch (err) {
-      modalBody.innerHTML =
-        `<div class="alert alert-danger">Error loading details: ${err.message}</div>`;
-    }
-  });
+  } catch (err) {
+    modalBody.innerHTML =
+      `<div class="alert alert-danger">Error loading details: ${err.message}</div>`;
+  } finally {
+    // ✅ Reset processing flag after 1 second
+    setTimeout(() => {
+      isViewModalProcessing = false;
+    }, 1000);
+  }
+});
 
-}); // end content‑loaded listener
+// ✅ Reset flag when modal is closed
+document.addEventListener('hidden.bs.modal', (e) => {
+  if (e.target.id === 'viewModal') {
+    isViewModalProcessing = false;
+  }
+});
