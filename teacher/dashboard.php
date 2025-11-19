@@ -28,14 +28,16 @@ $lastUpload = $conn->query("
   LIMIT 1
 ")->fetch(PDO::FETCH_ASSOC);
 
-/* Announcements */
-$ann = $conn->query("
+/* ✅ FIXED: Announcements - Only for this teacher or broadcast to all */
+$ann = $conn->prepare("
   SELECT message, sent_at 
   FROM notifications 
   WHERE type='announcement' 
+    AND (recipient_id = :user_id OR recipient_id IS NULL)
   ORDER BY sent_at DESC 
   LIMIT 5
 ");
+$ann->execute(['user_id' => $user_id]);
 ?>
 
 <!-- Teacher Dashboard Container -->

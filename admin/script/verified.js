@@ -288,8 +288,7 @@ document.addEventListener('content-loaded', async e => {
     if (showingStartSpan) showingStartSpan.textContent = totalRows > 0 ? startIndex + 1 : 0;
     if (showingEndSpan) showingEndSpan.textContent = Math.min(endIndex, totalRows);
 
-    const verifiedCountBadge = document.getElementById('verifiedCount');
-    if (verifiedCountBadge) verifiedCountBadge.textContent = totalRows;
+
 
     if (btnFirst) btnFirst.disabled = currentPage === 1;
     if (btnPrev) btnPrev.disabled = currentPage === 1;

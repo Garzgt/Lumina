@@ -1,4 +1,8 @@
 <?php
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
+header("Expires: 0");
+
 require_once "../../auth.php";
 require_once "../../config/db.php";
 
@@ -7,7 +11,7 @@ if ($_SESSION['role'] !== 'admin') {
   exit;
 }
 
-// ✅ Fetch all pending submissions
+// ✅ NEW - only verified active students
 $stmt = $conn->query("
   SELECT s.submission_id, s.status, s.created_at,
          u.full_name,
@@ -22,6 +26,8 @@ $stmt = $conn->query("
     LEFT JOIN departments d ON u.department_id = d.department_id
     LEFT JOIN campuses cp ON u.campus_id = cp.campus_id
    WHERE s.status = 'pending'
+     AND u.is_verified = 1
+     AND u.role = 'student'
    ORDER BY s.created_at DESC");
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>

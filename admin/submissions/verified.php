@@ -1,4 +1,9 @@
 <?php
+// ✅ Prevent browser caching
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
+header("Expires: 0");
+
 require_once "../../auth.php";
 require_once "../../config/db.php";
 
@@ -7,7 +12,7 @@ if ($_SESSION['role'] !== 'admin') {
   exit;
 }
 
-// Fetch verified achievers (approved submissions)
+// ✅ Fetch verified achievers - only verified students
 $stmt = $conn->query("
   SELECT s.submission_id, s.status, s.created_at, s.gwa,
          u.full_name,
@@ -22,6 +27,8 @@ $stmt = $conn->query("
     LEFT JOIN departments d ON u.department_id = d.department_id
     LEFT JOIN campuses cp ON u.campus_id = cp.campus_id
    WHERE s.status = 'approved'
+     AND u.is_verified = 1
+     AND u.role = 'student'
    ORDER BY s.created_at DESC");
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
