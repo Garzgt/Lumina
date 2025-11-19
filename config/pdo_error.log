@@ -811,3 +811,26 @@ Teacher credentials email sent successfully to: nochesky07@gmail.comTeacher cred
 [2025-11-19 08:54:48] UPDATE result: SUCCESS
 [2025-11-19 08:54:48] Rows affected: 1
 [2025-11-19 08:54:48] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-19 12:32:03] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-19 12:32:03] Campus ID: 20
+[2025-11-19 12:32:03] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-19 12:32:03] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-19 12:32:03] Background image loaded successfully
+[2025-11-19 12:32:03] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-19 12:32:03] PSU logo loaded successfully
+[2025-11-19 12:32:03] Campus Logo - Name: stotomas_logo.png, Type: image/png, Size: 390373 bytes, TmpName: C:\xampp\tmp\phpA49D.tmp
+[2025-11-19 12:32:03] Campus logo loaded successfully - Blob size: 390373 bytes
+[2025-11-19 12:32:03] Final BLOB sizes:
+[2025-11-19 12:32:03] - Background: 471812 bytes
+[2025-11-19 12:32:03] - PSU Logo: 361441 bytes
+[2025-11-19 12:32:03] - Campus Logo: 390373 bytes
+[2025-11-19 12:32:03] INSERTING new template for campus ID: 20
+[2025-11-19 12:32:03] INSERT result: SUCCESS
+[2025-11-19 12:32:03] Last insert ID: 7
+[2025-11-19 12:32:03] === TEMPLATE UPLOAD SUCCESS ===
