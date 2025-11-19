@@ -216,7 +216,7 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
     if (data.success) {
       Swal.fire({
         icon: 'success',
-        title: 'Welcome back!',
+        title: 'Login Complete!',
         html: `Hello, <strong>${data.name}</strong><br>Redirecting to your dashboard...`,
         timer: 2000,
         showConfirmButton: false,

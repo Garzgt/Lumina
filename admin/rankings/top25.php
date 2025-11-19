@@ -49,10 +49,8 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
     </div>
   </div>
 
- 
-
   <!-- ═══════════════════════════════════════════════════════════ -->
-  <!-- 🆕 CERTIFICATE VERIFICATION CARD -->
+  <!-- CERTIFICATE VERIFICATION CARD -->
   <!-- ═══════════════════════════════════════════════════════════ -->
   <div class="top25-verify-card">
     <div class="top25-verify-header">
@@ -93,10 +91,7 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
     </div>
   </div>
 
-
-
-
- <!-- Filters Card -->
+  <!-- Filters Card -->
   <div class="top25-filters-card">
     <div class="top25-filters-header">
       <i class="bi bi-funnel-fill"></i>
@@ -141,6 +136,16 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
 
       <div class="top25-filter-item">
         <label class="top25-filter-label">
+          <i class="bi bi-book"></i>
+          Course
+        </label>
+        <select id="filterCourse" class="top25-filter-select">
+          <option value="">All Courses</option>
+        </select>
+      </div>
+
+      <div class="top25-filter-item">
+        <label class="top25-filter-label">
           <i class="bi bi-award"></i>
           Lister Type
         </label>
@@ -153,19 +158,6 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
 
     </div>
   </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   <!-- Top 3 Podium -->
   <div class="top25-podium">
@@ -274,12 +266,12 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
 <!-- SweetAlert2 -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<!-- Top 25 JavaScript with BLOB Support -->
+<!-- Top 25 JavaScript with BLOB Support + Course Filter -->
 <script>
 (function() {
   
   console.log('═══════════════════════════════════════════════════');
-  console.log('LUMINA Top 25 - BLOB Image Loader v2.0');
+  console.log('LUMINA Top 25 - v2.1 (with Course Filter)');
   console.log('═══════════════════════════════════════════════════');
   
   // ═══════════════════════════════════════════════════════════
@@ -336,7 +328,11 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
   async function loadDepartments() {
     const campusId = document.getElementById('filterCampus').value;
     const deptSel = document.getElementById('filterDepartment');
+    const courseSel = document.getElementById('filterCourse');
+    
+    // Reset departments and courses
     deptSel.innerHTML = '<option value="">All Departments</option>';
+    courseSel.innerHTML = '<option value="">All Courses</option>';
     
     if (!campusId) return;
     
@@ -362,6 +358,45 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
   }
   
   // ═══════════════════════════════════════════════════════════
+  // Load Courses
+  // ═══════════════════════════════════════════════════════════
+  
+  async function loadCourses() {
+    const campusId = document.getElementById('filterCampus').value;
+    const deptId = document.getElementById('filterDepartment').value;
+    const courseSel = document.getElementById('filterCourse');
+    
+    // Reset courses
+    courseSel.innerHTML = '<option value="">All Courses</option>';
+    
+    if (!campusId || !deptId) return;
+    
+    try {
+      const res = await fetch(API_BASE + 'get_academics.php');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      
+      const data = await res.json();
+      const campus = data.find(c => c.campus_id == campusId);
+      
+      if (campus && campus.departments) {
+        const department = campus.departments.find(d => d.department_id == deptId);
+        
+        if (department && department.courses) {
+          department.courses.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.course_id;
+            opt.textContent = `${c.course_code} - ${c.course_name}`;
+            courseSel.appendChild(opt);
+          });
+          console.log('✅ Loaded', department.courses.length, 'courses');
+        }
+      }
+    } catch (error) {
+      console.error('❌ Error loading courses:', error);
+    }
+  }
+  
+  // ═══════════════════════════════════════════════════════════
   // Load Top 25
   // ═══════════════════════════════════════════════════════════
   
@@ -372,6 +407,7 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
     const semesterId = document.getElementById('filterSemester').value;
     const campusId = document.getElementById('filterCampus').value || '';
     const deptId = document.getElementById('filterDepartment').value || '';
+    const courseId = document.getElementById('filterCourse').value || '';
     const lister = document.getElementById('filterLister').value || '';
     
     try {
@@ -379,6 +415,7 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
         semester_id: semesterId,
         campus_id: campusId,
         department_id: deptId,
+        course_id: courseId,
         lister: lister
       });
       
@@ -490,7 +527,7 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
   }
   
   // ═══════════════════════════════════════════════════════════
-  // 🆕 CERTIFICATE VERIFICATION
+  // CERTIFICATE VERIFICATION
   // ═══════════════════════════════════════════════════════════
   
   const verifyForm = document.getElementById('verifyForm');
@@ -610,7 +647,12 @@ $campuses = $conn->query("SELECT campus_id, campus_name FROM campuses ORDER BY c
     setTimeout(loadTop25, 300);
   });
   
-  document.getElementById('filterDepartment').addEventListener('change', loadTop25);
+  document.getElementById('filterDepartment').addEventListener('change', () => {
+    loadCourses();
+    setTimeout(loadTop25, 300);
+  });
+  
+  document.getElementById('filterCourse').addEventListener('change', loadTop25);
   document.getElementById('filterSemester').addEventListener('change', loadTop25);
   document.getElementById('filterLister').addEventListener('change', loadTop25);
   
