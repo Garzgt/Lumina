@@ -254,5 +254,6 @@ document.getElementById('sidebarToggle')?.addEventListener('click', function() {
   setTimeout(initTooltips, 300);
 });
 </script>
+<script src="../js/session-timeout.js"></script>
 </body>
 </html>

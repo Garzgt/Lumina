@@ -557,3 +557,188 @@
         padding: 11px 20px;
     }
 }
+
+
+/* ============================================
+   🔐 RECENT LOGIN ACTIVITY STYLES
+   ============================================ */
+
+.stud-prof-activity-card {
+  margin-top: 20px;
+}
+
+.stud-prof-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f8f9fa;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.stud-prof-activity-item:hover {
+  background: #fff;
+  border-color: #e9ecef;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stud-prof-activity-item.current-session {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+  border-color: #A50000;
+}
+
+.stud-prof-activity-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #A50000 0%, #8B0000 100%);
+  color: white;
+}
+
+.stud-prof-activity-icon.mobile {
+  background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.stud-prof-activity-details {
+  flex: 1;
+}
+
+.stud-prof-activity-header {
+  margin-bottom: 8px;
+}
+
+.stud-prof-activity-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stud-prof-current-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  background: #28a745;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.stud-prof-activity-meta {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #666;
+}
+
+.stud-prof-activity-ip,
+.stud-prof-activity-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stud-prof-activity-ip i,
+.stud-prof-activity-time i {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.stud-prof-activity-status {
+  flex-shrink: 0;
+}
+
+.stud-prof-status-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.stud-prof-status-badge.success {
+  background: #d4edda;
+  color: #28a745;
+}
+
+.stud-prof-status-badge.neutral {
+  background: #e9ecef;
+  color: #6c757d;
+}
+
+.stud-prof-security-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #856404;
+}
+
+.stud-prof-security-notice i {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.stud-prof-no-activity {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.stud-prof-no-activity-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: #6c757d;
+}
+
+.stud-prof-no-activity-text {
+  color: #999;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stud-prof-activity-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .stud-prof-activity-meta {
+    justify-content: center;
+  }
+  
+  .stud-prof-activity-title {
+    justify-content: center;
+    font-size: 14px;
+  }
+}

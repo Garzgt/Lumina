@@ -351,7 +351,7 @@ if ($_SESSION['role'] !== 'admin') {
       setTimeout(initTooltips, 300);
     });
   </script>
-
+<script src="../js/session-timeout.js"></script>
 </body>
 
 </html>
