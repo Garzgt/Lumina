@@ -742,3 +742,265 @@
     font-size: 14px;
   }
 }
+
+/* ============================================
+   🔐 PASSWORD SECURITY STYLES
+   ============================================ */
+
+/* ===== PASSWORD INPUT WRAPPER ===== */
+.stud-password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.stud-password-input-wrapper .stud-password-field {
+  width: 100%;
+  padding-right: 50px !important;
+  border-radius: 10px !important;
+}
+
+.stud-password-input-wrapper .stud-password-field:focus {
+  border-color: #A50000;
+  box-shadow: 0 0 0 4px rgba(165, 0, 0, 0.1);
+}
+
+/* ===== PASSWORD TOGGLE BUTTON ===== */
+.stud-password-toggle-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #6c757d;
+  transition: all 0.2s ease;
+  border-radius: 0 10px 10px 0;
+  z-index: 10;
+  padding: 0;
+  margin: 0;
+}
+
+.stud-password-toggle-btn:hover {
+  color: #A50000;
+  background-color: rgba(165, 0, 0, 0.05);
+}
+
+.stud-password-toggle-btn:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.stud-password-toggle-btn:active {
+  background-color: rgba(165, 0, 0, 0.1);
+}
+
+.stud-password-toggle-btn i {
+  font-size: 18px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ===== PASSWORD STRENGTH BAR ===== */
+.stud-password-strength-container {
+  padding: 5px 0;
+  margin-top: 10px;
+}
+
+.stud-password-strength-bar {
+  height: 6px;
+  background-color: #e9ecef;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.stud-strength-fill {
+  height: 100%;
+  width: 0%;
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+.stud-strength-fill.weak { 
+  width: 25%; 
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.stud-strength-fill.fair { 
+  width: 50%; 
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+}
+
+.stud-strength-fill.good { 
+  width: 75%; 
+  background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.stud-strength-fill.strong { 
+  width: 100%; 
+  background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+}
+
+.stud-strength-text {
+  font-size: 12px;
+  display: block;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.stud-strength-text.text-muted {
+  color: #6c757d !important;
+}
+
+.stud-strength-text.weak { 
+  color: #dc3545 !important; 
+}
+
+.stud-strength-text.fair { 
+  color: #ffc107 !important; 
+}
+
+.stud-strength-text.good { 
+  color: #17a2b8 !important; 
+}
+
+.stud-strength-text.strong { 
+  color: #28a745 !important; 
+}
+
+/* ===== PASSWORD REQUIREMENTS CHECKLIST ===== */
+.stud-password-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 12px 15px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  border: 2px solid #e9ecef;
+}
+
+.stud-password-requirements .stud-requirement {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #6c757d;
+  transition: all 0.2s ease;
+}
+
+.stud-password-requirements .stud-requirement i {
+  font-size: 10px;
+  margin-right: 10px;
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.stud-password-requirements .stud-requirement.valid {
+  color: #28a745 !important;
+  font-weight: 600;
+}
+
+.stud-password-requirements .stud-requirement.valid i {
+  color: #28a745;
+  font-size: 12px;
+}
+
+/* ===== PASSWORD MATCH INDICATOR ===== */
+.stud-password-match {
+  font-size: 12px;
+  margin-top: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.stud-password-match.match {
+  color: #28a745 !important;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+.stud-password-match.no-match {
+  color: #dc3545 !important;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+}
+
+.stud-password-match i {
+  font-size: 14px;
+}
+
+/* ===== SECURITY CARD ENHANCEMENTS ===== */
+.stud-prof-security-card .stud-prof-card-header i {
+  transition: transform 0.3s ease;
+}
+
+.stud-prof-security-card:hover .stud-prof-card-header i {
+  transform: scale(1.1);
+}
+
+/* Submit Button States */
+.stud-prof-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 0 4px 15px rgba(165, 0, 0, 0.2) !important;
+}
+
+.stud-prof-save-btn:disabled:hover {
+  transform: none !important;
+  box-shadow: 0 4px 15px rgba(165, 0, 0, 0.2) !important;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 768px) {
+  .stud-password-toggle-btn {
+    width: 45px;
+  }
+  
+  .stud-password-toggle-btn i {
+    font-size: 16px;
+  }
+  
+  .stud-password-requirements {
+    padding: 10px 12px;
+  }
+  
+  .stud-password-requirements .stud-requirement {
+    font-size: 11px;
+  }
+  
+  .stud-strength-text {
+    font-size: 11px;
+  }
+  
+  .stud-password-match {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .stud-password-input-wrapper .stud-password-field {
+    padding-right: 45px !important;
+  }
+  
+  .stud-password-toggle-btn {
+    width: 40px;
+  }
+  
+  .stud-password-toggle-btn i {
+    font-size: 15px;
+  }
+}

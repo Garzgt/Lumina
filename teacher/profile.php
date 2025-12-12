@@ -74,52 +74,115 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
     <!-- Right Column: Edit Forms -->
     <div class="teach-profile-main">
       
-      <!-- Edit Profile Card -->
-      <div class="teach-profile-card teach-profile-form-card">
-        <div class="teach-profile-card-header">
-          <div class="teach-profile-card-icon">
-            <i class="bi bi-pencil-square"></i>
-          </div>
-          <h5 class="teach-profile-card-title">Edit Profile</h5>
-        </div>
-        
-        <form id="profileForm" class="teach-profile-form">
-          <div class="teach-profile-form-group">
-            <label for="full_name" class="teach-profile-label">
-              <i class="bi bi-person-fill me-2"></i>Full Name
-            </label>
-            <input type="text" 
-                   class="teach-profile-input" 
-                   id="full_name" 
-                   name="full_name" 
-                   value="<?= htmlspecialchars($user['full_name']) ?>" 
-                   required 
-                   placeholder="Enter your full name">
-          </div>
-          
-          <div class="teach-profile-form-group">
-            <label for="email" class="teach-profile-label">
-              <i class="bi bi-envelope-fill me-2"></i>Email Address
-            </label>
-            <input type="email" 
-                   class="teach-profile-input teach-profile-input-readonly" 
-                   id="email" 
-                   name="email" 
-                   value="<?= htmlspecialchars($user['email']) ?>" 
-                   readonly>
-            <small class="teach-profile-hint">
-              <i class="bi bi-info-circle me-1"></i>Email cannot be changed
-            </small>
-          </div>
-          
-          <div class="teach-profile-form-actions">
-            <button type="submit" class="teach-profile-btn teach-profile-btn-primary">
-              <i class="bi bi-save-fill me-2"></i>
-              Save Changes
-            </button>
-          </div>
-        </form>
+<!-- Change Password Card (UPDATED WITH SECURITY FEATURES) -->
+<div class="teach-profile-card teach-profile-form-card">
+  <div class="teach-profile-card-header">
+    <div class="teach-profile-card-icon teach-profile-icon-security">
+      <i class="bi bi-shield-lock-fill"></i>
+    </div>
+    <h5 class="teach-profile-card-title">Change Password</h5>
+  </div>
+  
+  <form id="passwordForm" class="teach-profile-form">
+    
+    <!-- Current Password -->
+    <div class="teach-profile-form-group">
+      <label for="current_password" class="teach-profile-label">
+        <i class="bi bi-key-fill me-2"></i>Current Password
+      </label>
+      <div class="teach-profile-password-wrapper">
+        <input type="password" 
+               class="teach-profile-input teach-profile-password-field" 
+               id="current_password" 
+               name="current_password" 
+               required 
+               placeholder="Enter current password">
+        <button type="button" class="teach-profile-password-toggle" data-target="current_password">
+          <i class="bi bi-eye"></i>
+        </button>
       </div>
+    </div>
+    
+    <!-- New Password -->
+    <div class="teach-profile-form-group">
+      <label for="new_password" class="teach-profile-label">
+        <i class="bi bi-lock-fill me-2"></i>New Password
+      </label>
+      <div class="teach-profile-password-wrapper">
+        <input type="password" 
+               class="teach-profile-input teach-profile-password-field" 
+               id="new_password" 
+               name="new_password" 
+               required 
+               minlength="6" 
+               placeholder="Create a strong password">
+        <button type="button" class="teach-profile-password-toggle" data-target="new_password">
+          <i class="bi bi-eye"></i>
+        </button>
+      </div>
+      
+      <!-- 🔐 Password Strength Bar -->
+      <div class="teach-password-strength-container">
+        <div class="teach-password-strength-bar">
+          <div id="teachStrengthBar" class="teach-strength-fill"></div>
+        </div>
+        <small id="teachStrengthText" class="teach-strength-text text-muted">Enter a password</small>
+      </div>
+      
+      <!-- 🔐 Password Requirements Checklist -->
+      <div class="teach-password-requirements">
+        <div id="teach-req-length" class="teach-requirement">
+          <i class="bi bi-circle"></i>
+          <span>At least 6 characters</span>
+        </div>
+        <div id="teach-req-upper" class="teach-requirement">
+          <i class="bi bi-circle"></i>
+          <span>One uppercase letter</span>
+        </div>
+        <div id="teach-req-number" class="teach-requirement">
+          <i class="bi bi-circle"></i>
+          <span>One number</span>
+        </div>
+        <div id="teach-req-special" class="teach-requirement">
+          <i class="bi bi-circle"></i>
+          <span>One special character</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Confirm Password -->
+    <div class="teach-profile-form-group">
+      <label for="confirm_password" class="teach-profile-label">
+        <i class="bi bi-check2-circle me-2"></i>Confirm New Password
+      </label>
+      <div class="teach-profile-password-wrapper">
+        <input type="password" 
+               class="teach-profile-input teach-profile-password-field" 
+               id="confirm_password" 
+               name="confirm_password" 
+               required 
+               minlength="6" 
+               placeholder="Re-enter new password">
+        <button type="button" class="teach-profile-password-toggle" data-target="confirm_password">
+          <i class="bi bi-eye"></i>
+        </button>
+      </div>
+      
+      <!-- 🔐 Password Match Indicator -->
+      <div id="teachPasswordMatch" class="teach-password-match d-none">
+        <i class="bi bi-check-circle-fill"></i>
+        <span>Passwords match</span>
+      </div>
+    </div>
+    
+    <div class="teach-profile-form-actions">
+      <button type="submit" class="teach-profile-btn teach-profile-btn-primary" id="changePasswordBtn">
+        <i class="bi bi-shield-check me-2"></i>
+        Change Password
+      </button>
+    </div>
+  </form>
+</div>
 
       <!-- Change Password Card -->
       <div class="teach-profile-card teach-profile-form-card">

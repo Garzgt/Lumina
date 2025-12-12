@@ -229,6 +229,19 @@
     background: linear-gradient(135deg, #8b0000, #A50000);
 }
 
+/* Button Disabled State */
+.teach-profile-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: 0 4px 15px rgba(165, 0, 0, 0.2) !important;
+}
+
+.teach-profile-btn:disabled:hover {
+    transform: none !important;
+    box-shadow: 0 4px 15px rgba(165, 0, 0, 0.2) !important;
+}
+
 /* Form Card */
 .teach-profile-form-card {
     margin-bottom: 30px;
@@ -322,33 +335,6 @@
     align-items: center;
 }
 
-/* Password Wrapper */
-.teach-profile-password-wrapper {
-    position: relative;
-}
-
-.teach-profile-password-toggle {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: #999;
-    cursor: pointer;
-    font-size: 1.2rem;
-    padding: 8px;
-    transition: all 0.3s ease;
-}
-
-.teach-profile-password-toggle:hover {
-    color: #A50000;
-}
-
-.teach-profile-password-toggle.active i::before {
-    content: "\f341"; /* bi-eye-slash-fill */
-}
-
 /* Form Actions */
 .teach-profile-form-actions {
     display: flex;
@@ -356,7 +342,204 @@
     margin-top: 10px;
 }
 
-/* Animations */
+/* ============================================
+   🔐 PASSWORD SECURITY STYLES
+   ============================================ */
+
+/* Password Wrapper */
+.teach-profile-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Password Field with padding for toggle button */
+.teach-profile-password-wrapper .teach-profile-input {
+    width: 100%;
+    padding-right: 50px !important;
+}
+
+/* Password Toggle Button */
+.teach-profile-password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    z-index: 10;
+    padding: 0;
+    margin: 0;
+}
+
+.teach-profile-password-toggle:hover {
+    color: #A50000;
+    background-color: rgba(165, 0, 0, 0.08);
+}
+
+.teach-profile-password-toggle:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.teach-profile-password-toggle:active {
+    background-color: rgba(165, 0, 0, 0.15);
+}
+
+.teach-profile-password-toggle i {
+    font-size: 18px;
+    pointer-events: none;
+    line-height: 1;
+}
+
+/* Password Strength Bar */
+.teach-password-strength-container {
+    padding: 5px 0;
+    margin-top: 10px;
+}
+
+.teach-password-strength-bar {
+    height: 6px;
+    background-color: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.teach-strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+.teach-strength-fill.weak { 
+    width: 25%; 
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.teach-strength-fill.fair { 
+    width: 50%; 
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+}
+
+.teach-strength-fill.good { 
+    width: 75%; 
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.teach-strength-fill.strong { 
+    width: 100%; 
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+}
+
+.teach-strength-text {
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+.teach-strength-text.text-muted {
+    color: #6c757d !important;
+}
+
+.teach-strength-text.weak { 
+    color: #dc3545 !important; 
+}
+
+.teach-strength-text.fair { 
+    color: #ffc107 !important; 
+}
+
+.teach-strength-text.good { 
+    color: #17a2b8 !important; 
+}
+
+.teach-strength-text.strong { 
+    color: #28a745 !important; 
+}
+
+/* Password Requirements Checklist */
+.teach-password-requirements {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 12px 15px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+}
+
+.teach-password-requirements .teach-requirement {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #6c757d;
+    transition: all 0.2s ease;
+}
+
+.teach-password-requirements .teach-requirement i {
+    font-size: 10px;
+    margin-right: 10px;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.teach-password-requirements .teach-requirement.valid {
+    color: #28a745 !important;
+    font-weight: 600;
+}
+
+.teach-password-requirements .teach-requirement.valid i {
+    color: #28a745;
+    font-size: 12px;
+}
+
+/* Password Match Indicator */
+.teach-password-match {
+    font-size: 12px;
+    margin-top: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.teach-password-match.match {
+    color: #28a745 !important;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.teach-password-match.no-match {
+    color: #dc3545 !important;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+.teach-password-match i {
+    font-size: 14px;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
 @keyframes teach-profile-fade-in {
     from {
         opacity: 0;
@@ -372,7 +555,32 @@
     animation: teach-profile-fade-in 0.5s ease;
 }
 
-/* Responsive Design */
+/* Loading State */
+.teach-profile-loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.teach-profile-btn.teach-profile-loading::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 8px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: teach-profile-spin 0.6s linear infinite;
+}
+
+@keyframes teach-profile-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
 @media (max-width: 992px) {
     .teach-profile-grid {
         grid-template-columns: 1fr;
@@ -435,6 +643,38 @@
     .teach-profile-btn-primary {
         width: 100%;
     }
+    
+    /* Password Security Responsive */
+    .teach-profile-password-toggle {
+        right: 10px;
+        width: 32px;
+        height: 32px;
+    }
+    
+    .teach-profile-password-toggle i {
+        font-size: 16px;
+    }
+    
+    .teach-profile-password-wrapper .teach-profile-input {
+        padding-right: 45px !important;
+    }
+    
+    .teach-password-requirements {
+        padding: 10px 12px;
+    }
+    
+    .teach-password-requirements .teach-requirement {
+        font-size: 11px;
+    }
+    
+    .teach-strength-text {
+        font-size: 11px;
+    }
+    
+    .teach-password-match {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
 }
 
 @media (max-width: 576px) {
@@ -464,26 +704,19 @@
         height: 45px;
         font-size: 1.3rem;
     }
-}
-
-/* Loading State */
-.teach-profile-loading {
-    pointer-events: none;
-    opacity: 0.6;
-}
-
-.teach-profile-btn.teach-profile-loading::after {
-    content: "";
-    display: inline-block;
-    width: 14px;
-    height: 14px;
-    margin-left: 8px;
-    border: 2px solid white;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: teach-profile-spin 0.6s linear infinite;
-}
-
-@keyframes teach-profile-spin {
-    to { transform: rotate(360deg); }
+    
+    /* Password Security Responsive */
+    .teach-profile-password-toggle {
+        right: 8px;
+        width: 30px;
+        height: 30px;
+    }
+    
+    .teach-profile-password-toggle i {
+        font-size: 15px;
+    }
+    
+    .teach-profile-password-wrapper .teach-profile-input {
+        padding-right: 42px !important;
+    }
 }

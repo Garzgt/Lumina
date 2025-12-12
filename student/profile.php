@@ -44,6 +44,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         echo json_encode(['success' => false, 'message' => 'New passwords do not match.']);
         exit;
     }
+    
+    // 🔐 Additional strength validation (server-side)
+    $hasUpper = preg_match('/[A-Z]/', $new);
+    $hasNumber = preg_match('/[0-9]/', $new);
+    $hasSpecial = preg_match('/[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\\\/`~]/', $new);
+    
+    if (!$hasUpper || !$hasNumber || !$hasSpecial) {
+        echo json_encode(['success' => false, 'message' => 'Password must contain at least one uppercase letter, one number, and one special character.']);
+        exit;
+    }
+    
     $newHash = password_hash($new, PASSWORD_DEFAULT);
     $stmt = $conn->prepare("UPDATE users SET password = ? WHERE user_id = ?");
     $stmt->execute([$newHash, $student_id]);
@@ -267,7 +278,7 @@ if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
         </div>
       </div>
 
-      <!-- Security / Password Card -->
+      <!-- 🔐 Security / Password Card -->
       <div class="stud-prof-card stud-prof-security-card">
         <div class="stud-prof-card-header">
           <i class="bi bi-shield-lock-fill"></i>
@@ -276,48 +287,102 @@ if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
         <div class="stud-prof-card-body">
           <form id="profilePasswordForm" autocomplete="off">
             
+            <!-- Current Password -->
             <div class="stud-prof-form-row">
               <div class="stud-prof-form-group">
                 <label class="stud-prof-input-label">
                   <i class="bi bi-key"></i>
                   Current Password
                 </label>
-                <input type="password" 
-                       class="stud-prof-input" 
-                       id="oldPassword" 
-                       placeholder="Enter current password" 
-                       autocomplete="off">
+                <div class="stud-password-input-wrapper">
+                  <input type="password" 
+                         class="stud-prof-input stud-password-field" 
+                         id="oldPassword" 
+                         placeholder="Enter current password" 
+                         autocomplete="off">
+                  <button type="button" class="stud-password-toggle-btn" data-target="oldPassword" tabindex="-1">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
               </div>
             </div>
 
+            <!-- New Password & Confirm Password -->
             <div class="stud-prof-form-row stud-prof-two-cols">
+              
+              <!-- New Password -->
               <div class="stud-prof-form-group">
                 <label class="stud-prof-input-label">
                   <i class="bi bi-lock"></i>
                   New Password
                 </label>
-                <input type="password" 
-                       class="stud-prof-input" 
-                       id="newPassword" 
-                       placeholder="Min. 6 characters" 
-                       autocomplete="off">
+                <div class="stud-password-input-wrapper">
+                  <input type="password" 
+                         class="stud-prof-input stud-password-field" 
+                         id="newPassword" 
+                         placeholder="Create a strong password" 
+                         autocomplete="off">
+                  <button type="button" class="stud-password-toggle-btn" data-target="newPassword" tabindex="-1">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                
+                <!-- 🔐 Password Strength Bar -->
+                <div class="stud-password-strength-container">
+                  <div class="stud-password-strength-bar">
+                    <div id="studStrengthBar" class="stud-strength-fill"></div>
+                  </div>
+                  <small id="studStrengthText" class="stud-strength-text text-muted">Enter a password</small>
+                </div>
+                
+                <!-- 🔐 Password Requirements Checklist -->
+                <div class="stud-password-requirements">
+                  <div id="stud-req-length" class="stud-requirement">
+                    <i class="bi bi-circle"></i>
+                    <span>At least 6 characters</span>
+                  </div>
+                  <div id="stud-req-upper" class="stud-requirement">
+                    <i class="bi bi-circle"></i>
+                    <span>One uppercase letter</span>
+                  </div>
+                  <div id="stud-req-number" class="stud-requirement">
+                    <i class="bi bi-circle"></i>
+                    <span>One number</span>
+                  </div>
+                  <div id="stud-req-special" class="stud-requirement">
+                    <i class="bi bi-circle"></i>
+                    <span>One special character</span>
+                  </div>
+                </div>
               </div>
 
+              <!-- Confirm Password -->
               <div class="stud-prof-form-group">
                 <label class="stud-prof-input-label">
                   <i class="bi bi-check-circle"></i>
                   Confirm Password
                 </label>
-                <input type="password" 
-                       class="stud-prof-input" 
-                       id="confirmPassword" 
-                       placeholder="Re-enter new password" 
-                       autocomplete="off">
+                <div class="stud-password-input-wrapper">
+                  <input type="password" 
+                         class="stud-prof-input stud-password-field" 
+                         id="confirmPassword" 
+                         placeholder="Re-enter new password" 
+                         autocomplete="off">
+                  <button type="button" class="stud-password-toggle-btn" data-target="confirmPassword" tabindex="-1">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                
+                <!-- 🔐 Password Match Indicator -->
+                <div id="studPasswordMatch" class="stud-password-match d-none">
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span>Passwords match</span>
+                </div>
               </div>
             </div>
 
             <div class="stud-prof-form-actions">
-              <button type="submit" class="stud-prof-save-btn">
+              <button type="submit" class="stud-prof-save-btn" id="updatePasswordBtn">
                 <i class="bi bi-shield-check me-2"></i>
                 Update Password
               </button>
@@ -327,7 +392,7 @@ if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
         </div>
       </div>
 
-      <!-- 🔐 NEW: Recent Login Activity Card -->
+      <!-- 🔐 Recent Login Activity Card -->
       <div class="stud-prof-card stud-prof-activity-card">
         <div class="stud-prof-card-header">
           <i class="bi bi-clock-history"></i>
@@ -345,7 +410,6 @@ if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
             </div>
           <?php else: ?>
             
-            <!-- Current Session (First Item) -->
             <?php 
             $first = true;
             foreach ($loginHistory as $index => $login): 

@@ -114,7 +114,7 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
             </div>
           </div>
 
-          <!-- 🔐 Security Section with Password Strength -->
+          <!-- Security Section with Password Strength -->
           <div class="set-form-section">
             <h4 class="set-section-title">
               <i class="bi bi-shield-lock-fill"></i>
@@ -132,16 +132,16 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
                        class="set-form-input" 
                        name="current_password" 
                        id="currentPassword"
-                       placeholder="Enter current password">
+                       placeholder="Enter current password to change password">
                 <button type="button" class="set-toggle-password" id="toggleCurrentPassword">
                   <i class="bi bi-eye" id="toggleCurrentPasswordIcon"></i>
                 </button>
               </div>
-              <small class="set-form-hint">Required to change password</small>
+              <small class="set-form-hint">Required only when changing password</small>
             </div>
 
             <div class="set-form-row">
-              <!-- New Password with Strength Indicator -->
+              <!-- New Password with Strength -->
               <div class="set-form-group">
                 <label class="set-form-label">
                   <i class="bi bi-key"></i>
@@ -158,7 +158,7 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
                   </button>
                 </div>
                 
-                <!-- 🔐 Password Strength Bar -->
+                <!-- Password Strength Bar -->
                 <div class="set-password-strength-container" id="passwordStrengthContainer" style="display: none;">
                   <div class="set-password-strength-bar">
                     <div id="passwordStrengthBar" class="set-strength-fill"></div>
@@ -166,7 +166,7 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
                   <small id="passwordStrengthText" class="set-strength-text">Enter a password</small>
                 </div>
                 
-                <!-- 🔐 Password Requirements -->
+                <!-- Password Requirements -->
                 <div class="set-password-requirements" id="passwordRequirements" style="display: none;">
                   <small id="set-req-length" class="set-requirement">
                     <i class="bi bi-circle"></i> At least 6 characters
@@ -192,14 +192,13 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
                 <div class="set-input-group">
                   <input type="password" 
                          class="set-form-input" 
-                         id="confirmPassword"
+                         id="confirmPass"
                          placeholder="Re-enter new password">
                   <button type="button" class="set-toggle-password" id="toggleConfirmPassword">
                     <i class="bi bi-eye" id="toggleConfirmPasswordIcon"></i>
                   </button>
                 </div>
-                
-                <!-- 🔐 Password Match Indicator -->
+                <!-- Password Match Indicator -->
                 <small id="passwordMatch" class="set-password-match" style="display: none;"></small>
               </div>
             </div>
@@ -262,7 +261,6 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
 
 </div>
 
-<!-- 🔐 Password Strength Styles -->
 <style>
 /* Input Group for Password Toggle */
 .set-input-group {
@@ -396,16 +394,14 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
 }
 </style>
 
-<!-- 🔐 Password Strength Script -->
 <script>
-// ========================================
-// 🔐 PASSWORD STRENGTH INDICATOR
-// ========================================
+// Password Strength Indicator
 (function() {
   'use strict';
 
+  const currentPassword = document.getElementById('currentPassword');
   const newPassword = document.getElementById('newPassword');
-  const confirmPassword = document.getElementById('confirmPassword');
+  const confirmPassword = document.getElementById('confirmPass');
   const strengthContainer = document.getElementById('passwordStrengthContainer');
   const strengthBar = document.getElementById('passwordStrengthBar');
   const strengthText = document.getElementById('passwordStrengthText');
@@ -421,7 +417,7 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
   // Show/Hide Password Toggles
   setupPasswordToggle('toggleCurrentPassword', 'currentPassword', 'toggleCurrentPasswordIcon');
   setupPasswordToggle('toggleNewPassword', 'newPassword', 'toggleNewPasswordIcon');
-  setupPasswordToggle('toggleConfirmPassword', 'confirmPassword', 'toggleConfirmPasswordIcon');
+  setupPasswordToggle('toggleConfirmPassword', 'confirmPass', 'toggleConfirmPasswordIcon');
 
   function setupPasswordToggle(buttonId, inputId, iconId) {
     const button = document.getElementById(buttonId);
@@ -449,7 +445,6 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
     newPassword.addEventListener('input', function() {
       const password = this.value;
       
-      // Show/hide strength indicators
       if (password.length > 0) {
         strengthContainer.style.display = 'block';
         requirementsContainer.style.display = 'flex';
@@ -458,26 +453,22 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
         requirementsContainer.style.display = 'none';
       }
       
-      // Check requirements
       const hasLength = password.length >= 6;
       const hasUpper = /[A-Z]/.test(password);
       const hasNumber = /[0-9]/.test(password);
       const hasSpecial = /[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/`~]/.test(password);
       
-      // Update requirement indicators
       updateRequirement(reqLength, hasLength);
       updateRequirement(reqUpper, hasUpper);
       updateRequirement(reqNumber, hasNumber);
       updateRequirement(reqSpecial, hasSpecial);
       
-      // Calculate strength
       let strength = 0;
       if (hasLength) strength++;
       if (hasUpper) strength++;
       if (hasNumber) strength++;
       if (hasSpecial) strength++;
       
-      // Update strength bar
       strengthBar.className = 'set-strength-fill';
       strengthText.className = 'set-strength-text';
       
@@ -501,12 +492,10 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
         strengthText.classList.add('strong');
       }
       
-      // Check password match
       checkPasswordMatch();
     });
   }
 
-  // Update requirement indicator
   function updateRequirement(element, isValid) {
     if (!element) return;
     
@@ -519,7 +508,6 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
     }
   }
 
-  // Password match checker
   if (confirmPassword) {
     confirmPassword.addEventListener('input', checkPasswordMatch);
   }
@@ -547,9 +535,7 @@ $lastUpdate = date('M d, Y', strtotime('-2 days')); // Example: 2 days ago
   }
 
 })();
-</script>
 
-<script>
 // Live clock for current time
 function updateClock() {
     const now = new Date();
@@ -565,16 +551,14 @@ function updateClock() {
     };
     const phTime = now.toLocaleString('en-PH', options);
     
-    // Update the current time display if exists
     const currentTimeElement = document.querySelector('.set-activity-item:last-child .set-activity-time');
     if (currentTimeElement) {
         currentTimeElement.textContent = phTime + ' (PH Time)';
     }
 }
 
-// Update clock every second
 setInterval(updateClock, 1000);
-updateClock(); // Initial call
+updateClock();
 </script>
 
 <script src="script/settings.js"></script>
