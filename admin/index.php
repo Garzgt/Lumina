@@ -1,5 +1,8 @@
 <?php
+
 require_once "../auth.php";
+require_once "../config/role_check.php";
+requireAdmin();
 // Ensure only the admin can access
 if ($_SESSION['role'] !== 'admin') {
   header("Location: ../index.php");

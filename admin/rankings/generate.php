@@ -1,5 +1,6 @@
 <?php
 require_once "../../auth.php";
+require_once "../config/role_check.php";
 require_once "../../config/db.php";
 
 if ($_SESSION['role'] !== 'admin') {

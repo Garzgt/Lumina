@@ -1,5 +1,7 @@
 <?php
 require_once "../auth.php";
+require_once "../config/role_check.php";
+requireAdmin();
 // Only allow teachers in this section
 if ($_SESSION['role'] !== 'teacher') {
   header("Location: ../index.php");

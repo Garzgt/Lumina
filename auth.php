@@ -4,12 +4,8 @@
    ============================================================= */
 
 /* --- Configuration --- */
-//$SESSION_LIFETIME = 20 * 60;      // 20 minutes total session
-//$WARNING_BEFORE = 5 * 60;         // Show warning 5 minutes before expiry
-
-$SESSION_LIFETIME = 2 * 60;      // 2 minutes for testing
-$WARNING_BEFORE = 1 * 60;        // Warning at 1 minute
-
+$SESSION_LIFETIME = 20 * 60;      // 20 minutes total session
+$WARNING_BEFORE = 5 * 60;         // Show warning 5 minutes before expiry
 
 /* --- Force transient session cookie --- */
 session_set_cookie_params([

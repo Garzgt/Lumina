@@ -4,12 +4,8 @@
    ============================================================= */
 header('Content-Type: application/json');
 
-//$SESSION_LIFETIME = 20 * 60;  // Must match auth.php
-//$WARNING_BEFORE = 5 * 60;
-
-$SESSION_LIFETIME = 2 * 60;      // 2 minutes for testing
-$WARNING_BEFORE = 1 * 60;        // Warning at 1 minute
-
+$SESSION_LIFETIME = 20 * 60;  // Must match auth.php
+$WARNING_BEFORE = 5 * 60;
 
 session_set_cookie_params([
     'lifetime' => 0,
