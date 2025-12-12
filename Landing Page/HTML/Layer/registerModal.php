@@ -1,5 +1,5 @@
 <!-- ========================= -->
-<!-- LUMINA REGISTER MODAL -->
+<!-- LUMINA REGISTER MODAL - WITH PASSWORD STRENGTH -->
 <!-- ========================= -->
 <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -53,30 +53,67 @@
             <small class="register-hint text-muted">Enter your student number only.</small>
           </div>
 
-          <!-- Password with Show/Hide -->
-<div class="row">
-  <div class="col-md-6 mb-3">
-    <label for="register_password" class="register-label">Password</label>
-    <div class="input-group register-input-group">
-      <input type="password" name="password" class="form-control register-input" id="register_password"
-             minlength="6" required>
-      <button class="btn btn-outline-secondary register-toggle-password" type="button" id="toggleRegisterPassword">
-        <i class="bi bi-eye" id="toggleRegisterPasswordIcon"></i>
-      </button>
-    </div>
-    <div class="register-error invalid-feedback">Password must be at least 6 characters long.</div>
-  </div>
-  <div class="col-md-6 mb-3">
-    <label for="register_confirm_password" class="register-label">Confirm Password</label>
-    <div class="input-group register-input-group">
-      <input type="password" name="confirm_password" class="form-control register-input" id="register_confirm_password" required>
-      <button class="btn btn-outline-secondary register-toggle-password" type="button" id="toggleRegisterConfirmPassword">
-        <i class="bi bi-eye" id="toggleRegisterConfirmPasswordIcon"></i>
-      </button>
-    </div>
-    <div class="register-error invalid-feedback">Passwords do not match.</div>
-  </div>
-</div>
+          <!-- 🔐 PASSWORD WITH STRENGTH INDICATOR -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="register_password" class="register-label">
+                <i class="bi bi-lock-fill me-1"></i>Password
+              </label>
+              <div class="input-group register-input-group">
+                <input type="password" name="password" class="form-control register-input" id="register_password"
+                       minlength="6" placeholder="Create a strong password" required>
+                <button class="btn btn-outline-secondary register-toggle-password" type="button" id="toggleRegisterPassword">
+                  <i class="bi bi-eye" id="toggleRegisterPasswordIcon"></i>
+                </button>
+              </div>
+              
+              <!-- 🔐 PASSWORD STRENGTH BAR -->
+              <div class="password-strength-container mt-2">
+                <div class="password-strength-bar">
+                  <div id="registerStrengthBar" class="strength-fill"></div>
+                </div>
+                <small id="registerStrengthText" class="strength-text text-muted">Enter a password</small>
+              </div>
+              
+              <!-- 🔐 PASSWORD REQUIREMENTS CHECKLIST -->
+              <div class="password-requirements mt-2">
+                <small id="reg-req-length" class="requirement text-muted">
+                  <i class="bi bi-circle"></i> At least 6 characters
+                </small>
+                <small id="reg-req-upper" class="requirement text-muted">
+                  <i class="bi bi-circle"></i> One uppercase letter
+                </small>
+                <small id="reg-req-number" class="requirement text-muted">
+                  <i class="bi bi-circle"></i> One number
+                </small>
+                <small id="reg-req-special" class="requirement text-muted">
+                  <i class="bi bi-circle"></i> One special character
+                </small>
+              </div>
+              
+              <div class="register-error invalid-feedback">Password must be at least 6 characters long.</div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="register_confirm_password" class="register-label">
+                <i class="bi bi-check-circle-fill me-1"></i>Confirm Password
+              </label>
+              <div class="input-group register-input-group">
+                <input type="password" name="confirm_password" class="form-control register-input" id="register_confirm_password" 
+                       placeholder="Re-enter password" required>
+                <button class="btn btn-outline-secondary register-toggle-password" type="button" id="toggleRegisterConfirmPassword">
+                  <i class="bi bi-eye" id="toggleRegisterConfirmPasswordIcon"></i>
+                </button>
+              </div>
+              
+              <!-- 🔐 PASSWORD MATCH INDICATOR -->
+              <small id="registerPasswordMatch" class="text-muted mt-1 d-none">
+                <i class="bi bi-check-circle-fill text-success"></i> Passwords match
+              </small>
+              
+              <div class="register-error invalid-feedback">Passwords do not match.</div>
+            </div>
+          </div>
 
           <div class="mb-3">
             <label for="campus" class="register-label">Campus</label>
@@ -110,7 +147,9 @@
             </label>
           </div>
 
-          <button type="submit" class="btn register-submit-btn w-100 fw-semibold">Register Account</button>
+          <button type="submit" class="btn register-submit-btn w-100 fw-semibold">
+            <i class="bi bi-person-plus-fill me-2"></i>Register Account
+          </button>
         </form>
 
         <!-- VERIFICATION BOX (initially hidden) -->
@@ -128,53 +167,263 @@
   </div>
 </div>
 
+<!-- 🔐 PASSWORD STRENGTH STYLES -->
+<style>
+/* Password Strength Bar */
+.password-strength-container {
+  padding: 5px 0;
+}
+
+.password-strength-bar {
+  height: 6px;
+  background-color: #e9ecef;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+.strength-fill.weak { 
+  width: 25%; 
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.strength-fill.fair { 
+  width: 50%; 
+  background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+}
+
+.strength-fill.good { 
+  width: 75%; 
+  background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.strength-fill.strong { 
+  width: 100%; 
+  background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+}
+
+.strength-text {
+  font-size: 12px;
+  display: block;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.strength-text.weak { color: #dc3545 !important; }
+.strength-text.fair { color: #ffc107 !important; }
+.strength-text.good { color: #17a2b8 !important; }
+.strength-text.strong { color: #28a745 !important; }
+
+/* Password Requirements */
+.password-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.password-requirements .requirement {
+  display: block;
+  font-size: 11px;
+  transition: all 0.2s ease;
+  padding-left: 2px;
+}
+
+.password-requirements .requirement.valid {
+  color: #28a745 !important;
+  font-weight: 600;
+}
+
+.password-requirements .requirement.valid i {
+  color: #28a745;
+}
+
+.password-requirements .requirement i {
+  font-size: 8px;
+  margin-right: 6px;
+}
+
+/* Password Match Indicator */
+#registerPasswordMatch {
+  display: block !important;
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+#registerPasswordMatch.match {
+  color: #28a745 !important;
+}
+
+#registerPasswordMatch.no-match {
+  color: #dc3545 !important;
+}
+
+/* Input Focus States */
+.register-input:focus {
+  border-color: #A50000;
+  box-shadow: 0 0 0 0.2rem rgba(165, 0, 0, 0.15);
+}
+</style>
+
 <script>
 // ===============================
-// 🔧 LUMINA REGISTER MODAL SCRIPT
+// 🔧 LUMINA REGISTER MODAL SCRIPT - WITH PASSWORD STRENGTH
 // ===============================
 (function() {
   'use strict';
 
-  console.log('🚀 Register Modal Script Loaded');
+  console.log('🚀 Register Modal Script Loaded (with Password Strength)');
 
- // ===== SHOW/HIDE PASSWORD TOGGLE =====
-const toggleRegisterPassword = document.getElementById('toggleRegisterPassword');
-const registerPassword = document.getElementById('register_password');
-const toggleRegisterPasswordIcon = document.getElementById('toggleRegisterPasswordIcon');
+  // ===== 🔐 PASSWORD STRENGTH INDICATOR =====
+  const registerPassword = document.getElementById('register_password');
+  const registerConfirmPassword = document.getElementById('register_confirm_password');
+  const strengthBar = document.getElementById('registerStrengthBar');
+  const strengthText = document.getElementById('registerStrengthText');
+  const passwordMatch = document.getElementById('registerPasswordMatch');
 
-if (toggleRegisterPassword && registerPassword && toggleRegisterPasswordIcon) {
-  toggleRegisterPassword.addEventListener('click', function () {
-    const type = registerPassword.getAttribute('type') === 'password' ? 'text' : 'password';
-    registerPassword.setAttribute('type', type);
-    
-    if (type === 'text') {
-      toggleRegisterPasswordIcon.classList.remove('bi-eye');
-      toggleRegisterPasswordIcon.classList.add('bi-eye-slash');
+  // Requirements elements
+  const reqLength = document.getElementById('reg-req-length');
+  const reqUpper = document.getElementById('reg-req-upper');
+  const reqNumber = document.getElementById('reg-req-number');
+  const reqSpecial = document.getElementById('reg-req-special');
+
+  // Password strength checker
+  if (registerPassword) {
+    registerPassword.addEventListener('input', function() {
+      const password = this.value;
+      
+      // Check requirements
+      const hasLength = password.length >= 6;
+      const hasUpper = /[A-Z]/.test(password);
+      const hasNumber = /[0-9]/.test(password);
+      const hasSpecial = /[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/`~]/.test(password);
+      
+      // Update requirement indicators
+      updateRequirement(reqLength, hasLength);
+      updateRequirement(reqUpper, hasUpper);
+      updateRequirement(reqNumber, hasNumber);
+      updateRequirement(reqSpecial, hasSpecial);
+      
+      // Calculate strength
+      let strength = 0;
+      if (hasLength) strength++;
+      if (hasUpper) strength++;
+      if (hasNumber) strength++;
+      if (hasSpecial) strength++;
+      
+      // Update strength bar
+      strengthBar.className = 'strength-fill';
+      strengthText.className = 'strength-text';
+      
+      if (password.length === 0) {
+        strengthText.textContent = 'Enter a password';
+        strengthText.classList.add('text-muted');
+      } else if (strength <= 1) {
+        strengthBar.classList.add('weak');
+        strengthText.textContent = '😰 Weak password - easily guessed';
+        strengthText.classList.add('weak');
+      } else if (strength === 2) {
+        strengthBar.classList.add('fair');
+        strengthText.textContent = '😐 Fair password - could be stronger';
+        strengthText.classList.add('fair');
+      } else if (strength === 3) {
+        strengthBar.classList.add('good');
+        strengthText.textContent = '😊 Good password - almost there!';
+        strengthText.classList.add('good');
+      } else {
+        strengthBar.classList.add('strong');
+        strengthText.textContent = '🔒 Strong password - excellent!';
+        strengthText.classList.add('strong');
+      }
+      
+      // Check password match
+      checkPasswordMatch();
+    });
+  }
+
+  // Update requirement indicator
+  function updateRequirement(element, isValid) {
+    if (isValid) {
+      element.classList.add('valid');
+      element.querySelector('i').className = 'bi bi-check-circle-fill';
     } else {
-      toggleRegisterPasswordIcon.classList.remove('bi-eye-slash');
-      toggleRegisterPasswordIcon.classList.add('bi-eye');
+      element.classList.remove('valid');
+      element.querySelector('i').className = 'bi bi-circle';
     }
-  });
-}
+  }
 
-const toggleRegisterConfirmPassword = document.getElementById('toggleRegisterConfirmPassword');
-const registerConfirmPassword = document.getElementById('register_confirm_password');
-const toggleRegisterConfirmPasswordIcon = document.getElementById('toggleRegisterConfirmPasswordIcon');
+  // Password match checker
+  if (registerConfirmPassword) {
+    registerConfirmPassword.addEventListener('input', checkPasswordMatch);
+  }
 
-if (toggleRegisterConfirmPassword && registerConfirmPassword && toggleRegisterConfirmPasswordIcon) {
-  toggleRegisterConfirmPassword.addEventListener('click', function () {
-    const type = registerConfirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
-    registerConfirmPassword.setAttribute('type', type);
+  function checkPasswordMatch() {
+    const password = registerPassword ? registerPassword.value : '';
+    const confirmPass = registerConfirmPassword ? registerConfirmPassword.value : '';
     
-    if (type === 'text') {
-      toggleRegisterConfirmPasswordIcon.classList.remove('bi-eye');
-      toggleRegisterConfirmPasswordIcon.classList.add('bi-eye-slash');
-    } else {
-      toggleRegisterConfirmPasswordIcon.classList.remove('bi-eye-slash');
-      toggleRegisterConfirmPasswordIcon.classList.add('bi-eye');
+    if (!confirmPass) {
+      passwordMatch.classList.add('d-none');
+      passwordMatch.classList.remove('match', 'no-match');
+      return;
     }
-  });
-}
+    
+    passwordMatch.classList.remove('d-none');
+    
+    if (password === confirmPass) {
+      passwordMatch.classList.add('match');
+      passwordMatch.classList.remove('no-match');
+      passwordMatch.innerHTML = '<i class="bi bi-check-circle-fill text-success"></i> Passwords match';
+    } else {
+      passwordMatch.classList.add('no-match');
+      passwordMatch.classList.remove('match');
+      passwordMatch.innerHTML = '<i class="bi bi-x-circle-fill text-danger"></i> Passwords do not match';
+    }
+  }
+
+  // ===== SHOW/HIDE PASSWORD TOGGLE =====
+  const toggleRegisterPassword = document.getElementById('toggleRegisterPassword');
+  const toggleRegisterPasswordIcon = document.getElementById('toggleRegisterPasswordIcon');
+
+  if (toggleRegisterPassword && registerPassword && toggleRegisterPasswordIcon) {
+    toggleRegisterPassword.addEventListener('click', function () {
+      const type = registerPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+      registerPassword.setAttribute('type', type);
+      
+      if (type === 'text') {
+        toggleRegisterPasswordIcon.classList.remove('bi-eye');
+        toggleRegisterPasswordIcon.classList.add('bi-eye-slash');
+      } else {
+        toggleRegisterPasswordIcon.classList.remove('bi-eye-slash');
+        toggleRegisterPasswordIcon.classList.add('bi-eye');
+      }
+    });
+  }
+
+  const toggleRegisterConfirmPassword = document.getElementById('toggleRegisterConfirmPassword');
+  const toggleRegisterConfirmPasswordIcon = document.getElementById('toggleRegisterConfirmPasswordIcon');
+
+  if (toggleRegisterConfirmPassword && registerConfirmPassword && toggleRegisterConfirmPasswordIcon) {
+    toggleRegisterConfirmPassword.addEventListener('click', function () {
+      const type = registerConfirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+      registerConfirmPassword.setAttribute('type', type);
+      
+      if (type === 'text') {
+        toggleRegisterConfirmPasswordIcon.classList.remove('bi-eye');
+        toggleRegisterConfirmPasswordIcon.classList.add('bi-eye-slash');
+      } else {
+        toggleRegisterConfirmPasswordIcon.classList.remove('bi-eye-slash');
+        toggleRegisterConfirmPasswordIcon.classList.add('bi-eye');
+      }
+    });
+  }
 
   // ===== FORM VALIDATION AND SUBMISSION =====
   const form = document.getElementById('registerForm');
@@ -182,9 +431,9 @@ if (toggleRegisterConfirmPassword && registerConfirmPassword && toggleRegisterCo
   const registerModal = document.getElementById('registerModal');
   const modalCloseBtn = document.getElementById('registerModalCloseBtn');
 
-  let isVerificationMode = false; // ✅ Track if we're in verification mode
+  let isVerificationMode = false;
 
-  // ✅ Prevent modal from closing during verification
+  // Prevent modal from closing during verification
   if (registerModal && modalCloseBtn) {
     modalCloseBtn.addEventListener('click', function(e) {
       if (isVerificationMode) {
@@ -205,23 +454,21 @@ if (toggleRegisterConfirmPassword && registerConfirmPassword && toggleRegisterCo
     return;
   }
 
-form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
     console.log('📝 Form submitted');
 
-    const firstName       = document.getElementById('first_name');
-    const lastName        = document.getElementById('last_name');
-   const password        = document.getElementById('register_password');
-const confirmPassword = document.getElementById('register_confirm_password');
-    const campus          = document.getElementById('campus');
-    const dept            = document.getElementById('department');
-    const course          = document.getElementById('course');
-    const agree           = document.getElementById('agree');
-    const minLen          = 6;
+    const firstName = document.getElementById('first_name');
+    const lastName = document.getElementById('last_name');
+    const campus = document.getElementById('campus');
+    const dept = document.getElementById('department');
+    const course = document.getElementById('course');
+    const agree = document.getElementById('agree');
+    const minLen = 6;
 
     let valid = true;
 
-    // --- First Name check ---
+    // First Name check
     if (!firstName.value.trim()) {
       firstName.classList.add('is-invalid');
       valid = false;
@@ -230,7 +477,7 @@ const confirmPassword = document.getElementById('register_confirm_password');
       firstName.classList.remove('is-invalid');
     }
 
-    // --- Last Name check ---
+    // Last Name check
     if (!lastName.value.trim()) {
       lastName.classList.add('is-invalid');
       valid = false;
@@ -239,25 +486,25 @@ const confirmPassword = document.getElementById('register_confirm_password');
       lastName.classList.remove('is-invalid');
     }
 
-    // --- Password length check ---
-    if (password.value.trim().length < minLen) {
-      password.classList.add('is-invalid');
+    // Password length check
+    if (registerPassword.value.trim().length < minLen) {
+      registerPassword.classList.add('is-invalid');
       valid = false;
       console.log('❌ Password too short');
     } else {
-      password.classList.remove('is-invalid');
+      registerPassword.classList.remove('is-invalid');
     }
 
-    // --- Password match check ---
-    if (password.value.trim() !== confirmPassword.value.trim()) {
-      confirmPassword.classList.add('is-invalid');
+    // Password match check
+    if (registerPassword.value.trim() !== registerConfirmPassword.value.trim()) {
+      registerConfirmPassword.classList.add('is-invalid');
       valid = false;
       console.log('❌ Passwords do not match');
     } else {
-      confirmPassword.classList.remove('is-invalid');
+      registerConfirmPassword.classList.remove('is-invalid');
     }
 
-    // --- Campus selection check ---
+    // Campus selection check
     if (!campus.value) {
       campus.classList.add('is-invalid');
       valid = false;
@@ -266,7 +513,7 @@ const confirmPassword = document.getElementById('register_confirm_password');
       campus.classList.remove('is-invalid');
     }
 
-    // --- Department selection check ---
+    // Department selection check
     if (!dept.value) {
       dept.classList.add('is-invalid');
       valid = false;
@@ -275,7 +522,7 @@ const confirmPassword = document.getElementById('register_confirm_password');
       dept.classList.remove('is-invalid');
     }
 
-    // --- Course selection check ---
+    // Course selection check
     if (!course.value) {
       course.classList.add('is-invalid');
       valid = false;
@@ -284,7 +531,7 @@ const confirmPassword = document.getElementById('register_confirm_password');
       course.classList.remove('is-invalid');
     }
 
-    // --- Agreement checkbox validation ---
+    // Agreement checkbox validation
     if (!agree.checked) {
       Swal.fire({
         icon: 'warning',
@@ -305,7 +552,7 @@ const confirmPassword = document.getElementById('register_confirm_password');
 
     console.log('✅ Form validation passed');
 
-    // --- Submit form via fetch ---
+    // Submit form via fetch
     const formData = new FormData(form);
 
     Swal.fire({
@@ -335,17 +582,12 @@ const confirmPassword = document.getElementById('register_confirm_password');
           console.log('✅ Registration successful!');
           console.log('📧 Email:', data.email);
           
-          // ✅ HIDE FORM
           form.classList.add('d-none');
           console.log('🙈 Form hidden');
 
-          // ✅ SHOW VERIFICATION BOX
           showVerificationBox(data.email);
-          
-          // ✅ SET VERIFICATION MODE
           isVerificationMode = true;
 
-          // ✅ Show success message
           Swal.fire({
             icon: 'success',
             title: 'Registration Successful!',
@@ -407,9 +649,7 @@ const confirmPassword = document.getElementById('register_confirm_password');
 
     box.classList.remove('d-none');
     console.log('✅ Verification box displayed');
-    console.log('✅ d-none class removed');
 
-    // ✅ Focus on code input
     setTimeout(() => {
       const codeInput = document.getElementById('codeInput');
       if (codeInput) {
@@ -562,7 +802,7 @@ const confirmPassword = document.getElementById('register_confirm_password');
     });
   };
 
-  console.log('✅ Register Modal Script Initialized');
+  console.log('✅ Register Modal Script Initialized with Password Strength');
 
 })();
 </script>

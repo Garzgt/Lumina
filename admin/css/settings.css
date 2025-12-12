@@ -519,3 +519,75 @@
     padding: 1.5rem 1rem;
   }
 }
+
+/* Custom Password Success Popup */
+.password-success-popup {
+  border-radius: 15px !important;
+}
+
+.password-success-popup .swal2-title {
+  color: #28a745 !important;
+  font-size: 24px !important;
+}
+
+.password-success-popup .swal2-html-container {
+  padding: 0 !important;
+}
+
+.password-success-popup .swal2-html-container ul {
+  list-style-type: none !important;
+}
+
+.password-success-popup .swal2-html-container ul li::before {
+  content: "✓ ";
+  color: #28a745;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+/* SweetAlert Custom Animations */
+.animated-popup {
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.error-shake {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+  20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+.swal-btn-success {
+  background: linear-gradient(135deg, #28a745 0%, #218838 100%) !important;
+  padding: 12px 30px !important;
+  font-weight: 600 !important;
+}
+
+.swal-btn-pulse {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Timer Progress Bar */
+.swal2-timer-progress-bar {
+  background: #28a745 !important;
+}
