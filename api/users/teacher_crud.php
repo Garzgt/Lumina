@@ -9,7 +9,6 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 require_once '../../config/db.php';
-require_once '../../vendor/autoload.php';
 header('Content-Type: application/json; charset=UTF-8');
 
 $action = $_POST['action'] ?? ($_GET['action'] ?? '');
@@ -70,7 +69,7 @@ try {
   }
 
   /* ==========================================================
-     1. ADD NEW TEACHER - WITH ENHANCED EMAIL
+     1. ADD NEW TEACHER - WITH ENHANCED EMAIL (BREVO)
      ========================================================== */
   if ($action === 'add') {
     $full_name     = trim($_POST['full_name'] ?? '');
@@ -103,15 +102,11 @@ try {
     ");
     $insert->execute([$full_name, $email, $passwordHash, $campus_id, $department_id]);
 
-    // ============  Send credentials email with PROFESSIONAL DESIGN ============
+    // ============  Send credentials email via BREVO ============
     try {
-      $sendgridApiKey = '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';
-      $sendgrid = new \SendGrid($sendgridApiKey);
-
-      $mail = new \SendGrid\Mail\Mail();
-      $mail->setFrom("2023309289@pampangastateu.edu.ph", "LUMINA - Pampanga State University");
-      $mail->setSubject("🎓 Your LUMINA Teacher Account Credentials");
-      $mail->addTo($email, $full_name);
+      $brevoApiKey = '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';
+      $senderEmail = 'nochesky711@gmail.com';
+      $senderName  = 'LUMINA - Pampanga State University';
 
       // ✅ ENHANCED HTML EMAIL TEMPLATE
       $htmlContent = "
@@ -237,7 +232,7 @@ try {
       ";
 
       // Plain text version
-      $plainContent = "
+      $textContent = "
 Hello {$full_name},
 
 Your teacher account for LUMINA - Academic Achiever Recognition and Ranking System has been successfully created.
@@ -267,18 +262,52 @@ If you have any questions or need assistance, please contact the system administ
 Pampanga State University
       ";
 
-      $mail->addContent("text/plain", trim($plainContent));
-      $mail->addContent("text/html", $htmlContent);
+      // ✅ Brevo API Request
+      $data = [
+        'sender' => [
+          'name'  => $senderName,
+          'email' => $senderEmail
+        ],
+        'to' => [
+          [
+            'email' => $email,
+            'name'  => $full_name
+          ]
+        ],
+        'subject'     => '🎓 Your LUMINA Teacher Account Credentials',
+        'htmlContent' => $htmlContent,
+        'textContent' => trim($textContent)
+      ];
 
-      $response = $sendgrid->send($mail);
-      
-      // Log success
-      if ($response->statusCode() >= 200 && $response->statusCode() < 300) {
+      $ch = curl_init();
+      curl_setopt($ch, CURLOPT_URL, 'https://api.brevo.com/v3/smtp/email');
+      curl_setopt($ch, CURLOPT_POST, true);
+      curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        'accept: application/json',
+        'api-key: ' . $brevoApiKey,
+        'content-type: application/json'
+      ]);
+      curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+      curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+
+      $response = curl_exec($ch);
+      $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+      $curlError = curl_error($ch);
+      curl_close($ch);
+
+      // Log result
+      if ($curlError) {
+        error_log('Brevo cURL Error: ' . $curlError, 3, '../../config/pdo_error.log');
+      } elseif ($httpCode >= 200 && $httpCode < 300) {
         error_log('Teacher credentials email sent successfully to: ' . $email, 3, '../../config/pdo_error.log');
+      } else {
+        $responseData = json_decode($response, true);
+        error_log('Brevo API Error: ' . ($responseData['message'] ?? 'Unknown error'), 3, '../../config/pdo_error.log');
       }
-      
+
     } catch (Exception $e) {
-      error_log('SendGrid Teacher Email Error: ' . $e->getMessage(), 3, '../../config/pdo_error.log');
+      error_log('Brevo Teacher Email Error: ' . $e->getMessage(), 3, '../../config/pdo_error.log');
     }
 
     echo json_encode(['success' => true, 'message' => 'New teacher added successfully and credentials emailed.']);

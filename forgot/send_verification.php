@@ -8,7 +8,6 @@ session_start();
 
 try {
     require_once __DIR__ . '/../config/db.php';
-    require_once __DIR__ . '/../vendor/autoload.php';
 
     // Validate email
     $email = $_POST['forgot_email'] ?? '';
@@ -31,14 +30,12 @@ try {
     $_SESSION['reset_email'] = $email;
     $_SESSION['reset_code']  = $code;
 
-    // SendGrid email sending
-    $sendgridApiKey = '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';
-    $sendgrid = new \SendGrid($sendgridApiKey);
+    /* --- Send email via BREVO --- */
+    $brevoApiKey = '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';
+    $senderEmail = 'nochesky711@gmail.com';
+    $senderName  = 'LUMINA';
 
-    $emailObj = new \SendGrid\Mail\Mail();
-    $emailObj->setFrom("2023309289@pampangastateu.edu.ph", "LUMINA");
-    $emailObj->setSubject("🔐 LUMINA - Password Reset Code");
-    $emailObj->addTo($email, $user['full_name'] ?? 'User');
+    $fullName = $user['full_name'] ?? 'User';
 
     // ✅ Enhanced HTML Email Template
     $htmlContent = "
@@ -52,7 +49,7 @@ try {
         <!-- Body -->
         <div style='background-color: #ffffff; padding: 40px 30px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);'>
             <p style='font-size: 16px; color: #333; margin: 0 0 20px 0;'>
-                Hello <strong>" . htmlspecialchars($user['full_name'] ?? 'User') . "</strong>,
+                Hello <strong>" . htmlspecialchars($fullName) . "</strong>,
             </p>
             
             <p style='font-size: 14px; color: #666; line-height: 1.6; margin: 0 0 20px 0;'>
@@ -130,8 +127,8 @@ try {
     ";
 
     // Plain text fallback
-    $plainContent = "
-Hello {$user['full_name']},
+    $textContent = "
+Hello {$fullName},
 
 We received a request to reset your password for your LUMINA account.
 
@@ -147,26 +144,60 @@ Need help? Contact our support team.
 Pampanga State University
     ";
 
-    $emailObj->addContent("text/plain", trim($plainContent));
-    $emailObj->addContent("text/html", $htmlContent);
+    // ✅ Brevo API Request
+    $data = [
+        'sender' => [
+            'name'  => $senderName,
+            'email' => $senderEmail
+        ],
+        'to' => [
+            [
+                'email' => $email,
+                'name'  => $fullName
+            ]
+        ],
+        'subject'     => '🔐 LUMINA - Password Reset Code',
+        'htmlContent' => $htmlContent,
+        'textContent' => trim($textContent)
+    ];
 
-    $response = $sendgrid->send($emailObj);
-    
-    if ($response->statusCode() >= 200 && $response->statusCode() < 300) {
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, 'https://api.brevo.com/v3/smtp/email');
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        'accept: application/json',
+        'api-key: ' . $brevoApiKey,
+        'content-type: application/json'
+    ]);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+
+    $response = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlError = curl_error($ch);
+    curl_close($ch);
+
+    // ✅ Check response
+    if ($curlError) {
+        echo json_encode(['success' => false, 'message' => 'Email sending failed: ' . $curlError]);
+        exit;
+    }
+
+    if ($httpCode >= 200 && $httpCode < 300) {
         echo json_encode([
-            'success' => true, 
+            'success' => true,
             'message' => 'A password reset code has been sent to your email.'
         ]);
     } else {
-        echo json_encode([
-            'success' => false, 
-            'message' => 'Failed to send verification email. Please try again.'
-        ]);
+        $responseData = json_decode($response, true);
+        $errorMessage = $responseData['message'] ?? 'Failed to send verification email. Please try again.';
+        echo json_encode(['success' => false, 'message' => $errorMessage]);
     }
-    
+
 } catch (Exception $e) {
     echo json_encode([
-        'success' => false, 
+        'success' => false,
         'message' => 'An error occurred. Please try again later.'
     ]);
 }

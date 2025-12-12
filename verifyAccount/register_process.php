@@ -7,9 +7,8 @@ session_start();
 
 try {
     require_once __DIR__ . '/../config/db.php';
-    require_once __DIR__ . '/../vendor/autoload.php';
 
-    // ✅ NEW: Handle three separate name fields
+    // ✅ Handle three separate name fields
     $firstName  = trim($_POST['first_name'] ?? '');
     $middleName = trim($_POST['middle_name'] ?? '');
     $lastName   = trim($_POST['last_name'] ?? '');
@@ -21,17 +20,17 @@ try {
 
     // ✅ Validate required fields (middle name is optional)
     if (!$firstName || !$lastName || !$studentNo || !$password) {
-        echo json_encode(['success'=>false,'message'=>'Please fill in all required fields.']);
+        echo json_encode(['success' => false, 'message' => 'Please fill in all required fields.']);
         exit;
     }
 
     // ✅ Concatenate full name (middle name optional)
     $fullName = $firstName . ' ' . $middleName . ' ' . $lastName;
-    $fullName = trim(preg_replace('/\s+/', ' ', $fullName)); // Remove extra spaces
+    $fullName = trim(preg_replace('/\s+/', ' ', $fullName));
 
     $email = $studentNo . '@pampangastateu.edu.ph';
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        echo json_encode(['success'=>false,'message'=>'Generated email is invalid.']);
+        echo json_encode(['success' => false, 'message' => 'Generated email is invalid.']);
         exit;
     }
 
@@ -42,12 +41,11 @@ try {
     $ban->execute([$email]);
     if ($ban->fetch()) {
         echo json_encode([
-            'success'=>false,
-            'message'=>'This email address has been permanently banned from registering in LUMINA.'
+            'success' => false,
+            'message' => 'This email address has been permanently banned from registering in LUMINA.'
         ]);
         exit;
     }
-    /* ========================================================== */
 
     $hash = password_hash($password, PASSWORD_DEFAULT);
 
@@ -55,7 +53,7 @@ try {
     $chk = $conn->prepare("SELECT COUNT(*) FROM users WHERE email=?");
     $chk->execute([$email]);
     if ($chk->fetchColumn() > 0) {
-        echo json_encode(['success'=>false,'message'=>'An account with this email already exists.']);
+        echo json_encode(['success' => false, 'message' => 'An account with this email already exists.']);
         exit;
     }
 
@@ -89,17 +87,12 @@ try {
     $save = $conn->prepare("INSERT INTO email_verifications (email, code) VALUES (?, ?)");
     $save->execute([$email, $code]);
 
-    /* --- Send verification code via SendGrid --- */
-    // ⚠️ SECURITY: Move this to config file or environment variable!
-    $sendgridApiKey = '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';
-    $sendgrid = new \SendGrid($sendgridApiKey);
+    /* --- Send verification code via BREVO (Sendinblue) --- */
+    $brevoApiKey = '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';
+    $senderEmail = 'nochesky711@gmail.com';
+    $senderName  = 'LUMINA';
 
-    $mail = new \SendGrid\Mail\Mail();
-    $mail->setFrom("2023309289@pampangastateu.edu.ph", "LUMINA");
-    $mail->setSubject("LUMINA - Email Verification Code");
-    $mail->addTo($email, $fullName);
-    
-    // ✅ Enhanced email template
+    // ✅ Enhanced email template (same as before)
     $htmlContent = "
     <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;'>
         <h2 style='color: #A50000;'>Welcome to LUMINA!</h2>
@@ -122,25 +115,61 @@ try {
     </div>
     ";
 
-    $mail->addContent("text/html", $htmlContent);
-    $mail->addContent(
-        "text/plain",
-        "Hi {$fullName},\n\nYour LUMINA verification code is: {$code}\n\nEnter this code on the website to complete registration.\n\nThis code will expire in 15 minutes.\n\n– LUMINA Team"
-    );
+    $textContent = "Hi {$fullName},\n\nYour LUMINA verification code is: {$code}\n\nEnter this code on the website to complete registration.\n\nThis code will expire in 15 minutes.\n\n– LUMINA Team";
 
-    $response = $sendgrid->send($mail);
+    // ✅ Brevo API Request
+    $data = [
+        'sender' => [
+            'name'  => $senderName,
+            'email' => $senderEmail
+        ],
+        'to' => [
+            [
+                'email' => $email,
+                'name'  => $fullName
+            ]
+        ],
+        'subject'     => 'LUMINA - Email Verification Code',
+        'htmlContent' => $htmlContent,
+        'textContent' => $textContent
+    ];
 
-    if ($response->statusCode() >= 200 && $response->statusCode() < 300) {
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, 'https://api.brevo.com/v3/smtp/email');
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        'accept: application/json',
+        'api-key: ' . $brevoApiKey,
+        'content-type: application/json'
+    ]);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+
+    $response = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlError = curl_error($ch);
+    curl_close($ch);
+
+    // ✅ Check response
+    if ($curlError) {
+        echo json_encode(['success' => false, 'message' => 'Email sending failed: ' . $curlError]);
+        exit;
+    }
+
+    if ($httpCode >= 200 && $httpCode < 300) {
         echo json_encode([
-            'success'=>true,
-            'message'=>'Verification code sent. Please check your email.',
-            'email'=>$email
+            'success' => true,
+            'message' => 'Verification code sent. Please check your email.',
+            'email'   => $email
         ]);
     } else {
-        echo json_encode(['success'=>false,'message'=>'Failed to send verification email. Please try again.']);
+        $responseData = json_decode($response, true);
+        $errorMessage = $responseData['message'] ?? 'Failed to send verification email.';
+        echo json_encode(['success' => false, 'message' => $errorMessage]);
     }
 
 } catch (Exception $e) {
-    echo json_encode(['success'=>false,'message'=>'Server error: '.$e->getMessage()]);
+    echo json_encode(['success' => false, 'message' => 'Server error: ' . $e->getMessage()]);
 }
 ?>

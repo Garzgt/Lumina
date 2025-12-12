@@ -834,3 +834,52 @@ Teacher credentials email sent successfully to: nochesky07@gmail.comTeacher cred
 [2025-11-19 12:32:03] INSERT result: SUCCESS
 [2025-11-19 12:32:03] Last insert ID: 7
 [2025-11-19 12:32:03] === TEMPLATE UPLOAD SUCCESS ===
+[2025-11-20 02:26:52] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-20 02:26:52] Campus ID: 18
+[2025-11-20 02:26:52] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-20 02:26:52] Background - Type: image/jpeg, Size: 533869 bytes
+[2025-11-20 02:26:52] Background image loaded successfully
+[2025-11-20 02:26:52] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-20 02:26:52] PSU logo loaded successfully
+[2025-11-20 02:26:52] Campus Logo - Name: mexico.png, Type: image/png, Size: 235953 bytes, TmpName: C:\xampp\tmp\phpE926.tmp
+[2025-11-20 02:26:52] Campus logo loaded successfully - Blob size: 235953 bytes
+[2025-11-20 02:26:52] Final BLOB sizes:
+[2025-11-20 02:26:52] - Background: 533869 bytes
+[2025-11-20 02:26:52] - PSU Logo: 361441 bytes
+[2025-11-20 02:26:52] - Campus Logo: 235953 bytes
+[2025-11-20 02:26:52] UPDATING existing template ID: 5
+[2025-11-20 02:26:52] UPDATE result: SUCCESS
+[2025-11-20 02:26:52] Rows affected: 1
+[2025-11-20 02:26:52] === TEMPLATE UPLOAD SUCCESS ===
+Teacher credentials email sent successfully to: nochesky711@gmail.com[2025-11-20 03:00:54] === TEMPLATE UPLOAD DEBUG ===
+[2025-11-20 03:00:54] Campus ID: 18
+[2025-11-20 03:00:54] Files received: Array
+(
+    [0] => background_image
+    [1] => psu_main_logo
+    [2] => campus_logo
+)
+
+[2025-11-20 03:00:54] Background - Type: image/jpeg, Size: 471812 bytes
+[2025-11-20 03:00:54] Background image loaded successfully
+[2025-11-20 03:00:54] PSU Logo - Type: image/png, Size: 361441 bytes
+[2025-11-20 03:00:54] PSU logo loaded successfully
+[2025-11-20 03:00:54] Campus Logo - Name: mexico.png, Type: image/png, Size: 235953 bytes, TmpName: C:\xampp\tmp\php13C1.tmp
+[2025-11-20 03:00:54] Campus logo loaded successfully - Blob size: 235953 bytes
+[2025-11-20 03:00:54] Final BLOB sizes:
+[2025-11-20 03:00:54] - Background: 471812 bytes
+[2025-11-20 03:00:54] - PSU Logo: 361441 bytes
+[2025-11-20 03:00:54] - Campus Logo: 235953 bytes
+[2025-11-20 03:00:54] UPDATING existing template ID: 5
+[2025-11-20 03:00:55] UPDATE result: SUCCESS
+[2025-11-20 03:00:55] Rows affected: 1
+[2025-11-20 03:00:55] === TEMPLATE UPLOAD SUCCESS ===
+2025-12-10 03:29:18 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+2025-12-10 03:32:52 SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+Teacher credentials email sent successfully to: nochesky711@gmail.com
